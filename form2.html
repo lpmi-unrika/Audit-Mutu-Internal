@@ -264,7 +264,19 @@
 
     function assignDocumentNumbers(){let f3=0,f4=0;(state.rows||[]).forEach(row=>{row.noForm3=["OB","Mi","Ma"].includes(row.klasifikasi)?`F3-${String(++f3).padStart(3,"0")}`:"";row.noForm4=["Mi","Ma"].includes(row.klasifikasi)?`F4-${String(++f4).padStart(3,"0")}`:""})}
     function renderAll(){renderIdentity();renderRows();renderRecap();renderOtherFields();renderSourceStatus();updateLastSaved()}
-    function renderIdentity(){document.querySelectorAll("[data-identity]").forEach(el=>{el.value=state.identity?.[el.id]??""})}
+    function copyIdentityFromForm1b(){
+      const latest = parseJSON(localStorage.getItem(FORM1B_KEY)) || {meta:{}};
+      const meta = latest.meta || {};
+      state.identity = state.identity || {};
+      document.querySelectorAll("[data-identity]").forEach(el=>{
+        const v = meta[el.id];
+        if(v !== undefined && v !== null && String(v).trim() !== ""){
+          state.identity[el.id] = v;
+        }
+      });
+      if(!state.identity.distribusi) state.identity.distribusi = "Auditi; Auditor; UPM/GPM; Arsip";
+    }
+    function renderIdentity(){copyIdentityFromForm1b();document.querySelectorAll("[data-identity]").forEach(el=>{el.value=state.identity?.[el.id]??""})}
     function renderRows(){
       const list=document.getElementById("findingsList");const rows=state.rows||[];document.getElementById("rowSubtitle").textContent=`${rows.length} butir dipilih dari Form 1b.`;
       if(!rows.length){list.innerHTML=`<div class="empty-state"><strong>Belum ada butir untuk Form 2</strong><p>Kembali ke Form 1b, pilih hasil verifikasi dan status final. Butir PB, OB, Mi, atau Ma akan otomatis masuk ke Form 2.</p><button class="btn btn-primary no-print" type="button" onclick="goForm1b()">Buka Form 1b</button></div>`;return}

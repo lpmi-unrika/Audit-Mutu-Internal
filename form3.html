@@ -1498,7 +1498,20 @@
       }).join("");
     }
 
+    function copyIdentityFromForm1b(){
+      const form1b = parseJSON(localStorage.getItem(FORM1B_KEY)) || {meta:{}};
+      const meta = form1b.meta || {};
+      state.identity = state.identity || {};
+      document.querySelectorAll("[data-identity]").forEach(input => {
+        const v = meta[input.id];
+        if(v !== undefined && v !== null && String(v).trim() !== ""){
+          state.identity[input.id] = v;
+        }
+      });
+    }
+
     function renderIdentity(){
+      copyIdentityFromForm1b();
       document.querySelectorAll("[data-identity]").forEach(input => {
         input.value = state.identity?.[input.id] ?? "";
       });
