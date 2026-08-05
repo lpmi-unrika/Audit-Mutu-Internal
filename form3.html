@@ -1032,7 +1032,7 @@
             <div class="panel-head">
               <div>
                 <h4>A. Kriteria dan Persyaratan</h4>
-                <p>Tuliskan standar, kriteria, kode/klausul, dan sumber acuan yang digunakan.</p>
+                <p>Tuliskan standar, target, kode/klausul, dan sumber acuan yang digunakan.</p>
               </div>
               <div class="section-letter">A</div>
             </div>
@@ -1067,7 +1067,7 @@
                 </div>
                 <div class="field">
                   <label>Persyaratan / Target *</label>
-                  <textarea data-current="requirementTarget" placeholder="Tuliskan kriteria atau persyaratan yang seharusnya dipenuhi."></textarea>
+                  <textarea data-current="requirementTarget" placeholder="Tuliskan persyaratan atau target yang seharusnya dipenuhi."></textarea>
                 </div>
                 <div class="field">
                   <label>Sumber Acuan *</label>
@@ -1158,17 +1158,6 @@
             <div class="panel-body">
               <div class="signature-grid">
                 <div class="signature-card">
-                  <h5>Unit/Prodi yang Diaudit</h5>
-                  <div class="field">
-                    <label>Nama Unit/Prodi</label>
-                    <input data-sign="unitProdiNama" type="text">
-                  </div>
-                  <div class="field">
-                    <label>Tanggal</label>
-                    <input data-sign="unitProdiTanggal" type="date">
-                  </div>
-                </div>
-                <div class="signature-card">
                   <h5>Wakil Auditi</h5>
                   <div class="field">
                     <label>Nama</label>
@@ -1227,7 +1216,6 @@
   <script>
     const SESSION_KEY = "siamiSession";
     const FORM2_KEY = "siami_unrika_form2_2026";
-    const FORM1B_KEY = "siami_unrika_form1b_2026";
     const FORM3_KEY = "siami_unrika_form3_2026";
 
     const CLASS_LABELS = {
@@ -1268,45 +1256,6 @@
     function parseJSON(value){
       try{return JSON.parse(value || "null")}
       catch(error){return null}
-    }
-
-    function mergeNonEmptyIdentity(target, sourceIdentity){
-      Object.entries(sourceIdentity || {}).forEach(([key,value]) => {
-        if(value !== undefined && value !== null && String(value).trim() !== "") target[key] = value;
-      });
-      return target;
-    }
-
-    function mergeNonEmptyFields(target, source){
-      Object.entries(source || {}).forEach(([key,value]) => {
-        if(value !== undefined && value !== null && String(value).trim() !== "") target[key] = value;
-      });
-      return target;
-    }
-
-    function signatureDefaults(){
-      const meta = readForm1bMeta();
-      const identity = {...(form2.identity || {}), ...(state.identity || {}), ...meta};
-      return {
-        unitProdiNama: identity.prodi || identity.unitProdi || identity.auditi || "",
-        unitProdiTanggal: identity.tanggalAudit || "",
-        wakilAuditiNama: identity.wakilAuditi || identity.auditee || identity.auditi || "",
-        wakilAuditiTanggal: identity.tanggalAudit || "",
-        auditorKetuaNama: identity.auditorKetua || identity.auditor || "",
-        auditorKetuaTanggal: identity.tanggalAudit || "",
-        auditorAnggotaNama: identity.auditorAnggota || "",
-        auditorAnggotaTanggal: identity.tanggalAudit || ""
-      };
-    }
-
-    function applySignatureDefaults(finding){
-      if(!finding)return;
-      finding.signatures = mergeNonEmptyFields(signatureDefaults(), finding.signatures || {});
-    }
-
-    function readForm1bMeta(){
-      const form1b = parseJSON(localStorage.getItem(FORM1B_KEY)) || {meta:{}};
-      return form1b.meta || {};
     }
 
     function getSession(){
@@ -1361,12 +1310,19 @@
     function sourceEvidence(row){
       const parts = [];
       if(row.hasilBukti) parts.push(`Hasil verifikasi bukti: ${RESULT_LABELS[row.hasilBukti] || row.hasilBukti}.`);
-      if(row.lokasiBukti) parts.push(`Lokasi/link bukti jika ada: ${row.lokasiBukti}.`);
+      if(row.capaian) parts.push(`Capaian yang dicatat: ${row.capaian}.`);
       if(row.catatanSumber) parts.push(`Catatan auditor pada Form 1b: ${row.catatanSumber}`);
       return parts.join(" ");
     }
 
     function makeFinding(row, rowIndex, old){
+      const requirement = row.persyaratanTarget || [
+        row.indikator || row.kriteria || "",
+        row.target ? `Target prodi: ${row.target}.` : "",
+        row.buktiWajib && !["—","-"].includes(row.buktiWajib)
+          ? `Bukti yang dipersyaratkan: ${row.buktiWajib}` : ""
+      ].filter(Boolean).join(" ");
+
       const base = {
         key:`source-${row.sourceNo}`,
         sourceNo:row.sourceNo,
@@ -1377,26 +1333,41 @@
         noForm3:row.noForm3 || `F3-${String(rowIndex+1).padStart(3,"0")}`,
         noForm4:row.noForm4 || "",
         noForm4Display:row.noForm4 || "Tidak diperlukan",
-        noTemuanForm2:`F2-${String(rowIndex+1).padStart(3,"0")}`,
+        noTemuanForm2:row.noTemuanForm2 || `F2-${String(rowIndex+1).padStart(3,"0")}`,
         sourceSummary:row.ringkasan || "",
-        sourceCriteria:row.kriteria || "",
-        sourceTarget:"",
-        sourceAchievement:"",
+        sourceCriteria:row.kriteria || row.indikator || "",
+        sourceTarget:requirement,
+        sourceAchievement:row.capaian || "",
         sourceNote:row.catatanSumber || "",
-        criteriaStandard:row.kriteria || "",
+        evidenceDetails:Array.isArray(row.evidenceDetails) ? row.evidenceDetails : [],
+        criteriaStandard:row.kriteria || row.indikator || "",
         codeClause:row.kode || "",
-        requirementTarget:"",
-        sourceReference:`Form 1b butir ${row.sourceNo}; Form 2 ringkasan temuan`,
-        factualCondition:row.ringkasan || "",
-        objectiveEvidence:sourceEvidence(row),
-        gapStatement:"",
+        requirementTarget:requirement,
+        sourceReference:[
+          `Form 1b butir ${row.sourceNo}`,
+          row.buktiWajib && !["—","-"].includes(row.buktiWajib)
+            ? `daftar bukti wajib: ${row.buktiWajib}` : "",
+          "Form 2 ringkasan temuan"
+        ].filter(Boolean).join("; "),
+        factualCondition:row.kondisiFaktual || row.ringkasan || "",
+        objectiveEvidence:row.buktiObjektif || sourceEvidence(row),
+        gapStatement:row.pernyataanKesenjangan || row.ringkasan || "",
         impactRisk:"",
         auditeeResponse:"",
-        signatures: signatureDefaults(),
+        signatures:{
+          wakilAuditiNama:form2.identity?.wakilAuditi || "",
+          wakilAuditiTanggal:"",
+          auditorKetuaNama:form2.identity?.auditorKetua || "",
+          auditorKetuaTanggal:"",
+          auditorAnggotaNama:form2.identity?.auditorAnggota || "",
+          auditorAnggotaTanggal:""
+        },
         updatedAt:null
       };
 
       if(!old)return base;
+
+      const keep = (field) => String(old[field] || "").trim() ? old[field] : base[field];
 
       return {
         ...base,
@@ -1416,7 +1387,17 @@
         sourceTarget:base.sourceTarget,
         sourceAchievement:base.sourceAchievement,
         sourceNote:base.sourceNote,
-        signatures:mergeNonEmptyFields({...base.signatures}, old.signatures || {})
+        evidenceDetails:base.evidenceDetails,
+        criteriaStandard:keep("criteriaStandard"),
+        codeClause:keep("codeClause"),
+        requirementTarget:keep("requirementTarget"),
+        sourceReference:base.sourceReference,
+        factualCondition:keep("factualCondition"),
+        objectiveEvidence:keep("objectiveEvidence"),
+        gapStatement:keep("gapStatement"),
+        impactRisk:old.impactRisk || "",
+        auditeeResponse:old.auditeeResponse || "",
+        signatures:{...base.signatures,...(old.signatures || {})}
       };
     }
 
@@ -1436,8 +1417,7 @@
         makeFinding(row,index,existing.get(Number(row.sourceNo)))
       );
 
-      state.identity = mergeNonEmptyIdentity(state.identity,readForm1bMeta());
-      state.identity = mergeNonEmptyIdentity(state.identity,form2.identity);
+      state.identity = {...form2.identity,...state.identity};
       if(!state.identity.distribusi){
         state.identity.distribusi = "Auditi; Auditor; UPM/GPM; Arsip";
       }
@@ -1449,7 +1429,8 @@
       state.sourceUpdatedAt = form2.updatedAt || null;
       if(!state.generatedAt)state.generatedAt = new Date().toISOString();
 
-      saveAll(false);
+      state.updatedAt = new Date().toISOString();
+      localStorage.setItem(FORM3_KEY,JSON.stringify(state));
       renderAll();
 
       if(manual){
@@ -1529,20 +1510,7 @@
       }).join("");
     }
 
-    function copyIdentityFromForm1b(){
-      const form1b = parseJSON(localStorage.getItem(FORM1B_KEY)) || {meta:{}};
-      const meta = form1b.meta || {};
-      state.identity = state.identity || {};
-      document.querySelectorAll("[data-identity]").forEach(input => {
-        const v = meta[input.id];
-        if(v !== undefined && v !== null && String(v).trim() !== ""){
-          state.identity[input.id] = v;
-        }
-      });
-    }
-
     function renderIdentity(){
-      copyIdentityFromForm1b();
       document.querySelectorAll("[data-identity]").forEach(input => {
         input.value = state.identity?.[input.id] ?? "";
       });
@@ -1551,7 +1519,6 @@
     function renderFinding(){
       const finding = currentFinding();
       if(!finding)return;
-      applySignatureDefaults(finding);
 
       document.getElementById("pageFindingTitle").textContent =
         `${finding.noForm3} · Butir ${finding.kode}`;
@@ -1780,8 +1747,6 @@
 
       readForm2();
       loadState();
-      state.identity = mergeNonEmptyIdentity(state.identity,readForm1bMeta());
-      state.identity = mergeNonEmptyIdentity(state.identity,form2.identity);
 
       if(!state.findings.length || !state.sourceUpdatedAt){
         syncFromForm2(false);

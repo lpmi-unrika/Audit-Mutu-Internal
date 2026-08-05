@@ -1,0 +1,25 @@
+SIAMI UNRIKA — REVISI VERIFIKASI BUKTI
+
+Isi paket:
+1. index.html
+2. dashboard.html
+3. form1b.html
+4. form2.html
+5. form3.html
+6. form4.html
+
+Perubahan utama:
+- Form 1b memecah bukti wajib menjadi daftar bukti per dokumen/data.
+- Setiap bukti dinilai A, S, atau T secara terpisah.
+- Auditor dapat mengisi identitas dokumen, catatan, dan menambah bukti lain.
+- Hasil umum butir dihitung otomatis.
+- Form 2 mengambil rincian bukti dari Form 1b dan menyusun draf kondisi faktual,
+  bukti objektif, persyaratan/target, serta pernyataan kesenjangan.
+- Form 3 terisi otomatis dari draf Form 2.
+- Form 4 diperbaiki agar sinkronisasi awal tidak menghapus data referensi otomatis.
+
+Cara unggah:
+- Ekstrak ZIP.
+- Unggah keenam file HTML ke root repository GitHub.
+- Pilih replace/overwrite untuk file yang sudah ada.
+- Commit ke branch main.

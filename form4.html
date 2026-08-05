@@ -1553,7 +1553,6 @@
   <script>
     const SESSION_KEY = "siamiSession";
     const FORM3_KEY = "siami_unrika_form3_2026";
-    const FORM1B_KEY = "siami_unrika_form1b_2026";
     const FORM4_KEY = "siami_unrika_form4_2026";
 
     const REQUIRED_CORE = [
@@ -1578,18 +1577,6 @@
     function parseJSON(value){
       try{return JSON.parse(value || "null")}
       catch(error){return null}
-    }
-
-    function mergeNonEmptyIdentity(target, sourceIdentity){
-      Object.entries(sourceIdentity || {}).forEach(([key,value]) => {
-        if(value !== undefined && value !== null && String(value).trim() !== "") target[key] = value;
-      });
-      return target;
-    }
-
-    function readForm1bMeta(){
-      const form1b = parseJSON(localStorage.getItem(FORM1B_KEY)) || {meta:{}};
-      return form1b.meta || {};
     }
 
     function getSession(){
@@ -1763,8 +1750,7 @@
         makePTK(finding,index,existing.get(Number(finding.sourceNo)))
       );
 
-      state.identity = mergeNonEmptyIdentity(state.identity,readForm1bMeta());
-      state.identity = mergeNonEmptyIdentity(state.identity,form3.identity);
+      state.identity = {...form3.identity,...state.identity};
       if(!state.identity.tahapAudit)state.identity.tahapAudit = "Tindak Lanjut Hasil AMI";
       if(!state.identity.distribusi)state.identity.distribusi = "Auditi; Auditor; UPM/GPM; Arsip";
 
@@ -1776,7 +1762,8 @@
       state.sourceUpdatedAt = form3.updatedAt || null;
       if(!state.generatedAt)state.generatedAt = new Date().toISOString();
 
-      saveAll(false);
+      state.updatedAt = new Date().toISOString();
+      localStorage.setItem(FORM4_KEY,JSON.stringify(state));
       renderAll();
 
       if(manual)showToast(`${state.ptks.length} Form 4 disinkronkan dari Form 3.`);
@@ -1869,20 +1856,7 @@
       }).join("");
     }
 
-    function copyIdentityFromForm1b(){
-      const form1b = parseJSON(localStorage.getItem(FORM1B_KEY)) || {meta:{}};
-      const meta = form1b.meta || {};
-      state.identity = state.identity || {};
-      document.querySelectorAll("[data-identity]").forEach(input => {
-        const v = meta[input.id];
-        if(v !== undefined && v !== null && String(v).trim() !== ""){
-          state.identity[input.id] = v;
-        }
-      });
-    }
-
     function renderIdentity(){
-      copyIdentityFromForm1b();
       document.querySelectorAll("[data-identity]").forEach(input => {
         input.value = state.identity?.[input.id] ?? "";
       });
@@ -2284,8 +2258,6 @@
 
       readForm3();
       loadState();
-      state.identity = mergeNonEmptyIdentity(state.identity,readForm1bMeta());
-      state.identity = mergeNonEmptyIdentity(state.identity,form3.identity);
 
       if(!state.ptks.length || !state.sourceUpdatedAt){
         syncFromForm3(false);
