@@ -1553,6 +1553,7 @@
   <script>
     const SESSION_KEY = "siamiSession";
     const FORM3_KEY = "siami_unrika_form3_2026";
+    const FORM1B_KEY = "siami_unrika_form1b_2026";
     const FORM4_KEY = "siami_unrika_form4_2026";
 
     const REQUIRED_CORE = [
@@ -1577,6 +1578,18 @@
     function parseJSON(value){
       try{return JSON.parse(value || "null")}
       catch(error){return null}
+    }
+
+    function mergeNonEmptyIdentity(target, sourceIdentity){
+      Object.entries(sourceIdentity || {}).forEach(([key,value]) => {
+        if(value !== undefined && value !== null && String(value).trim() !== "") target[key] = value;
+      });
+      return target;
+    }
+
+    function readForm1bMeta(){
+      const form1b = parseJSON(localStorage.getItem(FORM1B_KEY)) || {meta:{}};
+      return form1b.meta || {};
     }
 
     function getSession(){
@@ -1750,7 +1763,8 @@
         makePTK(finding,index,existing.get(Number(finding.sourceNo)))
       );
 
-      state.identity = {...form3.identity,...state.identity};
+      state.identity = mergeNonEmptyIdentity(state.identity,readForm1bMeta());
+      state.identity = mergeNonEmptyIdentity(state.identity,form3.identity);
       if(!state.identity.tahapAudit)state.identity.tahapAudit = "Tindak Lanjut Hasil AMI";
       if(!state.identity.distribusi)state.identity.distribusi = "Auditi; Auditor; UPM/GPM; Arsip";
 
@@ -2257,6 +2271,8 @@
 
       readForm3();
       loadState();
+      state.identity = mergeNonEmptyIdentity(state.identity,readForm1bMeta());
+      state.identity = mergeNonEmptyIdentity(state.identity,form3.identity);
 
       if(!state.ptks.length || !state.sourceUpdatedAt){
         syncFromForm3(false);

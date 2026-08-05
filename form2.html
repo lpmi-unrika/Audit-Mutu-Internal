@@ -227,6 +227,7 @@
     let saveTimer;
 
     function parseJSON(value){try{return JSON.parse(value||"null")}catch(e){return null}}
+    function mergeNonEmptyIdentity(target, sourceIdentity){Object.entries(sourceIdentity||{}).forEach(([key,value])=>{if(value!==undefined&&value!==null&&String(value).trim()!=="")target[key]=value});return target}
     function getSession(){return parseJSON(sessionStorage.getItem(SESSION_KEY))||parseJSON(localStorage.getItem(SESSION_KEY))}
     function escapeHTML(value){return String(value??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;")}
     function escapeAttr(value){return escapeHTML(value).replaceAll("`","&#096;")}
@@ -254,7 +255,7 @@
         return old?{...old,kode:item.kode,aspek:item.aspek,hasilBukti:answer.hasilBukti||old.hasilBukti||"",lokasiBukti:answer.lokasiBukti||"",catatanSumber:answer.catatan||"",klasifikasi:answer.klasifikasi||old.klasifikasi||""}:{sourceNo:item.no,kode:item.kode,aspek:item.aspek,hasilBukti:answer.hasilBukti||"",lokasiBukti:answer.lokasiBukti||"",catatanSumber:answer.catatan||"",ringkasan:defaultSummary(item,answer),kriteria:defaultCriteria(item),klasifikasi:answer.klasifikasi||"",noForm3:"",noForm4:""}
       });
       state.rows=nextRows;
-      state.identity={...source.meta,...state.identity};
+      state.identity=mergeNonEmptyIdentity(state.identity,source.meta);
       if(!state.identity.distribusi)state.identity.distribusi="Auditi; Auditor; UPM/GPM; Arsip";
       state.sourceUpdatedAt=source.updatedAt||null;if(!state.generatedAt)state.generatedAt=new Date().toISOString();
       assignDocumentNumbers();saveAll(false);renderAll();
@@ -306,7 +307,7 @@
     function continueToForm3(){saveAll(false);if(!state.rows.length){showToast("Belum ada ringkasan temuan pada Form 2.");return}const incomplete=state.rows.filter(r=>!r.klasifikasi||!String(r.ringkasan||"").trim()||!String(r.kriteria||"").trim());if(incomplete.length){showToast(`${incomplete.length} baris belum lengkap. Isi ringkasan, kriteria, dan klasifikasi.`);document.getElementById(`finding-${incomplete[0].sourceNo}`)?.scrollIntoView({behavior:"smooth",block:"center"});return}const f3=state.rows.filter(r=>r.noForm3).length;if(!f3){showToast("Tidak ada OB, Mi, atau Ma yang memerlukan Form 3.");return}window.location.href="form3.html"}
 
     function bindEvents(){document.querySelectorAll("[data-identity],[data-status],[data-sign],#conclusionNote,#strengths,#priorities").forEach(el=>el.addEventListener("input",autoSave));document.querySelectorAll('input[name="conclusion"]').forEach(el=>el.addEventListener("change",autoSave))}
-    function initialize(){session=getSession();if(!session){window.location.replace("index.html");return}document.getElementById("activeUser").textContent=`${session.name||"Pengguna SIAMI"} · ${session.roleLabel||"Auditor"}`;readSource();loadState();if(!state.rows.length||!state.sourceUpdatedAt)syncFromForm1b(false);else{renderAll()}bindEvents()}
+    function initialize(){session=getSession();if(!session){window.location.replace("index.html");return}document.getElementById("activeUser").textContent=`${session.name||"Pengguna SIAMI"} · ${session.roleLabel||"Auditor"}`;readSource();loadState();state.identity=mergeNonEmptyIdentity(state.identity,source.meta);if(!state.identity.distribusi)state.identity.distribusi="Auditi; Auditor; UPM/GPM; Arsip";if(!state.rows.length||!state.sourceUpdatedAt)syncFromForm1b(false);else{renderAll()}bindEvents()}
     initialize();
   </script>
 </body>

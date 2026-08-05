@@ -1216,6 +1216,7 @@
   <script>
     const SESSION_KEY = "siamiSession";
     const FORM2_KEY = "siami_unrika_form2_2026";
+    const FORM1B_KEY = "siami_unrika_form1b_2026";
     const FORM3_KEY = "siami_unrika_form3_2026";
 
     const CLASS_LABELS = {
@@ -1256,6 +1257,18 @@
     function parseJSON(value){
       try{return JSON.parse(value || "null")}
       catch(error){return null}
+    }
+
+    function mergeNonEmptyIdentity(target, sourceIdentity){
+      Object.entries(sourceIdentity || {}).forEach(([key,value]) => {
+        if(value !== undefined && value !== null && String(value).trim() !== "") target[key] = value;
+      });
+      return target;
+    }
+
+    function readForm1bMeta(){
+      const form1b = parseJSON(localStorage.getItem(FORM1B_KEY)) || {meta:{}};
+      return form1b.meta || {};
     }
 
     function getSession(){
@@ -1392,7 +1405,8 @@
         makeFinding(row,index,existing.get(Number(row.sourceNo)))
       );
 
-      state.identity = {...form2.identity,...state.identity};
+      state.identity = mergeNonEmptyIdentity(state.identity,readForm1bMeta());
+      state.identity = mergeNonEmptyIdentity(state.identity,form2.identity);
       if(!state.identity.distribusi){
         state.identity.distribusi = "Auditi; Auditor; UPM/GPM; Arsip";
       }
@@ -1721,6 +1735,8 @@
 
       readForm2();
       loadState();
+      state.identity = mergeNonEmptyIdentity(state.identity,readForm1bMeta());
+      state.identity = mergeNonEmptyIdentity(state.identity,form2.identity);
 
       if(!state.findings.length || !state.sourceUpdatedAt){
         syncFromForm2(false);
