@@ -1,152 +1,987 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Form 1B AMI</title>
-<style>
-*{box-sizing:border-box}
-:root{--primary:#1f3a5f;--primary-soft:#e8eef7;--bg:#f5f6fa;--border:#d8dee9;--text:#222;--muted:#666;--card:#fff;--warning:#fff7d6;--warning-border:#f0b429}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-header{background:var(--primary);color:#fff;padding:18px 28px}
-header h1{margin:0;font-size:22px}
-header p{margin:6px 0 0;font-size:14px;opacity:.92}
-nav{background:#16304f;padding:10px 28px;display:flex;gap:8px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;background:rgba(255,255,255,.12);padding:8px 12px;border-radius:6px;font-size:13px;font-weight:bold}
-nav a.active,nav a:hover{background:white;color:var(--primary)}
-.container{padding:20px 28px 50px}
-.card{background:var(--card);border-radius:10px;padding:18px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-h2{margin-top:0;color:var(--primary);font-size:20px}
-h3{color:var(--primary);font-size:16px}
-.note{background:var(--warning);border-left:4px solid var(--warning-border);padding:10px 12px;margin-bottom:14px;font-size:14px;line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-label{display:block;font-weight:bold;font-size:13px;margin-bottom:5px}
-input,select,textarea{width:100%;padding:8px;border:1px solid #cfd6e0;border-radius:6px;font-family:Arial,sans-serif;font-size:13px;background:white}
-textarea{min-height:54px;resize:vertical}
-.table-wrapper{overflow-x:auto}
-table{width:100%;border-collapse:collapse;margin-top:12px;background:white}
-th,td{border:1px solid var(--border);padding:8px;vertical-align:top;font-size:13px}
-th{background:var(--primary-soft);color:var(--primary);text-align:center}
-.btn-row{margin:14px 0;display:flex;gap:8px;flex-wrap:wrap}
-button,.button-link{border:none;border-radius:6px;padding:9px 14px;cursor:pointer;font-weight:bold;font-size:13px;text-decoration:none;display:inline-block}
-.btn-primary{background:var(--primary);color:white}
-.btn-secondary{background:var(--primary-soft);color:var(--primary)}
-.btn-danger{background:#b3261e;color:white}
-.status-box{padding:5px 8px;border-radius:5px;display:inline-block;font-weight:bold;font-size:12px;text-align:center;min-width:80px}
-.status-sesuai{background:#d9f2e6;color:#0b6b3a}
-.status-pb{background:#dbeafe;color:#1d4ed8}
-.status-ob{background:#fff4cc;color:#8a5a00}
-.status-minor{background:#ffe0b2;color:#8a4b00}
-.status-mayor{background:#ffd6d6;color:#9b1c1c}
-.status-review{background:#eee;color:#555}
-.identity-panel{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;font-size:13px}
-.identity-box{background:#f1f5fb;border:1px solid var(--border);border-radius:6px;padding:8px}
-.identity-box strong{display:block;color:var(--primary);margin-bottom:3px}
-.summary-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.summary-card{border:1px solid var(--border);border-radius:8px;padding:12px;background:#fff;text-align:center}
-.summary-card .number{font-size:26px;font-weight:bold;color:var(--primary)}
-.summary-card .label{font-size:12px;color:var(--muted)}
-.small{font-size:12px;color:var(--muted)}
-.no-data{text-align:center;color:#777;font-style:italic}
-.page-links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.page-link-card{display:block;text-decoration:none;color:var(--text);border:1px solid var(--border);border-radius:10px;background:white;padding:18px;transition:.15s}
-.page-link-card:hover{transform:translateY(-2px);box-shadow:0 3px 10px rgba(0,0,0,.1)}
-.page-link-card strong{display:block;color:var(--primary);margin-bottom:6px;font-size:16px}
-@media print{body{background:white}header,nav,.btn-row,button,.button-link{display:none!important}.card{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid}input,select,textarea{border:none;padding:0}}
-@media(max-width:1100px){.summary-cards{grid-template-columns:repeat(3,1fr)}.page-links{grid-template-columns:1fr}}
-@media(max-width:900px){.grid,.identity-panel,.summary-cards{grid-template-columns:1fr}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form 1b | SIAMI UNRIKA</title>
+  <meta name="description" content="Form 1b Checklist Kinerja Program Studi SIAMI Universitas Riau Kepulauan">
+  <style>
+    :root {
+      --navy:#0b365c;
+      --blue:#175a8c;
+      --blue-2:#2f80ed;
+      --light:#eaf3fb;
+      --pale:#f5f8fb;
+      --white:#fff;
+      --text:#1f2937;
+      --muted:#667085;
+      --border:#d5dee8;
+      --success:#16834a;
+      --warning:#d97706;
+      --danger:#b42318;
+      --shadow:0 12px 30px rgba(11,54,92,.09);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Segoe UI",Arial,sans-serif;
+      background:#f3f7fa;
+      color:var(--text);
+    }
+    button,input,select,textarea{font:inherit}
+    a{color:inherit}
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      min-height:70px;
+      padding:12px 24px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      background:rgba(255,255,255,.97);
+      border-bottom:1px solid var(--border);
+      backdrop-filter:blur(8px);
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-mark{
+      width:46px;height:46px;border-radius:13px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--navy),var(--blue-2));
+      color:#fff;font-weight:800;
+    }
+    .brand h1{font-size:18px;margin:0;color:var(--navy)}
+    .brand p{font-size:12px;margin:3px 0 0;color:var(--muted)}
+    .top-actions{display:flex;gap:9px;flex-wrap:wrap}
+    .btn{
+      border:0;border-radius:10px;padding:10px 13px;
+      cursor:pointer;font-weight:700;font-size:13px;
+      transition:.2s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:var(--blue);color:#fff}
+    .btn-soft{background:var(--light);color:var(--navy);border:1px solid #cbddec}
+    .btn-danger{background:#feeceb;color:var(--danger);border:1px solid #f5c7c3}
+
+    .layout{
+      width:min(1500px,96%);
+      margin:22px auto 60px;
+      display:grid;
+      grid-template-columns:320px minmax(0,1fr);
+      gap:20px;
+      align-items:start;
+    }
+
+    .sidebar{
+      position:sticky;top:92px;
+      display:grid;gap:16px;
+    }
+    .panel{
+      background:#fff;border:1px solid var(--border);
+      border-radius:18px;box-shadow:var(--shadow);
+      padding:18px;
+    }
+    .panel h2,.panel h3{margin:0;color:var(--navy)}
+    .panel h3{font-size:16px;margin-bottom:12px}
+    .small{font-size:12px;color:var(--muted);line-height:1.55}
+
+    .progress-circle{
+      width:110px;height:110px;border-radius:50%;
+      margin:8px auto 14px;
+      display:grid;place-items:center;
+      background:conic-gradient(var(--blue) 0deg,#e7edf2 0deg);
+      position:relative;
+    }
+    .progress-circle::after{
+      content:"";width:78px;height:78px;border-radius:50%;
+      background:#fff;position:absolute;
+    }
+    .progress-circle strong{
+      position:relative;z-index:1;
+      font-size:23px;color:var(--navy);
+    }
+    .kpis{
+      display:grid;grid-template-columns:repeat(2,1fr);
+      gap:9px;margin-top:12px;
+    }
+    .kpi{
+      padding:11px;border-radius:12px;background:var(--pale);
+      border:1px solid #edf1f5;
+    }
+    .kpi strong{display:block;font-size:20px;color:var(--navy)}
+    .kpi span{font-size:11px;color:var(--muted)}
+
+    .field{display:grid;gap:6px;margin-bottom:11px}
+    .field label{font-size:12px;font-weight:700;color:#3d4e60}
+    .input, select, textarea{
+      width:100%;border:1px solid var(--border);
+      border-radius:10px;padding:10px 11px;background:#fff;
+      color:var(--text);outline:none;
+    }
+    .input:focus,select:focus,textarea:focus{
+      border-color:#75aadb;box-shadow:0 0 0 3px rgba(47,128,237,.12);
+    }
+    textarea{resize:vertical;min-height:76px}
+
+    .main{min-width:0;display:grid;gap:17px}
+    .document-head{
+      background:#fff;border:1px solid var(--border);
+      border-radius:18px;box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .institution{
+      display:grid;grid-template-columns:95px 1fr 180px;
+      min-height:88px;border-bottom:1px solid #8794a1;
+    }
+    .institution > div{
+      padding:14px;display:grid;place-items:center;text-align:center;
+      border-right:1px solid #8794a1;
+    }
+    .institution > div:last-child{border-right:0}
+    .seal{
+      width:62px;height:62px;border-radius:50%;
+      border:4px double var(--blue);
+      display:grid;place-items:center;color:var(--blue);
+      font-size:12px;font-weight:800;
+    }
+    .institution h2{font-size:19px;margin:0;color:#111827}
+    .institution h3{font-size:15px;margin:4px 0 0;color:#111827}
+    .doc-number{font-size:12px;line-height:1.5}
+    .doc-title{padding:18px;text-align:center}
+    .doc-title h2{margin:0;font-size:22px;color:#111827}
+    .doc-title h3{margin:5px 0 0;font-size:17px;color:#111827}
+
+    .identity-grid{
+      padding:0 18px 18px;
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:11px;
+    }
+    .identity-field label{
+      display:block;padding:6px 9px;background:#dcebf6;
+      border:1px solid #b8c8d6;border-bottom:0;
+      font-size:12px;font-weight:800;color:#31485a;
+      border-radius:8px 8px 0 0;
+    }
+    .identity-field input{
+      width:100%;border:1px solid #b8c8d6;border-radius:0 0 8px 8px;
+      padding:9px;background:#fff;
+    }
+    .wide{grid-column:span 2}
+
+    .instruction{
+      padding:14px 18px;background:#f9fbfd;border-top:1px solid var(--border);
+      font-size:12px;line-height:1.6;color:#4b5e70;
+    }
+
+    .filter-bar{
+      background:#fff;border:1px solid var(--border);border-radius:15px;
+      padding:13px;display:grid;grid-template-columns:1fr 280px;
+      gap:12px;box-shadow:var(--shadow);
+      position:sticky;top:82px;z-index:30;
+    }
+
+    .section{
+      background:#fff;border:1px solid var(--border);
+      border-radius:17px;overflow:hidden;box-shadow:var(--shadow);
+    }
+    .section-header{
+      width:100%;border:0;background:var(--blue);color:#fff;
+      padding:14px 18px;text-align:left;font-weight:800;
+      cursor:pointer;display:flex;justify-content:space-between;
+      align-items:center;
+    }
+    .section-count{
+      background:rgba(255,255,255,.16);padding:5px 9px;border-radius:999px;
+      font-size:11px;
+    }
+    .section-body{padding:14px;display:grid;gap:13px}
+    .section.collapsed .section-body{display:none}
+
+    .audit-item{
+      border:1px solid var(--border);border-radius:15px;
+      overflow:hidden;background:#fff;
+    }
+    .item-top{
+      display:grid;grid-template-columns:66px 90px 1fr;
+      align-items:stretch;background:#f6f9fb;border-bottom:1px solid var(--border);
+    }
+    .item-cell{padding:11px 12px;border-right:1px solid var(--border)}
+    .item-cell:last-child{border-right:0}
+    .item-no,.item-code{display:grid;place-items:center;text-align:center}
+    .item-no strong{font-size:17px;color:var(--navy)}
+    .item-code strong{color:var(--blue)}
+    .item-title strong{display:block;color:#23384a;margin-bottom:4px}
+    .item-title span{font-size:12px;color:var(--muted)}
+
+    .static-grid{
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:0;border-bottom:1px solid var(--border);
+    }
+    .static-box{padding:12px;border-right:1px solid var(--border)}
+    .static-box:last-child{border-right:0}
+    .static-box label{
+      display:block;font-size:11px;font-weight:800;text-transform:uppercase;
+      letter-spacing:.4px;color:var(--blue);margin-bottom:6px;
+    }
+    .static-box p{font-size:12px;line-height:1.55;margin:0;color:#425466}
+
+    .entry-grid{
+      display:grid;grid-template-columns:250px 1fr;
+      gap:14px;padding:14px;
+    }
+    .choice-panel{display:grid;gap:12px}
+    .radio-group{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+    }
+    .radio-option{
+      position:relative;
+    }
+    .radio-option input{position:absolute;opacity:0;pointer-events:none}
+    .radio-option span{
+      min-height:48px;border:1px solid var(--border);border-radius:11px;
+      display:grid;place-items:center;text-align:center;cursor:pointer;
+      font-size:12px;font-weight:800;background:#fff;padding:7px;
+    }
+    .radio-option input:checked + span{color:#fff;border-color:transparent}
+    .radio-option.a input:checked + span{background:var(--success)}
+    .radio-option.s input:checked + span{background:var(--warning)}
+    .radio-option.t input:checked + span{background:var(--danger)}
+
+    .detail-fields{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+    }
+    .detail-fields .notes{grid-column:1/-1}
+    .include-row{
+      display:flex;align-items:center;gap:9px;font-size:12px;color:#425466;
+      padding:9px 10px;border-radius:10px;background:#f7fafc;
+    }
+
+    .status-tag{
+      display:inline-flex;padding:5px 9px;border-radius:999px;font-size:11px;
+      font-weight:800;background:#eef2f6;color:#536273;
+    }
+    .status-tag.complete{background:#dcfce7;color:#166534}
+
+    .empty{padding:40px;text-align:center;color:var(--muted)}
+    .toast{
+      position:fixed;right:22px;bottom:22px;z-index:100;
+      padding:13px 17px;border-radius:11px;background:#12263a;color:#fff;
+      box-shadow:0 12px 30px rgba(0,0,0,.2);
+      opacity:0;transform:translateY(12px);pointer-events:none;
+      transition:.25s ease;font-size:13px;
+    }
+    .toast.show{opacity:1;transform:translateY(0)}
+    .hidden{display:none!important}
+
+    @media(max-width:1050px){
+      .layout{grid-template-columns:1fr}
+      .sidebar{position:relative;top:auto;grid-template-columns:repeat(2,1fr)}
+      .sidebar .panel:first-child{grid-column:1/-1}
+      .filter-bar{top:70px}
+    }
+    @media(max-width:760px){
+      .topbar{align-items:flex-start;flex-direction:column}
+      .layout{width:94%;margin-top:14px}
+      .sidebar{grid-template-columns:1fr}
+      .institution{grid-template-columns:70px 1fr}
+      .institution > div:nth-child(3){grid-column:1/-1;border-top:1px solid #8794a1}
+      .identity-grid{grid-template-columns:1fr}
+      .wide{grid-column:auto}
+      .filter-bar{grid-template-columns:1fr;position:relative;top:auto}
+      .item-top{grid-template-columns:55px 70px 1fr}
+      .static-grid{grid-template-columns:1fr}
+      .static-box{border-right:0;border-bottom:1px solid var(--border)}
+      .entry-grid{grid-template-columns:1fr}
+      .detail-fields{grid-template-columns:1fr}
+    }
+
+
+
+    .workflow-footer{
+      margin-top:2px;
+      padding:18px 20px;
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto;
+      gap:18px;
+      align-items:center;
+      border:1px solid var(--border);
+      border-radius:17px;
+      background:#fff;
+      box-shadow:var(--shadow);
+    }
+    .workflow-steps{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:9px;
+    }
+    .workflow-step{
+      min-height:58px;
+      padding:9px 10px;
+      display:flex;
+      align-items:center;
+      gap:9px;
+      border:1px solid #e0e7ed;
+      border-radius:11px;
+      background:#f9fbfc;
+    }
+    .workflow-step .number{
+      flex:0 0 28px;
+      width:28px;height:28px;border-radius:50%;
+      display:grid;place-items:center;
+      color:#728396;background:#e8edf1;
+      font-size:11px;font-weight:900;
+    }
+    .workflow-step strong{display:block;font-size:11px;color:#3b5164}
+    .workflow-step span{display:block;margin-top:3px;font-size:9px;color:#83919e}
+    .workflow-step.active{border-color:#a9d1eb;background:#f1f9ff}
+    .workflow-step.active .number{color:#fff;background:var(--blue)}
+    .workflow-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+    .btn-next{background:linear-gradient(135deg,var(--navy),var(--blue-2));color:#fff}
+    .session-strip{
+      margin-bottom:12px;padding:10px 13px;
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+      border:1px solid #cbddec;border-radius:12px;background:#f3f9fd;
+      color:#425a6f;font-size:11px;
+    }
+    .session-strip strong{color:var(--navy)}
+
+    @media(max-width:980px){
+      .workflow-footer{grid-template-columns:1fr}
+      .workflow-actions{justify-content:flex-start}
+    }
+    @media(max-width:650px){
+      .workflow-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .workflow-actions{display:grid;grid-template-columns:1fr}
+      .workflow-actions .btn{width:100%}
+    }
+
+    @media print{
+      body{background:#fff;font-size:10px}
+      .topbar,.sidebar,.filter-bar,.toast,.no-print,.workflow-footer{display:none!important}
+      .layout{width:100%;display:block;margin:0}
+      .main{display:block}
+      .document-head,.section{box-shadow:none;border-radius:0}
+      .section{margin-top:8px;break-inside:auto}
+      .section-header{background:#175a8c!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .section-body{display:block!important;padding:0}
+      .audit-item{border-radius:0;break-inside:avoid;margin-bottom:4px}
+      .item-top{grid-template-columns:40px 55px 1fr}
+      .static-grid{grid-template-columns:1fr 1fr}
+      .entry-grid{grid-template-columns:140px 1fr;padding:8px}
+      .detail-fields{grid-template-columns:repeat(2,1fr)}
+      textarea,input,select{border:0!important;padding:2px!important}
+      .radio-option span{min-height:26px;padding:2px}
+      .institution{min-height:70px}
+      @page{size:A4 landscape;margin:8mm}
+    }
+  </style>
 </head>
 <body>
-<header>
-  <h1>Form 1B AMI</h1>
-  <p>Sistem semi-digital AMI: auditor memverifikasi bukti yang disiapkan auditee. Link/upload tidak diwajibkan pada versi ini.</p>
-</header>
-<nav><a href="index.html" class="">Index</a>
-<a href="dashboard.html" class="">Dashboard</a>
-<a href="form1b.html" class="active">Form 1B</a>
-<a href="form2.html" class="">Form 2</a>
-<a href="form3.html" class="">Form 3</a>
-<a href="form4.html" class="">Form 4</a></nav>
-<main class="container">
-<section class="card">
-  <h2>Identitas Audit</h2>
-  <div class="note">Isi sekali saja. Data ini otomatis tampil di Dashboard, Form 2, Form 3, dan Form 4.</div>
-  <div class="grid">
-    <div><label for="namaProdi">Nama Prodi</label><input id="namaProdi" type="text" placeholder="Contoh: Pendidikan Bahasa Inggris"></div>
-    <div><label for="namaAuditor">Nama Auditor</label><input id="namaAuditor" type="text" placeholder="Nama auditor"></div>
-    <div><label for="namaAuditee">Nama Auditee</label><input id="namaAuditee" type="text" placeholder="Nama auditee / kaprodi"></div>
-    <div><label for="tanggalAudit">Tanggal Audit</label><input id="tanggalAudit" type="date"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">AMI</div>
+      <div>
+        <h1>SIAMI UNRIKA</h1>
+        <p>Form 1b · Checklist Kinerja Program Studi</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-soft" onclick="returnDashboard()">← Dashboard</button>
+      <button class="btn btn-soft" onclick="openDrive()">Buka Folder Bukti Jika Ada</button>
+      <button class="btn btn-soft" onclick="exportData()">Ekspor Cadangan</button>
+      <label class="btn btn-soft" for="importFile">Impor Cadangan</label>
+      <input id="importFile" type="file" accept=".json" class="hidden" onchange="importData(event)">
+      <button class="btn btn-soft" onclick="window.print()">Cetak / PDF</button>
+      <button class="btn btn-primary" onclick="saveAll(true)">Simpan Form 1b</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h3>Progres Pemeriksaan</h3>
+        <div class="progress-circle" id="progressCircle"><strong id="progressPercent">0%</strong></div>
+        <div class="kpis">
+          <div class="kpi"><strong id="completedCount">0</strong><span>Butir diperiksa</span></div>
+          <div class="kpi"><strong>59</strong><span>Total butir</span></div>
+          <div class="kpi"><strong id="findingCount">0</strong><span>PB/OB/Mi/Ma</span></div>
+          <div class="kpi"><strong id="form2Count">0</strong><span>Masuk Form 2</span></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>Ringkasan Hasil Bukti</h3>
+        <div class="kpis">
+          <div class="kpi"><strong id="countA">0</strong><span>Sesuai</span></div>
+          <div class="kpi"><strong id="countS">0</strong><span>Sebagian sesuai</span></div>
+          <div class="kpi"><strong id="countT">0</strong><span>Tidak sesuai/tersedia</span></div>
+          <div class="kpi"><strong id="countBlank">59</strong><span>Belum diperiksa</span></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>Informasi Penyimpanan</h3>
+        <p class="small">
+          Isian disimpan otomatis pada browser perangkat ini. Gunakan
+          <strong>Ekspor Cadangan</strong> sebelum berpindah perangkat.
+          Pada tahap integrasi berikutnya, data akan disimpan ke Google Sheets.
+        </p>
+        <button class="btn btn-danger" style="width:100%" onclick="resetForm()">Kosongkan Isian</button>
+      </section>
+    </aside>
+
+    <main class="main">
+      <section class="document-head">
+        <div class="institution">
+          <div><div class="seal">UNRIKA</div></div>
+          <div>
+            <div>
+              <h2>UNIVERSITAS RIAU KEPULAUAN</h2>
+              <h3>LEMBAGA PENJAMINAN MUTU INTERNAL</h3>
+            </div>
+          </div>
+          <div class="doc-number">
+            <strong>No. Dokumen</strong><br>
+            KKA-S……-01
+          </div>
+        </div>
+
+        <div class="doc-title">
+          <h2>BORANG AUDIT MUTU INTERNAL</h2>
+          <h3>FORM 1b - CHECKLIST KINERJA PROGRAM STUDI</h3>
+        </div>
+
+        <div class="identity-grid">
+          <div class="identity-field">
+            <label>Auditi / Program Studi</label>
+            <input id="prodi" data-meta type="text">
+          </div>
+          <div class="identity-field">
+            <label>Tahap Audit</label>
+            <input id="tahapAudit" data-meta type="text" value="Kriteria 1-9 dan Monev Kinerja">
+          </div>
+          <div class="identity-field">
+            <label>Tahun Akademik</label>
+            <input id="tahunAkademik" data-meta type="text" value="2025/2026">
+          </div>
+          <div class="identity-field">
+            <label>UPPS / Fakultas</label>
+            <input id="fakultas" data-meta type="text">
+          </div>
+          <div class="identity-field">
+            <label>Lokasi</label>
+            <input id="lokasi" data-meta type="text">
+          </div>
+          <div class="identity-field">
+            <label>Tanggal Audit</label>
+            <input id="tanggalAudit" data-meta type="date">
+          </div>
+          <div class="identity-field">
+            <label>Wakil Auditi</label>
+            <input id="wakilAuditi" data-meta type="text">
+          </div>
+          <div class="identity-field">
+            <label>Auditor Ketua</label>
+            <input id="auditorKetua" data-meta type="text">
+          </div>
+          <div class="identity-field">
+            <label>Auditor Anggota</label>
+            <input id="auditorAnggota" data-meta type="text">
+          </div>
+          <div class="identity-field">
+            <label>Ruang Lingkup</label>
+            <input id="ruangLingkup" data-meta type="text">
+          </div>
+          <div class="identity-field">
+            <label>Periode Data</label>
+            <input id="periodeData" data-meta type="text" value="s.d. 31 Juli 2026">
+          </div>
+          <div class="identity-field">
+            <label>Waktu Audit</label>
+            <input id="waktuAudit" data-meta type="text" placeholder="Contoh: 08.00–15.00 WIB">
+          </div>
+          <div class="identity-field wide">
+            <label>Folder/Link Bukti Jika Ada (Opsional)</label>
+            <input id="folderDriveUrl" data-meta type="text" placeholder="Opsional: link Google Drive atau keterangan lokasi bukti">
+          </div>
+          <div class="identity-field">
+            <label>ID Audit</label>
+            <input id="auditId" data-meta type="text" placeholder="AUDIT-2026-PBI-001">
+          </div>
+        </div>
+
+        <div class="instruction">
+          <strong>Petunjuk:</strong> Auditor memeriksa bukti fisik/softcopy/link yang sudah disiapkan auditee.
+          Auditor tidak perlu mengunggah dokumen dan kolom folder/link bukti bersifat opsional.
+          Pilih hasil verifikasi bukti, kemudian sistem memberi saran klasifikasi otomatis. Auditor tetap dapat mengubah klasifikasi final jika diperlukan.
+        </div>
+      </section>
+
+      <section class="filter-bar">
+        <input class="input" id="searchInput" type="search"
+               placeholder="Cari kode, aspek, indikator, atau bukti..."
+               oninput="applyFilters()">
+        <select id="sectionFilter" onchange="applyFilters()">
+          <option value="">Semua kelompok audit</option>
+        </select>
+      </section>
+
+      <div id="formContainer"></div>
+
+      <section class="workflow-footer no-print" aria-label="Navigasi tahapan audit">
+        <div>
+          <div class="session-strip">
+            <span>Pengguna aktif: <strong id="activeUserName">Auditor SIAMI</strong></span>
+            <span id="lastSavedText">Belum pernah disimpan</span>
+          </div>
+          <div class="workflow-steps">
+            <div class="workflow-step active">
+              <div class="number">1</div>
+              <div><strong>Form 1b</strong><span id="workflowForm1Status">Sedang dikerjakan</span></div>
+            </div>
+            <div class="workflow-step">
+              <div class="number">2</div>
+              <div><strong>Form 2</strong><span>Ringkasan temuan</span></div>
+            </div>
+            <div class="workflow-step">
+              <div class="number">3</div>
+              <div><strong>Form 3</strong><span>Deskripsi temuan</span></div>
+            </div>
+            <div class="workflow-step">
+              <div class="number">4</div>
+              <div><strong>Form 4</strong><span>PTK dan verifikasi</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="workflow-actions">
+          <button class="btn btn-soft" type="button" onclick="returnDashboard()">← Kembali ke Dashboard</button>
+          <button class="btn btn-primary" type="button" onclick="saveAll(true)">Simpan Draft</button>
+          <button class="btn btn-next" type="button" onclick="continueToForm2()">Lanjut ke Form 2 →</button>
+        </div>
+      </section>
+    </main>
   </div>
-  <div class="grid" style="margin-top:12px;">
-    <div><label for="periodeAudit">Periode Audit</label><input id="periodeAudit" type="text" placeholder="Contoh: Tahun Akademik 2025/2026"></div>
-  </div>
-</section>
-<section class="card">
-  <h2>Form 1B - Lembar Kerja Verifikasi Auditor</h2>
-  <div class="note">Auditor cukup memeriksa bukti fisik/softcopy yang disiapkan auditee, lalu memilih hasil verifikasi. Tidak ada upload wajib dan link bukti tidak wajib.</div>
-  <div class="btn-row">
-    <button class="btn-primary" onclick="addAuditRow()">Tambah Butir Audit</button>
-    <button class="btn-secondary" onclick="saveAllFromForm1B(true)">Simpan</button>
-    <button class="btn-secondary" onclick="window.print()">Cetak / Simpan PDF</button>
-    <button class="btn-danger" onclick="clearAllData()">Hapus Semua Data</button>
-  </div>
-  <div class="table-wrapper">
-    <table>
-      <thead>
-        <tr>
-          <th style="width:45px;">No.</th>
-          <th style="min-width:150px;">Standar/Kriteria</th>
-          <th style="min-width:220px;">Indikator/Butir Audit</th>
-          <th style="min-width:200px;">Bukti yang Diperiksa</th>
-          <th style="min-width:120px;">Jenis Bukti</th>
-          <th style="min-width:220px;">Keterangan Lokasi/Link Bukti Jika Ada</th>
-          <th style="min-width:150px;">Hasil Verifikasi Auditor</th>
-          <th style="min-width:190px;">Catatan Auditor</th>
-          <th style="min-width:120px;">Saran Status Otomatis</th>
-          <th style="min-width:130px;">Status Final Auditor</th>
-          <th style="min-width:190px;">Rekomendasi Perbaikan</th>
-          <th style="width:70px;">Aksi</th>
-        </tr>
-      </thead>
-      <tbody id="form1bBody"></tbody>
-    </table>
-  </div>
-</section>
-</main>
-<script>
-const STORAGE_KEY="ami_form_audit_multifile_v2";const FOLLOWUP_KEY="ami_form4_followup_v2";let auditRows=[];
-const defaultRows=[{id:1,standar:"Standar Pendidikan",indikator:"Ketersediaan dokumen kurikulum program studi.",bukti:"Dokumen kurikulum, SK penetapan kurikulum, berita acara penyusunan/review kurikulum.",jenis:"Softcopy/Fisik",lokasi:"",verifikasi:"",catatan:"",saranStatus:"",statusFinal:"",rekomendasi:""},{id:2,standar:"Standar Pendidikan",indikator:"Pelaksanaan monitoring dan evaluasi pembelajaran.",bukti:"Laporan monev pembelajaran, instrumen monev, rekap hasil evaluasi, tindak lanjut.",jenis:"Softcopy/Fisik",lokasi:"",verifikasi:"",catatan:"",saranStatus:"",statusFinal:"",rekomendasi:""},{id:3,standar:"Standar Penelitian",indikator:"Ketersediaan data luaran penelitian dosen tetap.",bukti:"Daftar publikasi, artikel, DOI/link jurnal, sertifikat HKI, prosiding, atau laporan penelitian.",jenis:"Softcopy/Link",lokasi:"",verifikasi:"",catatan:"",saranStatus:"",statusFinal:"",rekomendasi:""}];
-function loadData(){const saved=localStorage.getItem(STORAGE_KEY);if(saved){try{const data=JSON.parse(saved);auditRows=data.auditRows||[];return data}catch(e){console.error(e)}}const data={identity:{namaProdi:"",namaAuditor:"",namaAuditee:"",tanggalAudit:"",periodeAudit:""},auditRows:defaultRows};auditRows=data.auditRows;localStorage.setItem(STORAGE_KEY,JSON.stringify(data));return data}
-function saveData(data){localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}
-function getIdentityFromPage(){return{namaProdi:document.getElementById("namaProdi")?.value||"",namaAuditor:document.getElementById("namaAuditor")?.value||"",namaAuditee:document.getElementById("namaAuditee")?.value||"",tanggalAudit:document.getElementById("tanggalAudit")?.value||"",periodeAudit:document.getElementById("periodeAudit")?.value||""}}
-function setIdentityToPage(identity){if(document.getElementById("namaProdi"))document.getElementById("namaProdi").value=identity.namaProdi||"";if(document.getElementById("namaAuditor"))document.getElementById("namaAuditor").value=identity.namaAuditor||"";if(document.getElementById("namaAuditee"))document.getElementById("namaAuditee").value=identity.namaAuditee||"";if(document.getElementById("tanggalAudit"))document.getElementById("tanggalAudit").value=identity.tanggalAudit||"";if(document.getElementById("periodeAudit"))document.getElementById("periodeAudit").value=identity.periodeAudit||""}
-function saveIdentityOnly(){const data=loadData();data.identity=getIdentityFromPage();data.auditRows=auditRows;saveData(data);renderAllCommon()}
-function saveAllFromForm1B(showAlert=true){const data=loadData();data.identity=getIdentityFromPage();data.auditRows=auditRows;saveData(data);renderAllCommon();if(showAlert)alert("Data berhasil disimpan.")}
-function clearAllData(){if(!confirm("Yakin ingin menghapus semua data audit?"))return;localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(FOLLOWUP_KEY);const data=loadData();setIdentityToPage(data.identity);auditRows=data.auditRows;renderForm1B();renderAllCommon()}
-function escapeHTML(value){if(!value)return"";return String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;")}
-function suggestStatus(verifikasi){switch(verifikasi){case"sesuai_praktik_baik":return"PB";case"sesuai":return"Sesuai";case"sebagian_sesuai":return"OB";case"tidak_sesuai":return"KTS Minor";case"tidak_tersedia":return"KTS Mayor";case"tidak_dapat_diakses":return"OB";case"tidak_relevan":return"Perlu Review";default:return""}}
-function getStatusClass(status){if(status==="Sesuai")return"status-sesuai";if(status==="PB")return"status-pb";if(status==="OB")return"status-ob";if(status==="KTS Minor")return"status-minor";if(status==="KTS Mayor")return"status-mayor";return"status-review"}
-function statusBadge(status){if(!status)return`<span class="status-box status-review">-</span>`;return`<span class="status-box ${getStatusClass(status)}">${escapeHTML(status)}</span>`}
-function formatVerification(value){const labels={sesuai_praktik_baik:"Sesuai + Praktik Baik",sesuai:"Sesuai",sebagian_sesuai:"Sebagian Sesuai",tidak_sesuai:"Tidak Sesuai",tidak_tersedia:"Tidak Tersedia",tidak_dapat_diakses:"Tidak Dapat Diakses",tidak_relevan:"Tidak Relevan"};return labels[value]||"-"}
-function isFinding(row){return["PB","OB","KTS Minor","KTS Mayor"].includes(row.statusFinal)}
-function needsFollowUp(row){return["OB","KTS Minor","KTS Mayor"].includes(row.statusFinal)}
-function getCounts(){const counts={"Sesuai":0,"PB":0,"OB":0,"KTS Minor":0,"KTS Mayor":0,"Perlu Review":0,"Belum Diisi":0};auditRows.forEach(row=>{if(!row.statusFinal)counts["Belum Diisi"]++;else if(counts[row.statusFinal]!==undefined)counts[row.statusFinal]++});return counts}
-function renderIdentityPanel(targetId){const target=document.getElementById(targetId);if(!target)return;const data=loadData();const identity=data.identity||{};target.innerHTML=`<div class="identity-box"><strong>Nama Prodi</strong>${escapeHTML(identity.namaProdi)||"-"}</div><div class="identity-box"><strong>Auditor</strong>${escapeHTML(identity.namaAuditor)||"-"}</div><div class="identity-box"><strong>Auditee</strong>${escapeHTML(identity.namaAuditee)||"-"}</div><div class="identity-box"><strong>Tanggal Audit</strong>${escapeHTML(identity.tanggalAudit)||"-"}</div>`}
-function renderSummaryCards(targetId){const target=document.getElementById(targetId);if(!target)return;const counts=getCounts();const statuses=["Sesuai","PB","OB","KTS Minor","KTS Mayor","Belum Diisi"];target.innerHTML=statuses.map(status=>`<div class="summary-card"><div class="number">${counts[status]||0}</div><div class="label">${escapeHTML(status)}</div></div>`).join("")}
-function addAuditRow(){auditRows.push({id:Date.now(),standar:"",indikator:"",bukti:"",jenis:"",lokasi:"",verifikasi:"",catatan:"",saranStatus:"",statusFinal:"",rekomendasi:""});renderForm1B();saveAllFromForm1B(false)}
-function deleteAuditRow(id){if(!confirm("Hapus butir audit ini?"))return;auditRows=auditRows.filter(row=>row.id!==id);renderForm1B();saveAllFromForm1B(false)}
-function updateRow(id,field,value){const row=auditRows.find(item=>item.id===id);if(!row)return;const oldSuggestion=row.saranStatus;row[field]=value;if(field==="verifikasi"){row.saranStatus=suggestStatus(value);if(!row.statusFinal||row.statusFinal===oldSuggestion)row.statusFinal=row.saranStatus}renderForm1B();saveAllFromForm1B(false)}
-function renderForm1B(){const body=document.getElementById("form1bBody");if(!body)return;body.innerHTML="";auditRows.forEach((row,index)=>{const tr=document.createElement("tr");tr.innerHTML=`<td style="text-align:center;">${index+1}</td><td><textarea oninput="updateRow(${row.id}, 'standar', this.value)">${escapeHTML(row.standar)}</textarea></td><td><textarea oninput="updateRow(${row.id}, 'indikator', this.value)">${escapeHTML(row.indikator)}</textarea></td><td><textarea oninput="updateRow(${row.id}, 'bukti', this.value)">${escapeHTML(row.bukti)}</textarea></td><td><select onchange="updateRow(${row.id}, 'jenis', this.value)"><option value="">Pilih</option>${["Fisik","Softcopy","Link","Softcopy/Fisik","Softcopy/Link","Wawancara","Observasi"].map(opt=>`<option value="${opt}" ${row.jenis===opt?"selected":""}>${opt}</option>`).join("")}</select></td><td><textarea placeholder="Opsional. Contoh: dokumen fisik di prodi / softcopy ditunjukkan auditee / link jika ada" oninput="updateRow(${row.id}, 'lokasi', this.value)">${escapeHTML(row.lokasi)}</textarea><div class="small">Tidak wajib diisi.</div></td><td><select onchange="updateRow(${row.id}, 'verifikasi', this.value)"><option value="">Pilih hasil</option><option value="sesuai_praktik_baik" ${row.verifikasi==="sesuai_praktik_baik"?"selected":""}>Sesuai + Praktik Baik</option><option value="sesuai" ${row.verifikasi==="sesuai"?"selected":""}>Sesuai</option><option value="sebagian_sesuai" ${row.verifikasi==="sebagian_sesuai"?"selected":""}>Sebagian Sesuai</option><option value="tidak_sesuai" ${row.verifikasi==="tidak_sesuai"?"selected":""}>Tidak Sesuai</option><option value="tidak_tersedia" ${row.verifikasi==="tidak_tersedia"?"selected":""}>Tidak Tersedia</option><option value="tidak_dapat_diakses" ${row.verifikasi==="tidak_dapat_diakses"?"selected":""}>Tidak Dapat Diakses</option><option value="tidak_relevan" ${row.verifikasi==="tidak_relevan"?"selected":""}>Tidak Relevan</option></select></td><td><textarea oninput="updateRow(${row.id}, 'catatan', this.value)" placeholder="Catatan auditor jika diperlukan">${escapeHTML(row.catatan)}</textarea></td><td style="text-align:center;">${statusBadge(row.saranStatus)}</td><td><select onchange="updateRow(${row.id}, 'statusFinal', this.value)"><option value="">Pilih status</option>${["Sesuai","PB","OB","KTS Minor","KTS Mayor","Perlu Review"].map(opt=>`<option value="${opt}" ${row.statusFinal===opt?"selected":""}>${opt}</option>`).join("")}</select></td><td><textarea oninput="updateRow(${row.id}, 'rekomendasi', this.value)" placeholder="Isi jika ada temuan/perbaikan">${escapeHTML(row.rekomendasi)}</textarea></td><td style="text-align:center;"><button class="btn-danger" onclick="deleteAuditRow(${row.id})">Hapus</button></td>`;body.appendChild(tr)})}
-function renderForm2(){const body=document.getElementById("form2Body");if(!body)return;const findings=auditRows.filter(isFinding);if(findings.length===0){body.innerHTML=`<tr><td colspan="8" class="no-data">Belum ada temuan/praktik baik yang terisi.</td></tr>`;return}body.innerHTML=findings.map((row,index)=>`<tr><td style="text-align:center;">${index+1}</td><td>${escapeHTML(row.standar)}</td><td>${escapeHTML(row.indikator)}</td><td>${escapeHTML(row.bukti)}</td><td>${formatVerification(row.verifikasi)}</td><td style="text-align:center;">${statusBadge(row.statusFinal)}</td><td>${escapeHTML(row.catatan)}</td><td>${escapeHTML(row.rekomendasi)}</td></tr>`).join("")}
-function renderForm3(){const body=document.getElementById("form3Body");if(!body)return;const counts=getCounts();const descriptions={"Sesuai":"Bukti sesuai dengan indikator audit.","PB":"Terdapat praktik baik yang dapat dipertahankan atau direplikasi.","OB":"Observasi/perlu perhatian, belum menjadi ketidaksesuaian serius.","KTS Minor":"Ketidaksesuaian ringan yang membutuhkan perbaikan.","KTS Mayor":"Ketidaksesuaian mayor/serius yang membutuhkan tindak lanjut prioritas.","Perlu Review":"Butir perlu ditinjau kembali oleh auditor.","Belum Diisi":"Auditor belum memilih status final."};body.innerHTML=Object.keys(counts).map(status=>`<tr><td style="text-align:center;">${statusBadge(status)}</td><td style="text-align:center;font-weight:bold;">${counts[status]}</td><td>${descriptions[status]}</td></tr>`).join("")}
-function loadFollowupData(){try{return JSON.parse(localStorage.getItem(FOLLOWUP_KEY))||{}}catch(e){return{}}}
-function saveFollowupData(data){localStorage.setItem(FOLLOWUP_KEY,JSON.stringify(data))}
-function updateFollowup(rowId,field,value){const data=loadFollowupData();if(!data[rowId])data[rowId]={};data[rowId][field]=value;saveFollowupData(data)}
-function renderForm4(){const body=document.getElementById("form4Body");if(!body)return;const followUps=auditRows.filter(needsFollowUp);const followupData=loadFollowupData();if(followUps.length===0){body.innerHTML=`<tr><td colspan="8" class="no-data">Belum ada temuan yang memerlukan tindak lanjut.</td></tr>`;return}body.innerHTML=followUps.map((row,index)=>{const saved=followupData[row.id]||{};return`<tr><td style="text-align:center;">${index+1}</td><td>${escapeHTML(row.standar)}</td><td>${escapeHTML(row.indikator)}<br><br><strong>Catatan:</strong> ${escapeHTML(row.catatan)}</td><td style="text-align:center;">${statusBadge(row.statusFinal)}</td><td>${escapeHTML(row.rekomendasi)}</td><td><textarea placeholder="Diisi auditee setelah audit" oninput="updateFollowup(${row.id}, 'rencana', this.value)">${escapeHTML(saved.rencana)}</textarea></td><td><input type="date" value="${escapeHTML(saved.targetWaktu)}" onchange="updateFollowup(${row.id}, 'targetWaktu', this.value)" /></td><td><input type="text" placeholder="Nama penanggung jawab" value="${escapeHTML(saved.pic)}" oninput="updateFollowup(${row.id}, 'pic', this.value)" /></td></tr>`}).join("")}
-function renderAllCommon(){renderIdentityPanel("identityPanel");renderIdentityPanel("identityPanel2");renderIdentityPanel("identityPanel3");renderIdentityPanel("identityPanel4");renderSummaryCards("summaryCards");renderSummaryCards("dashboardCards");renderForm2();renderForm3();renderForm4()}
-function initPage(){const data=loadData();setIdentityToPage(data.identity||{});auditRows=data.auditRows||[];["namaProdi","namaAuditor","namaAuditee","tanggalAudit","periodeAudit"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener("input",saveIdentityOnly)});renderForm1B();renderAllCommon()}
-document.addEventListener("DOMContentLoaded",initPage);
-</script>
+
+  <div class="toast" id="toast">Data tersimpan.</div>
+
+  <script>
+    const FORM_ITEMS = [{"no":1,"kode":"1.1","aspek":"Ketepatan dan keselarasan visi keilmuan program studi","indikator":"Visi keilmuan menunjukkan kekhasan PS, berwawasan ke depan, relevan dengan IPTEKS dan kebutuhan masyarakat, serta selaras dengan VMTS UPPS/PT.","bukti":"Dokumen visi keilmuan PS; dokumen VMTS UPPS/PT; dokumen pengesahan.","acuan":"-","kelompok":"1. VISI KEILMUAN/VMTS"},{"no":2,"kode":"1.2","aspek":"Mekanisme penyusunan visi keilmuan dan keterlibatan pemangku kepentingan","indikator":"Penyusunan melibatkan pimpinan, dosen, mahasiswa, tenaga kependidikan, alumni, pengguna lulusan, pakar/asosiasi/mitra.","bukti":"Undangan; daftar hadir; berita acara; notulen; dokumentasi; masukan stakeholder; rumusan akhir.","acuan":"-","kelompok":"1. VISI KEILMUAN/VMTS"},{"no":3,"kode":"1.3","aspek":"Sosialisasi dan tingkat pemahaman visi keilmuan","indikator":"Sosialisasi dilaksanakan melalui forum dan media yang relevan; pemahaman stakeholder diukur, dianalisis, dievaluasi, dan ditindaklanjuti.","bukti":"Bukti sosialisasi; instrumen survei; hasil pengukuran; analisis; laporan evaluasi; tindak lanjut.","acuan":"-","kelompok":"1. VISI KEILMUAN/VMTS"},{"no":4,"kode":"1.4","aspek":"Visi keilmuan sebagai rujukan pengembangan program studi","indikator":"Visi keilmuan menjadi rujukan kurikulum, pembelajaran, penelitian, dan PkM.","bukti":"Matriks keterkaitan visi dengan CPL/kurikulum, RPS, roadmap penelitian, dan roadmap PkM.","acuan":"-","kelompok":"1. VISI KEILMUAN/VMTS"},{"no":5,"kode":"1.5","aspek":"Renstra, Renop, dan matriks pencapaian sasaran program studi","indikator":"PS memiliki dokumen perencanaan operasional dan indikator tahunan yang diturunkan dari Renstra universitas/UPPS.","bukti":"Renstra UPPS/PS; Renop; program kerja; matriks target dan capaian; bukti pengesahan.","acuan":"Program unit kerja diukur setiap tahun melalui indikator pendidikan, penelitian-PkM, kemahasiswaan-alumni, dan tata kelola.","kelompok":"1. VISI KEILMUAN/VMTS"},{"no":6,"kode":"1.6","aspek":"Evaluasi visi keilmuan dan tindak lanjut","indikator":"Evaluasi mengidentifikasi kelebihan/kekurangan, menggunakan parameter yang sesuai, terdokumentasi, dan menghasilkan tindak lanjut.","bukti":"Laporan evaluasi; data pendukung; notulen; rekomendasi; bukti tindak lanjut.","acuan":"-","kelompok":"1. VISI KEILMUAN/VMTS"},{"no":7,"kode":"2.1","aspek":"Kelengkapan tata pamong","indikator":"Tersedia struktur organisasi, uraian tugas, staffing, tata hubungan, mekanisme, dan sistem kontrol.","bukti":"Struktur organisasi UPPS/PS; SK pejabat; uraian tugas; mekanisme koordinasi dan kontrol.","acuan":"-","kelompok":"2. TATA PAMONG DAN TATA KELOLA"},{"no":8,"kode":"2.2","aspek":"Penerapan prinsip good governance","indikator":"Tata pamong dilaksanakan secara kredibel, transparan, akuntabel, bertanggung jawab, dan adil.","bukti":"Dokumen proses pemilihan/penetapan; laporan program kerja; laporan pertanggungjawaban.","acuan":"-","kelompok":"2. TATA PAMONG DAN TATA KELOLA"},{"no":9,"kode":"2.3","aspek":"Pelaksanaan enam fungsi manajemen","indikator":"Pimpinan melaksanakan perencanaan, pengorganisasian, penempatan personel, pelaksanaan, pengendalian/pengawasan, dan pelaporan.","bukti":"Program kerja; pembagian tugas; bukti pelaksanaan; laporan pertanggungjawaban kegiatan.","acuan":"-","kelompok":"2. TATA PAMONG DAN TATA KELOLA"},{"no":10,"kode":"2.4","aspek":"Evaluasi kinerja pimpinan dan pengelola program studi","indikator":"Kinerja struktural dinilai secara periodik, dianalisis, dan ditindaklanjuti.","bukti":"Instrumen penilaian kinerja pimpinan/pengelola PS; rekap hasil evaluasi; laporan analisis; notulen rapat evaluasi; rencana tindak lanjut.","acuan":"Penilaian berbasis kinerja: acuan universitas 60% sangat baik dan 40% baik.","kelompok":"2. TATA PAMONG DAN TATA KELOLA"},{"no":11,"kode":"2.5","aspek":"Kerja sama tridharma program studi","indikator":"Kerja sama pendidikan, penelitian, dan PkM dilaksanakan pada tingkat lokal/wilayah, nasional, dan/atau internasional.","bukti":"MoU/MoA/IA; surat tugas; laporan kegiatan; bukti luaran dan kebermanfaatan.","acuan":"Acuan universitas: 40 kerja sama penelitian/PkM pada 2026.","kelompok":"2. TATA PAMONG DAN TATA KELOLA"},{"no":12,"kode":"2.6","aspek":"Kebermanfaatan, keberlanjutan, dan kepuasan mitra kerjasama","indikator":"Kerja sama dimonitor dan dievaluasi berdasarkan manfaat, kepuasan mitra, hasil, dan keberlanjutannya.","bukti":"Instrumen monev; hasil survei mitra; analisis; laporan; tindak lanjut.","acuan":"-","kelompok":"2. TATA PAMONG DAN TATA KELOLA"},{"no":13,"kode":"2.7","aspek":"Kepuasan pemangku kepentingan internal dan eksternal","indikator":"Survei mencakup dosen, mahasiswa, tenaga kependidikan, alumni, pengguna lulusan, dan mitra; hasil dianalisis dan ditindaklanjuti.","bukti":"Data; laporan; FGD; publikasi hasil; tindak lanjut.","acuan":"-","kelompok":"2. TATA PAMONG DAN TATA KELOLA"},{"no":14,"kode":"3.1","aspek":"Rasio mahasiswa terhadap dosen tetap","indikator":"Rasio mahasiswa aktif terhadap DTPS memenuhi target dan dianalisis dampaknya terhadap mutu pembelajaran.","bukti":"Data mahasiswa aktif PDDikti; data DTPS; perhitungan rasio.","acuan":"Acuan Renstra universitas 2026: rasio 1:22. Non eksakta 1:30 (nanti cek)","kelompok":"3. MAHASISWA"},{"no":15,"kode":"3.2","aspek":"Ketersediaan dan kualitas layanan mahasiswa","indikator":"Layanan akademik, konseling, kesehatan, beasiswa, TI, karier, kebutuhan khusus, dan publikasi tersedia dan mudah diakses.","bukti":"Daftar layanan; laporan penggunaan; bukti sosialisasi.","acuan":"-","kelompok":"3. MAHASISWA"},{"no":16,"kode":"3.3","aspek":"Prestasi akademik dan nonakademik mahasiswa","indikator":"Mahasiswa memperoleh prestasi yang terdokumentasi pada tingkat lokal, nasional, dan/atau internasional.","bukti":"Daftar prestasi; sertifikat/piagam; surat tugas; foto; laporan kegiatan.","acuan":"Acuan monev: 6 mahasiswa terlibat lomba inovasi/kreativitas; target prodi ditetapkan sesuai kondisi.","kelompok":"3. MAHASISWA"},{"no":17,"kode":"3.4","aspek":"Karya inovatif dan publikasi mahasiswa","indikator":"Mahasiswa menghasilkan karya inovatif, HKI, buku/book chapter, produk, atau publikasi yang relevan.","bukti":"Produk/karya; sertifikat HKI; ISBN; tautan/terbitan publikasi; bukti afiliasi.","acuan":"-","kelompok":"3. MAHASISWA"},{"no":18,"kode":"3.5","aspek":"Kepuasan mahasiswa","indikator":"Kepuasan diukur secara periodik dengan instrumen yang sahih, dianalisis, dipublikasikan, dan ditindaklanjuti.","bukti":"Bukti tindak lanjut.","acuan":"Acuan IAPSK: tingkat kepuasan mahasiswa sekurang-kurangnya 75%.","kelompok":"3. MAHASISWA"},{"no":19,"kode":"4.1","aspek":"Analisis kebutuhan dan seleksi dosen/tendik","indikator":"Seleksi didasarkan pada analisis kebutuhan, pengumuman transparan, kompetensi, metode beragam, hasil, dan kesempatan banding.","bukti":"Analisis kebutuhan; pengumuman; instrumen seleksi; berita acara; hasil seleksi.","acuan":"-","kelompok":"4. DOSEN DAN TENAGA KEPENDIDIKAN"},{"no":20,"kode":"4.2","aspek":"Profil dan kesesuaian kompetensi DTPS","indikator":"DTPS memiliki NIDN/NIDK, kualifikasi, sertifikat pendidik/kompetensi, dan keahlian yang sesuai mata kuliah.","bukti":"Daftar DTPS; ijazah; jabatan akademik; serdos; sertifikat; CV; pemetaan MK.","acuan":"-","kelompok":"4. DOSEN DAN TENAGA KEPENDIDIKAN"},{"no":21,"kode":"4.3","aspek":"Kualifikasi akademik S3 dan studi lanjut","indikator":"Proporsi dosen S3 dan dosen studi lanjut ditingkatkan sesuai rencana pengembangan SDM.","bukti":"Data pendidikan; izin/tugas belajar; bukti studi lanjut; rencana pengembangan dosen.","acuan":"Acuan universitas 2026: 50 dosen S3 dan 15 dosen studi lanjut S3.","kelompok":"4. DOSEN DAN TENAGA KEPENDIDIKAN"},{"no":22,"kode":"4.4","aspek":"Jabatan akademik dan sertifikasi dosen","indikator":"Distribusi Asisten Ahli, Lektor, Lektor Kepala, Guru Besar, dan dosen bersertifikat memenuhi target pengembangan.","bukti":"SK jabatan akademik; sertifikat pendidik; matriks perkembangan jafung.","acuan":"Acuan universitas 2026: 100% dosen memiliki jafung; 10 Lektor Kepala; 3 Guru Besar.","kelompok":"4. DOSEN DAN TENAGA KEPENDIDIKAN"},{"no":23,"kode":"4.5","aspek":"Beban kerja dan kesesuaian penugasan DTPS","indikator":"BKD/EWMP berada dalam rentang yang ditetapkan dan mata kuliah sesuai kompetensi dosen.","bukti":"BKD/LKD; SK mengajar; jadwal; BAP; surat tugas penelitian/PkM/penunjang.","acuan":"Acuan IAPSK: BKD 12–16 SKS.","kelompok":"4. DOSEN DAN TENAGA KEPENDIDIKAN"},{"no":24,"kode":"4.6","aspek":"Beban pembimbingan tugas akhir","indikator":"Penugasan pembimbing utama proporsional dan pembimbingan terdokumentasi.","bukti":"SK pembimbing tugas akhir; daftar mahasiswa bimbingan per dosen; logbook/kartu bimbingan; jadwal bimbingan; bukti monitoring beban pembimbingan.","acuan":"-","kelompok":"4. DOSEN DAN TENAGA KEPENDIDIKAN"},{"no":25,"kode":"4.7","aspek":"Pengakuan/rekognisi kepakaran DTPS","indikator":"DTPS memperoleh rekognisi sebagai visiting lecturer, invited speaker, editor/reviewer, narasumber, tenaga ahli, atau penerima penghargaan.","bukti":"Sertifikat/piagam rekognisi; surat tugas; undangan sebagai narasumber/validator/reviewer/editor; SK kepakaran; bukti kegiatan dan dokumentasi.","acuan":"-","kelompok":"4. DOSEN DAN TENAGA KEPENDIDIKAN"},{"no":26,"kode":"4.8","aspek":"Pengembangan kompetensi DTPS","indikator":"DTPS mengikuti studi lanjut, sertifikasi, workshop/pelatihan, seminar, konferensi, atau program akademik relevan.","bukti":"Rencana pengembangan kompetensi dosen; daftar pelatihan/seminar/workshop; sertifikat; surat tugas; laporan kegiatan; rekap peningkatan kompetensi.","acuan":"-","kelompok":"4. DOSEN DAN TENAGA KEPENDIDIKAN"},{"no":27,"kode":"4.9","aspek":"Kualifikasi dan pengembangan tenaga kependidikan/laboran","indikator":"Jumlah dan kompetensi tendik/laboran sesuai kebutuhan layanan dan karakteristik program studi.","bukti":"Daftar tenaga kependidikan/laboran; ijazah/sertifikat kompetensi; uraian tugas; surat tugas; bukti pelatihan; rencana pengembangan tendik/laboran.","acuan":"-","kelompok":"4. DOSEN DAN TENAGA KEPENDIDIKAN"},{"no":28,"kode":"4.10","aspek":"Evaluasi dosen dan tenaga kependidikan","indikator":"Kinerja dosen dan tendik dimonitor, dievaluasi, dan ditindaklanjuti.","bukti":"Instrumen evaluasi dosen dan tendik; hasil evaluasi kinerja; rekap kehadiran/kinerja; laporan analisis; bukti tindak lanjut.","acuan":"Acuan monev universitas: kehadiran dosen/karyawan 97%.","kelompok":"4. DOSEN DAN TENAGA KEPENDIDIKAN"},{"no":29,"kode":"5.1","aspek":"Perencanaan dan pengelolaan keuangan","indikator":"Perencanaan, pelaksanaan, evaluasi, tindak lanjut, dan dukungan sistem informasi terdokumentasi.","bukti":"RKAT/RAB; laporan realisasi anggaran; dokumen penggunaan dana; laporan pertanggungjawaban; bukti audit/monitoring keuangan.","acuan":"-","kelompok":"5. KEUANGAN, SARANA, DAN PRASARANA"},{"no":30,"kode":"5.2","aspek":"Ketersediaan, aksesibilitas, dan kemanfaatan sarana prasarana","indikator":"Ruang, laboratorium/studio, peralatan, pustaka, dan fasilitas administrasi memadai, terawat, dan digunakan.","bukti":"Daftar sarana dan prasarana; inventaris; dokumentasi ruang/laboratorium; jadwal penggunaan; laporan pemeliharaan; hasil survei kepuasan pengguna.","acuan":"Acuan universitas: ruang laboratorium 2.000 m²; ruang kelas 9.500 m²; target prodi ditetapkan sesuai kebutuhan.","kelompok":"5. KEUANGAN, SARANA, DAN PRASARANA"},{"no":31,"kode":"5.3","aspek":"Ketersediaan dan pemanfaatan teknologi informasi","indikator":"SIAKAD, LMS, internet, perangkat, dan sistem data mendukung kegiatan akademik dan administrasi.","bukti":"Daftar layanan/aplikasi TI; akun/sistem informasi akademik; bukti penggunaan LMS/SIAKAD; laporan gangguan/pemeliharaan; dokumentasi akses internet.","acuan":"Acuan monev universitas: pemanfaatan SIAKAD 100%.","kelompok":"5. KEUANGAN, SARANA, DAN PRASARANA"},{"no":32,"kode":"6.1","aspek":"Pengembangan kurikulum berbasis luaran (OBE)","indikator":"Kurikulum disusun sistematis, lengkap, mutakhir, sesuai KKNI, koheren, berciri khas PS, dan disahkan.","bukti":"Dokumen kurikulum OBE; profil lulusan; CPL; matriks CPL-MK; bahan kajian; struktur kurikulum; SK pengesahan kurikulum.","acuan":"-","kelompok":"6. PENDIDIKAN"},{"no":33,"kode":"6.2","aspek":"Keterlibatan stakeholder dalam evaluasi dan pemutakhiran kurikulum","indikator":"Penyusunan/evaluasi melibatkan stakeholder internal dan eksternal serta menggunakan hasil tracer study.","bukti":"Undangan rapat/workshop kurikulum; daftar hadir stakeholder; notulen; berita acara; masukan alumni/pengguna; hasil tracer study; dokumen revisi kurikulum.","acuan":"-","kelompok":"6. PENDIDIKAN"},{"no":34,"kode":"6.3","aspek":"Kesesuaian CPL dengan profil lulusan dan KKNI/SKKNI","indikator":"CPL diturunkan dari profil lulusan, sesuai jenjang, dan terpetakan ke mata kuliah.","bukti":"Profil lulusan; rumusan CPL; matriks kesesuaian CPL dengan KKNI/SKKNI/standar profesi; pemetaan CPL ke mata kuliah.","acuan":"-","kelompok":"6. PENDIDIKAN"},{"no":35,"kode":"6.4","aspek":"Ketepatan struktur kurikulum dan kesempatan belajar di luar prodi","indikator":"Struktur kurikulum mendukung pencapaian CPL dan memberi kesempatan belajar di luar program studi sesuai ketentuan.","bukti":"Struktur kurikulum; sebaran mata kuliah; peta kurikulum; dokumen MBKM/belajar di luar prodi; daftar mahasiswa dan SKS luar prodi.","acuan":"-","kelompok":"6. PENDIDIKAN"},{"no":36,"kode":"6.5","aspek":"Ketersediaan dan kelengkapan RPS","indikator":"Seluruh mata kuliah memiliki RPS yang memuat CPL/CPMK, bahan kajian, metode, tahapan, pengalaman belajar, dan asesmen.","bukti":"Daftar seluruh mata kuliah; RPS; CPMK/Sub-CPMK; bahan kajian; metode pembelajaran; rubrik penilaian; bukti review RPS.","acuan":"Acuan Renstra 2026: 100% mata kuliah memiliki RPS.","kelompok":"6. PENDIDIKAN"},{"no":37,"kode":"6.6","aspek":"Pelaksanaan pembelajaran, metode, pembelajaran berbasis proyek, dan penilaian","indikator":"Pelaksanaan pembelajaran, metode dan pengalaman belajar—termasuk project-based learning—serta prinsip, teknik, instrumen, dokumentasi, dan umpan balik penilaian sesuai dengan RPS dan CPMK/CPL; dilaksanakan secara edukatif, autentik, objektif, akuntabel, transparan, bervariasi, proporsional, dan terdokumentasi.","bukti":"RPS; BAP/perkuliahan; daftar hadir; bahan ajar; tugas/proyek mahasiswa; instrumen/rubrik penilaian; bukti umpan balik dan nilai.","acuan":"Acuan Renstra 2026: kesesuaian RPS dengan pelaksanaan 100%.","kelompok":"6. PENDIDIKAN"},{"no":38,"kode":"6.7","aspek":"Integrasi penelitian dan PkM dalam pembelajaran","indikator":"Hasil penelitian/PkM dosen diintegrasikan ke RPS, materi, modul, studi kasus, atau tugas.","bukti":"RPS yang memuat integrasi penelitian/PkM; bahan ajar/modul/studi kasus; daftar penelitian/PkM dosen; bukti tugas mahasiswa terkait penelitian/PkM.","acuan":"Acuan IAPSK: integrasi penelitian/PkM dalam pembelajaran sekurang-kurangnya 50%; mata kuliah terintegrasi sekurang-kurangnya 25%.","kelompok":"6. PENDIDIKAN"},{"no":39,"kode":"6.8","aspek":"Praktikum, studio, bengkel, atau praktik lapangan","indikator":"Kegiatan praktik dilaksanakan dengan panduan, jadwal, fasilitas, asesmen, dokumentasi, dan monev yang memadai bila relevan.","bukti":"Panduan praktikum/praktik lapangan; jadwal; daftar hadir; modul praktik; dokumentasi kegiatan; rubrik penilaian; laporan hasil praktik.","acuan":"-","kelompok":"6. PENDIDIKAN"},{"no":40,"kode":"6.9","aspek":"Monitoring dan evaluasi proses pembelajaran","indikator":"Monev dilakukan periodik, mencakup kesesuaian proses, kinerja dosen, penilaian, remedial/pengayaan, dan tindak lanjut.","bukti":"Instrumen monev pembelajaran; jadwal monev; hasil monitoring; laporan evaluasi; rekomendasi; bukti tindak lanjut pembelajaran.","acuan":"Acuan Renstra: program evaluasi dan monitoring dilaksanakan setiap tahun.","kelompok":"6. PENDIDIKAN"},{"no":41,"kode":"6.10","aspek":"Peningkatan suasana akademik","indikator":"PS menyelenggarakan kuliah umum, seminar, lokakarya, kegiatan ilmiah mahasiswa, dosen tamu, atau praktisi.","bukti":"Jadwal dan laporan kuliah umum/seminar/lokakarya; surat tugas; daftar hadir; dokumentasi; materi narasumber; publikasi kegiatan.","acuan":"-","kelompok":"6. PENDIDIKAN"},{"no":42,"kode":"6.11","aspek":"Asesmen pencapaian CPL","indikator":"PS melakukan asesmen CPL dengan bukti sahih, menganalisis hasil, dan menindaklanjuti kesenjangan.","bukti":"Instrumen asesmen CPL; matriks CPL-CPMK-MK; rekap nilai/hasil asesmen; analisis ketercapaian CPL; laporan tindak lanjut.","acuan":"-","kelompok":"6. PENDIDIKAN"},{"no":43,"kode":"7.1","aspek":"Peta jalan penelitian program studi","indikator":"Roadmap mendukung visi keilmuan, relevan, memiliki fokus/tahapan, terintegrasi tridharma, dan didukung SDM.","bukti":"Roadmap penelitian PS; SK/pengesahan roadmap; matriks keterkaitan dengan visi keilmuan; daftar tema penelitian dosen; bukti sosialisasi/evaluasi roadmap.","acuan":"-","kelompok":"7. PENELITIAN"},{"no":44,"kode":"7.2","aspek":"Produktivitas dan sumber pendanaan penelitian DTPS","indikator":"Penelitian DTPS relevan dan didanai dari PT/mandiri, dalam negeri, dan/atau luar negeri.","bukti":"Daftar penelitian DTPS; kontrak/surat tugas penelitian; laporan penelitian; bukti pendanaan; luaran penelitian; rekap sumber dana.","acuan":"Acuan universitas 2026: 20 proposal penelitian.","kelompok":"7. PENELITIAN"},{"no":45,"kode":"7.3","aspek":"Kerja sama dan hibah penelitian","indikator":"DTPS mengikuti hibah kompetitif dan penelitian kerja sama antar lembaga/luar negeri.","bukti":"Proposal hibah; kontrak penelitian; MoU/MoA/IA penelitian; surat tugas; laporan kemajuan/akhir; bukti luaran kerja sama.","acuan":"Acuan monev: 25 kerja sama penelitian antar lembaga dan 2 kerja sama luar negeri.","kelompok":"7. PENELITIAN"},{"no":46,"kode":"7.4","aspek":"Pelibatan mahasiswa dalam penelitian DTPS","indikator":"Mahasiswa dilibatkan secara bermakna dalam proposal, pelaksanaan, pengolahan data, dan/atau luaran.","bukti":"Daftar penelitian yang melibatkan mahasiswa; nama mahasiswa; surat tugas; logbook; laporan penelitian; artikel/luaran bersama; dokumentasi kegiatan.","acuan":"-","kelompok":"7. PENELITIAN"},{"no":47,"kode":"8.1","aspek":"Peta jalan dan relevansi PkM","indikator":"Roadmap PkM mendukung visi keilmuan, memiliki fokus/tahapan, dan menjadi rujukan kegiatan dosen/mahasiswa.","bukti":"Roadmap PkM PS; SK/pengesahan roadmap; matriks keterkaitan dengan visi keilmuan; daftar kegiatan PkM; bukti sosialisasi/evaluasi roadmap.","acuan":"-","kelompok":"8. PENGABDIAN KEPADA MASYARAKAT"},{"no":48,"kode":"8.2","aspek":"Produktivitas, pendanaan, dan pelibatan mahasiswa dalam PkM","indikator":"PkM DTPS relevan, didanai dari berbagai sumber, dan melibatkan mahasiswa.","bukti":"Daftar kegiatan PkM DTPS; proposal/laporan PkM; bukti pendanaan; surat tugas; daftar mahasiswa terlibat; dokumentasi; luaran PkM.","acuan":"Acuan universitas 2026: 30 proposal PkM.","kelompok":"8. PENGABDIAN KEPADA MASYARAKAT"},{"no":49,"kode":"9.1","aspek":"IPK rata-rata lulusan","indikator":"IPK lulusan dihitung, dibandingkan dengan target, dianalisis, dan ditindaklanjuti.","bukti":"Data IPK lulusan; rekap lulusan per tahun; transkrip/rekap akademik; laporan analisis IPK; bukti tindak lanjut peningkatan capaian akademik.","acuan":"Acuan monev universitas 2026: IPK rata-rata 3,60.","kelompok":"9. LUARAN DAN CAPAIAN TRIDHARMA"},{"no":50,"kode":"9.2","aspek":"Prestasi mahasiswa","indikator":"Prestasi akademik dan nonakademik mahasiswa dianalisis berdasarkan tingkat dan jumlah.","bukti":"Daftar prestasi mahasiswa; sertifikat/piagam; surat tugas; dokumentasi kegiatan; rekap tingkat prestasi lokal/nasional/internasional.","acuan":"-","kelompok":"9. LUARAN DAN CAPAIAN TRIDHARMA"},{"no":51,"kode":"9.3","aspek":"Masa studi, kelulusan tepat waktu, dan keberhasilan studi","indikator":"PS memantau masa studi, persentase kelulusan tepat waktu, dan keberhasilan studi per angkatan.","bukti":"Data masa studi lulusan; data angkatan; rekap kelulusan tepat waktu; data DO/undur diri; laporan analisis keberhasilan studi; tindak lanjut.","acuan":"Acuan monev universitas 2026: masa studi rata-rata 3,8 tahun.","kelompok":"9. LUARAN DAN CAPAIAN TRIDHARMA"},{"no":52,"kode":"9.4","aspek":"Pelaksanaan tracer study","indikator":"Tracer study terkoordinasi, dilakukan rutin, mencakup pertanyaan inti, menargetkan populasi, dan digunakan untuk pengembangan.","bukti":"Instrumen tracer study; database alumni; laporan tracer study; rekap response rate; analisis hasil; publikasi hasil; tindak lanjut kurikulum/layanan.","acuan":"-","kelompok":"9. LUARAN DAN CAPAIAN TRIDHARMA"},{"no":53,"kode":"9.5","aspek":"Waktu tunggu lulusan","indikator":"Waktu tunggu memperoleh pekerjaan pertama dipantau dan dianalisis.","bukti":"Data waktu tunggu lulusan; hasil tracer study; rekap pekerjaan pertama; laporan analisis; bukti tindak lanjut peningkatan employability.","acuan":"Acuan monev universitas 2026: 90% lulusan bekerja dalam waktu kurang dari 6 bulan.","kelompok":"9. LUARAN DAN CAPAIAN TRIDHARMA"},{"no":54,"kode":"9.6","aspek":"Kesesuaian bidang kerja dan tingkat tempat kerja lulusan","indikator":"Kesesuaian pekerjaan dengan bidang PS serta tingkat lokal/nasional/internasional dianalisis.","bukti":"Data bidang kerja lulusan; hasil tracer study; rekap kesesuaian pekerjaan; data tingkat tempat kerja; laporan analisis; tindak lanjut.","acuan":"-","kelompok":"9. LUARAN DAN CAPAIAN TRIDHARMA"},{"no":55,"kode":"9.7","aspek":"Kepuasan pengguna lulusan","indikator":"Kepuasan pengguna terhadap kompetensi lulusan diukur, dianalisis, dan ditindaklanjuti.","bukti":"Instrumen survei pengguna lulusan; daftar pengguna; hasil survei; analisis kepuasan; laporan; bukti tindak lanjut perbaikan kurikulum/kompetensi lulusan.","acuan":"-","kelompok":"9. LUARAN DAN CAPAIAN TRIDHARMA"},{"no":56,"kode":"9.8","aspek":"Employability, kewirausahaan, dan studi lanjut","indikator":"Lulusan bekerja sesuai profil, berwirausaha, melanjutkan studi, atau mengikuti pendidikan profesi.","bukti":"Data alumni bekerja/berwirausaha/studi lanjut/pendidikan profesi; hasil tracer study; bukti usaha/studi lanjut; rekap profil lulusan.","acuan":"-","kelompok":"9. LUARAN DAN CAPAIAN TRIDHARMA"},{"no":57,"kode":"9.9","aspek":"Kemampuan bahasa Inggris lulusan","indikator":"Kemampuan bahasa Inggris lulusan diukur dan program peningkatan dilaksanakan.","bukti":"Data skor TOEFL/tes bahasa Inggris lulusan; sertifikat/hasil tes; program peningkatan bahasa Inggris; laporan evaluasi; tindak lanjut.","acuan":"Acuan monev universitas 2026: rata-rata TOEFL 500.","kelompok":"9. LUARAN DAN CAPAIAN TRIDHARMA"},{"no":58,"kode":"9.10","aspek":"Publikasi dan luaran mahasiswa","indikator":"Mahasiswa menghasilkan publikasi dan luaran penelitian/PkM secara mandiri atau bersama DTPS.","bukti":"Daftar publikasi/luaran mahasiswa; artikel/prosiding; DOI/link publikasi; sertifikat HKI/ISBN; produk; bukti keterlibatan DTPS bila ada.","acuan":"-","kelompok":"9. LUARAN DAN CAPAIAN TRIDHARMA"},{"no":59,"kode":"9.11","aspek":"Unsur pelaksana penjaminan mutu","indikator":"Tersedia GPM/UPM atau unsur pelaksana mutu yang sah dan berfungsi dan penjaminan mutu dilakukan secara berkala dan ditindaklanjuti.","bukti":"SK GPM/UPM/unsur pelaksana mutu; struktur organisasi mutu; jadwal AMI/monev; laporan audit/monev; RTM/RTL; bukti tindak lanjut mutu.","acuan":"-","kelompok":"9. PENJAMINAN MUTU"}];
+    const STORAGE_KEY = "siami_unrika_form1b_2026";
+    const SESSION_KEY = "siamiSession";
+    let state = { meta: {}, answers: {}, updatedAt: null };
+
+    function parseJSON(value) {
+      try { return JSON.parse(value || "null"); }
+      catch (error) { return null; }
+    }
+
+    function getSession() {
+      return parseJSON(sessionStorage.getItem(SESSION_KEY)) ||
+             parseJSON(localStorage.getItem(SESSION_KEY));
+    }
+
+    function initializeSessionData() {
+      const session = getSession();
+      if (!session) {
+        window.location.replace("index.html");
+        return false;
+      }
+
+      const name = session.name || "Auditor SIAMI";
+      const role = session.roleLabel || "Auditor";
+      const activeUser = document.getElementById("activeUserName");
+      if (activeUser) activeUser.textContent = `${name} · ${role}`;
+
+      if (session.role === "auditor_ketua" && !state.meta.auditorKetua) {
+        state.meta.auditorKetua = name;
+      }
+      if (session.role === "auditor_anggota" && !state.meta.auditorAnggota) {
+        state.meta.auditorAnggota = name;
+      }
+      return true;
+    }
+
+    function returnDashboard() {
+      saveAll(false);
+      window.location.href = "dashboard.html";
+    }
+
+    function continueToForm2() {
+      saveAll(false);
+      const selected = FORM_ITEMS.filter(item => state.answers[item.no]?.masukForm2);
+      if (!selected.length) {
+        const proceed = window.confirm(
+          "Belum ada PB/OB/KTS yang masuk Form 2. Tetap lanjutkan?"
+        );
+        if (!proceed) return;
+      }
+      window.location.href = "form2.html";
+    }
+
+    function initialAnswer() {
+      return {
+        hasilBukti: "",
+        lokasiBukti: "",
+        klasifikasi: "",
+        catatan: "",
+        masukForm2: false
+      };
+    }
+
+    function loadState() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (stored && stored.answers) state = stored;
+      } catch (error) {
+        console.warn("Data tersimpan tidak dapat dibaca.", error);
+      }
+      FORM_ITEMS.forEach(item => {
+        if (!state.answers[item.no]) state.answers[item.no] = initialAnswer();
+      });
+    }
+
+    function populateSections() {
+      const select = document.getElementById("sectionFilter");
+      [...new Set(FORM_ITEMS.map(item => item.kelompok))].forEach(section => {
+        const option = document.createElement("option");
+        option.value = section;
+        option.textContent = section;
+        select.appendChild(option);
+      });
+    }
+
+    function renderForm() {
+      const container = document.getElementById("formContainer");
+      const grouped = FORM_ITEMS.reduce((acc, item) => {
+        (acc[item.kelompok] ||= []).push(item);
+        return acc;
+      }, {});
+
+      container.innerHTML = Object.entries(grouped).map(([section, sectionItems]) => `
+        <section class="section" data-section="${escapeAttr(section)}">
+          <button type="button" class="section-header" onclick="toggleSection(this)">
+            <span>${escapeHTML(section)}</span>
+            <span class="section-count">${sectionItems.length} butir</span>
+          </button>
+          <div class="section-body">
+            ${sectionItems.map(renderItem).join("")}
+          </div>
+        </section>
+      `).join("");
+
+      restoreValuesToDOM();
+      updateSummary();
+    }
+
+    function renderItem(item) {
+      const answer = state.answers[item.no] || initialAnswer();
+      const checked = value => answer.hasilBukti === value ? "checked" : "";
+      const selected = value => answer.klasifikasi === value ? "selected" : "";
+      return `
+        <article class="audit-item"
+          id="item-${item.no}"
+          data-item="${item.no}"
+          data-search="${escapeAttr([
+            item.no,item.kode,item.aspek,item.indikator,item.bukti,item.acuan,item.kelompok
+          ].join(" ").toLowerCase())}">
+          <div class="item-top">
+            <div class="item-cell item-no"><strong>${item.no}</strong></div>
+            <div class="item-cell item-code"><strong>${escapeHTML(item.kode)}</strong></div>
+            <div class="item-cell item-title">
+              <strong>${escapeHTML(item.aspek)}</strong>
+              <span class="status-tag ${answer.hasilBukti ? "complete" : ""}" id="tag-${item.no}">
+                ${answer.hasilBukti ? "Sudah diperiksa" : "Belum diperiksa"}
+              </span>
+            </div>
+          </div>
+
+          <div class="static-grid">
+            <div class="static-box">
+              <label>Indikator / Parameter</label>
+              <p>${escapeHTML(item.indikator)}</p>
+            </div>
+            <div class="static-box">
+              <label>Bukti/Dokumen yang Diperiksa</label>
+              <p>${escapeHTML(item.bukti)}</p>
+            </div>
+          </div>
+
+          <div class="entry-grid">
+            <div class="choice-panel">
+              <div>
+                <div class="small" style="font-weight:800;margin-bottom:7px">HASIL VERIFIKASI BUKTI</div>
+                <div class="radio-group">
+                  <label class="radio-option a">
+                    <input type="radio" name="hasil-${item.no}" value="A"
+                      ${checked("A")} onchange="setAnswer(${item.no},'hasilBukti',this.value)">
+                    <span>A<br>Sesuai</span>
+                  </label>
+                  <label class="radio-option s">
+                    <input type="radio" name="hasil-${item.no}" value="S"
+                      ${checked("S")} onchange="setAnswer(${item.no},'hasilBukti',this.value)">
+                    <span>S<br>Sebagian sesuai</span>
+                  </label>
+                  <label class="radio-option t">
+                    <input type="radio" name="hasil-${item.no}" value="T"
+                      ${checked("T")} onchange="setAnswer(${item.no},'hasilBukti',this.value)">
+                    <span>T<br>Tidak sesuai/tersedia</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Status Final Auditor</label>
+                <select onchange="setAnswer(${item.no},'klasifikasi',this.value)">
+                  <option value="">Pilih klasifikasi</option>
+                  <option value="PB" ${selected("PB")}>PB · Praktik Baik</option>
+                  <option value="K" ${selected("K")}>K · Kesesuaian</option>
+                  <option value="OB" ${selected("OB")}>OB · Observasi/Peluang Peningkatan</option>
+                  <option value="Mi" ${selected("Mi")}>Mi · KTS Minor</option>
+                  <option value="Ma" ${selected("Ma")}>Ma · KTS Mayor</option>
+                </select>
+              </div>
+
+              <label class="include-row">
+                <input type="checkbox" ${answer.masukForm2 ? "checked" : ""}
+                  onchange="setAnswer(${item.no},'masukForm2',this.checked)">
+                Masukkan ke Form 2 (otomatis untuk PB/OB/Mi/Ma)
+              </label>
+            </div>
+
+            <div class="detail-fields">
+              <div class="field">
+                <label>Keterangan Lokasi/Link Bukti Jika Ada</label>
+                <input class="input" type="text" value="${escapeAttr(answer.lokasiBukti)}"
+                  placeholder="Opsional: dokumen fisik di prodi / softcopy ditunjukkan auditee / link jika ada"
+                  oninput="setAnswer(${item.no},'lokasiBukti',this.value,false)">
+              </div>
+              <div class="field">
+                <label>Kode Referensi</label>
+                <input class="input" type="text" value="${escapeAttr(item.kode)}" readonly>
+              </div>
+              <div class="field notes">
+                <label>Catatan Bukti Objektif</label>
+                <textarea oninput="setAnswer(${item.no},'catatan',this.value,false)"
+                  placeholder="Tuliskan dokumen/data yang diperiksa, kondisi yang ditemukan, sampel, tanggal, atau klarifikasi.">${escapeHTML(answer.catatan)}</textarea>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function restoreValuesToDOM() {
+      document.querySelectorAll("[data-meta]").forEach(input => {
+        if (state.meta[input.id] !== undefined && state.meta[input.id] !== null) {
+          input.value = state.meta[input.id];
+        }
+        input.addEventListener("input", () => {
+          state.meta[input.id] = input.value;
+          autoSave();
+        });
+      });
+    }
+
+    function setAnswer(no, field, value, refresh = true) {
+      state.answers[no] ||= initialAnswer();
+      state.answers[no][field] = value;
+
+      if (field === "hasilBukti") {
+        if (value === "A" && !state.answers[no].klasifikasi) state.answers[no].klasifikasi = "K";
+        if (value === "S") state.answers[no].klasifikasi = "OB";
+        if (value === "T") state.answers[no].klasifikasi = "Ma";
+      }
+
+      if (["hasilBukti","klasifikasi"].includes(field)) {
+        state.answers[no].masukForm2 = ["PB","OB","Mi","Ma"].includes(state.answers[no].klasifikasi);
+        const checkbox = document.querySelector(
+          `#item-${no} input[type="checkbox"]`
+        );
+        if (checkbox) checkbox.checked = state.answers[no].masukForm2;
+      }
+
+      const tag = document.getElementById(`tag-${no}`);
+      if (tag && field === "hasilBukti") {
+        tag.textContent = value ? "Sudah diperiksa" : "Belum diperiksa";
+        tag.classList.toggle("complete", Boolean(value));
+      }
+
+      autoSave();
+      if (refresh) updateSummary();
+    }
+
+    let saveTimer;
+    function autoSave() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => saveAll(false), 400);
+    }
+
+    function saveAll(showMessage = false) {
+      document.querySelectorAll("[data-meta]").forEach(input => {
+        state.meta[input.id] = input.value;
+      });
+      state.updatedAt = new Date().toISOString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateSummary();
+      if (showMessage) showToast("Form 1b berhasil disimpan.");
+    }
+
+    function updateSummary() {
+      const answers = Object.values(state.answers);
+      const counts = {A:0,S:0,T:0,blank:0,findings:0,form2:0};
+      answers.forEach(answer => {
+        if (answer.hasilBukti) counts[answer.hasilBukti]++;
+        else counts.blank++;
+        if (["PB","OB","Mi","Ma"].includes(answer.klasifikasi)) counts.findings++;
+        if (answer.masukForm2) counts.form2++;
+      });
+
+      const completed = FORM_ITEMS.length - counts.blank;
+      const percent = Math.round((completed / FORM_ITEMS.length) * 100);
+      document.getElementById("completedCount").textContent = completed;
+      document.getElementById("progressPercent").textContent = `${percent}%`;
+      document.getElementById("progressCircle").style.background =
+        `conic-gradient(var(--blue) ${percent*3.6}deg,#e7edf2 0deg)`;
+      document.getElementById("countA").textContent = counts.A;
+      document.getElementById("countS").textContent = counts.S;
+      document.getElementById("countT").textContent = counts.T;
+      document.getElementById("countBlank").textContent = counts.blank;
+      document.getElementById("findingCount").textContent = counts.findings;
+      document.getElementById("form2Count").textContent = counts.form2;
+
+      const workflowStatus = document.getElementById("workflowForm1Status");
+      if (workflowStatus) {
+        workflowStatus.textContent = percent === 100
+          ? "59/59 butir selesai"
+          : `${completed}/59 butir diperiksa`;
+      }
+
+      const lastSaved = document.getElementById("lastSavedText");
+      if (lastSaved) {
+        lastSaved.textContent = state.updatedAt
+          ? `Terakhir disimpan: ${new Date(state.updatedAt).toLocaleString("id-ID", {
+              day:"2-digit", month:"short", year:"numeric",
+              hour:"2-digit", minute:"2-digit"
+            })}`
+          : "Belum pernah disimpan";
+      }
+    }
+
+    function applyFilters() {
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const section = document.getElementById("sectionFilter").value;
+
+      document.querySelectorAll(".section").forEach(sectionEl => {
+        const sectionMatches = !section || sectionEl.dataset.section === section;
+        let visibleItems = 0;
+
+        sectionEl.querySelectorAll(".audit-item").forEach(itemEl => {
+          const textMatches = !query || itemEl.dataset.search.includes(query);
+          const visible = sectionMatches && textMatches;
+          itemEl.classList.toggle("hidden", !visible);
+          if (visible) visibleItems++;
+        });
+
+        sectionEl.classList.toggle("hidden", visibleItems === 0);
+      });
+    }
+
+    function toggleSection(button) {
+      button.closest(".section").classList.toggle("collapsed");
+    }
+
+    function openDrive() {
+      const url = document.getElementById("folderDriveUrl").value.trim();
+      if (!url) {
+        showToast("Folder/link bukti belum diisi. Bukti tetap dapat diperiksa secara fisik atau softcopy dari auditee.");
+        return;
+      }
+      window.open(url, "_blank", "noopener");
+    }
+
+    function exportData() {
+      saveAll(false);
+      const auditId = state.meta.auditId || "AUDIT";
+      const prodi = (state.meta.prodi || "PROGRAM-STUDI").replace(/[^a-z0-9]+/gi,"-");
+      const payload = {
+        system: "SIAMI UNRIKA",
+        form: "Form 1b",
+        version: "2026",
+        exportedAt: new Date().toISOString(),
+        data: state
+      };
+      const blob = new Blob([JSON.stringify(payload,null,2)], {type:"application/json"});
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `Form1b_${auditId}_${prodi}.json`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+      showToast("Cadangan data berhasil diekspor.");
+    }
+
+    function importData(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const imported = parsed.data || parsed;
+          if (!imported.answers) throw new Error("Format tidak sesuai.");
+          state = imported;
+          FORM_ITEMS.forEach(item => {
+            if (!state.answers[item.no]) state.answers[item.no] = initialAnswer();
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderForm();
+          showToast("Cadangan data berhasil diimpor.");
+        } catch(error) {
+          alert("File cadangan tidak dapat dibaca: " + error.message);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function resetForm() {
+      if (!confirm("Semua isian Form 1b pada perangkat ini akan dikosongkan. Lanjutkan?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = {meta: {}, answers: {}, updatedAt:null};
+      FORM_ITEMS.forEach(item => state.answers[item.no] = initialAnswer());
+      renderForm();
+      document.querySelectorAll("[data-meta]").forEach(input => input.value = input.defaultValue || "");
+      showToast("Isian telah dikosongkan.");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function escapeAttr(value) {
+      return escapeHTML(value).replaceAll("`","&#096;");
+    }
+
+    loadState();
+    if (initializeSessionData()) {
+      populateSections();
+      renderForm();
+    }
+  </script>
 </body>
 </html>
