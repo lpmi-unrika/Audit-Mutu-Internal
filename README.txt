@@ -1,19 +1,16 @@
-Paket Web AMI Multi-File
+Paket AMI standalone
 
-Buka index.html untuk mulai.
-File yang tersedia:
+Isi:
 - index.html
 - dashboard.html
 - form1b.html
 - form2.html
 - form3.html
 - form4.html
-- assets/style.css
-- assets/app.js
 
-Konsep versi ini:
-1. Auditor tidak upload bukti.
-2. Link/lokasi bukti tidak wajib.
-3. Auditor bekerja utama di Form 1B.
-4. Form 2, 3, dan 4 otomatis mengambil data dari Form 1B menggunakan localStorage browser.
-5. Data tersimpan di browser yang sama. Jika pindah browser/komputer, data tidak ikut pindah.
+Catatan:
+- Semua CSS dan JavaScript sudah ditanam langsung di setiap file HTML.
+- Tidak ada folder assets yang perlu diupload.
+- Upload semua file HTML ini ke root repository GitHub Pages yang sama.
+- Buka index.html atau form1b.html.
+- Form 2, 3, dan 4 otomatis mengambil data dari Form 1B melalui localStorage browser.

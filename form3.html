@@ -1,54 +1,120 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Form 3 AMI</title>
-  <link rel="stylesheet" href="assets/style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form 3 AMI</title>
+<style>
+*{box-sizing:border-box}
+:root{--primary:#1f3a5f;--primary-soft:#e8eef7;--bg:#f5f6fa;--border:#d8dee9;--text:#222;--muted:#666;--card:#fff;--warning:#fff7d6;--warning-border:#f0b429}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--primary);color:#fff;padding:18px 28px}
+header h1{margin:0;font-size:22px}
+header p{margin:6px 0 0;font-size:14px;opacity:.92}
+nav{background:#16304f;padding:10px 28px;display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;background:rgba(255,255,255,.12);padding:8px 12px;border-radius:6px;font-size:13px;font-weight:bold}
+nav a.active,nav a:hover{background:white;color:var(--primary)}
+.container{padding:20px 28px 50px}
+.card{background:var(--card);border-radius:10px;padding:18px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+h2{margin-top:0;color:var(--primary);font-size:20px}
+h3{color:var(--primary);font-size:16px}
+.note{background:var(--warning);border-left:4px solid var(--warning-border);padding:10px 12px;margin-bottom:14px;font-size:14px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+label{display:block;font-weight:bold;font-size:13px;margin-bottom:5px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cfd6e0;border-radius:6px;font-family:Arial,sans-serif;font-size:13px;background:white}
+textarea{min-height:54px;resize:vertical}
+.table-wrapper{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:12px;background:white}
+th,td{border:1px solid var(--border);padding:8px;vertical-align:top;font-size:13px}
+th{background:var(--primary-soft);color:var(--primary);text-align:center}
+.btn-row{margin:14px 0;display:flex;gap:8px;flex-wrap:wrap}
+button,.button-link{border:none;border-radius:6px;padding:9px 14px;cursor:pointer;font-weight:bold;font-size:13px;text-decoration:none;display:inline-block}
+.btn-primary{background:var(--primary);color:white}
+.btn-secondary{background:var(--primary-soft);color:var(--primary)}
+.btn-danger{background:#b3261e;color:white}
+.status-box{padding:5px 8px;border-radius:5px;display:inline-block;font-weight:bold;font-size:12px;text-align:center;min-width:80px}
+.status-sesuai{background:#d9f2e6;color:#0b6b3a}
+.status-pb{background:#dbeafe;color:#1d4ed8}
+.status-ob{background:#fff4cc;color:#8a5a00}
+.status-minor{background:#ffe0b2;color:#8a4b00}
+.status-mayor{background:#ffd6d6;color:#9b1c1c}
+.status-review{background:#eee;color:#555}
+.identity-panel{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;font-size:13px}
+.identity-box{background:#f1f5fb;border:1px solid var(--border);border-radius:6px;padding:8px}
+.identity-box strong{display:block;color:var(--primary);margin-bottom:3px}
+.summary-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.summary-card{border:1px solid var(--border);border-radius:8px;padding:12px;background:#fff;text-align:center}
+.summary-card .number{font-size:26px;font-weight:bold;color:var(--primary)}
+.summary-card .label{font-size:12px;color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}
+.no-data{text-align:center;color:#777;font-style:italic}
+.page-links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.page-link-card{display:block;text-decoration:none;color:var(--text);border:1px solid var(--border);border-radius:10px;background:white;padding:18px;transition:.15s}
+.page-link-card:hover{transform:translateY(-2px);box-shadow:0 3px 10px rgba(0,0,0,.1)}
+.page-link-card strong{display:block;color:var(--primary);margin-bottom:6px;font-size:16px}
+@media print{body{background:white}header,nav,.btn-row,button,.button-link{display:none!important}.card{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid}input,select,textarea{border:none;padding:0}}
+@media(max-width:1100px){.summary-cards{grid-template-columns:repeat(3,1fr)}.page-links{grid-template-columns:1fr}}
+@media(max-width:900px){.grid,.identity-panel,.summary-cards{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <header>
-    <h1>Form 3 AMI</h1>
-    <p>Sistem semi-digital AMI: auditor memverifikasi bukti yang disiapkan auditee. Link/upload tidak diwajibkan pada versi ini.</p>
-  </header>
-  <nav>
-    <a href="index.html" class="">Index</a>
+<header>
+  <h1>Form 3 AMI</h1>
+  <p>Sistem semi-digital AMI: auditor memverifikasi bukti yang disiapkan auditee. Link/upload tidak diwajibkan pada versi ini.</p>
+</header>
+<nav><a href="index.html" class="">Index</a>
 <a href="dashboard.html" class="">Dashboard</a>
 <a href="form1b.html" class="">Form 1B</a>
 <a href="form2.html" class="">Form 2</a>
 <a href="form3.html" class="active">Form 3</a>
-<a href="form4.html" class="">Form 4</a>
-  </nav>
-  <main class="container">
-    
+<a href="form4.html" class="">Form 4</a></nav>
+<main class="container">
 <section class="card">
   <h2>Form 3 - Rekapitulasi Hasil Audit</h2>
   <div id="identityPanel3" class="identity-panel"></div>
-
-  <div class="note">
-    Form ini otomatis menghitung jumlah status berdasarkan Status Final Auditor di Form 1B.
-  </div>
-
-  <div class="btn-row">
-    <a class="button-link btn-primary" href="form1b.html">Kembali ke Form 1B</a>
-    <button class="btn-secondary" onclick="window.print()">Cetak / Simpan PDF</button>
-  </div>
-
+  <div class="note">Form ini otomatis menghitung jumlah status berdasarkan Status Final Auditor di Form 1B.</div>
+  <div class="btn-row"><a class="button-link btn-primary" href="form1b.html">Kembali ke Form 1B</a><button class="btn-secondary" onclick="window.print()">Cetak / Simpan PDF</button></div>
   <div class="table-wrapper">
     <table>
-      <thead>
-        <tr>
-          <th>Status</th>
-          <th>Jumlah</th>
-          <th>Keterangan</th>
-        </tr>
-      </thead>
+      <thead><tr><th>Status</th><th>Jumlah</th><th>Keterangan</th></tr></thead>
       <tbody id="form3Body"></tbody>
     </table>
   </div>
 </section>
-
-  </main>
-  <script src="assets/app.js"></script>
+</main>
+<script>
+const STORAGE_KEY="ami_form_audit_multifile_v2";const FOLLOWUP_KEY="ami_form4_followup_v2";let auditRows=[];
+const defaultRows=[{id:1,standar:"Standar Pendidikan",indikator:"Ketersediaan dokumen kurikulum program studi.",bukti:"Dokumen kurikulum, SK penetapan kurikulum, berita acara penyusunan/review kurikulum.",jenis:"Softcopy/Fisik",lokasi:"",verifikasi:"",catatan:"",saranStatus:"",statusFinal:"",rekomendasi:""},{id:2,standar:"Standar Pendidikan",indikator:"Pelaksanaan monitoring dan evaluasi pembelajaran.",bukti:"Laporan monev pembelajaran, instrumen monev, rekap hasil evaluasi, tindak lanjut.",jenis:"Softcopy/Fisik",lokasi:"",verifikasi:"",catatan:"",saranStatus:"",statusFinal:"",rekomendasi:""},{id:3,standar:"Standar Penelitian",indikator:"Ketersediaan data luaran penelitian dosen tetap.",bukti:"Daftar publikasi, artikel, DOI/link jurnal, sertifikat HKI, prosiding, atau laporan penelitian.",jenis:"Softcopy/Link",lokasi:"",verifikasi:"",catatan:"",saranStatus:"",statusFinal:"",rekomendasi:""}];
+function loadData(){const saved=localStorage.getItem(STORAGE_KEY);if(saved){try{const data=JSON.parse(saved);auditRows=data.auditRows||[];return data}catch(e){console.error(e)}}const data={identity:{namaProdi:"",namaAuditor:"",namaAuditee:"",tanggalAudit:"",periodeAudit:""},auditRows:defaultRows};auditRows=data.auditRows;localStorage.setItem(STORAGE_KEY,JSON.stringify(data));return data}
+function saveData(data){localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}
+function getIdentityFromPage(){return{namaProdi:document.getElementById("namaProdi")?.value||"",namaAuditor:document.getElementById("namaAuditor")?.value||"",namaAuditee:document.getElementById("namaAuditee")?.value||"",tanggalAudit:document.getElementById("tanggalAudit")?.value||"",periodeAudit:document.getElementById("periodeAudit")?.value||""}}
+function setIdentityToPage(identity){if(document.getElementById("namaProdi"))document.getElementById("namaProdi").value=identity.namaProdi||"";if(document.getElementById("namaAuditor"))document.getElementById("namaAuditor").value=identity.namaAuditor||"";if(document.getElementById("namaAuditee"))document.getElementById("namaAuditee").value=identity.namaAuditee||"";if(document.getElementById("tanggalAudit"))document.getElementById("tanggalAudit").value=identity.tanggalAudit||"";if(document.getElementById("periodeAudit"))document.getElementById("periodeAudit").value=identity.periodeAudit||""}
+function saveIdentityOnly(){const data=loadData();data.identity=getIdentityFromPage();data.auditRows=auditRows;saveData(data);renderAllCommon()}
+function saveAllFromForm1B(showAlert=true){const data=loadData();data.identity=getIdentityFromPage();data.auditRows=auditRows;saveData(data);renderAllCommon();if(showAlert)alert("Data berhasil disimpan.")}
+function clearAllData(){if(!confirm("Yakin ingin menghapus semua data audit?"))return;localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(FOLLOWUP_KEY);const data=loadData();setIdentityToPage(data.identity);auditRows=data.auditRows;renderForm1B();renderAllCommon()}
+function escapeHTML(value){if(!value)return"";return String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;")}
+function suggestStatus(verifikasi){switch(verifikasi){case"sesuai_praktik_baik":return"PB";case"sesuai":return"Sesuai";case"sebagian_sesuai":return"OB";case"tidak_sesuai":return"KTS Minor";case"tidak_tersedia":return"KTS Mayor";case"tidak_dapat_diakses":return"OB";case"tidak_relevan":return"Perlu Review";default:return""}}
+function getStatusClass(status){if(status==="Sesuai")return"status-sesuai";if(status==="PB")return"status-pb";if(status==="OB")return"status-ob";if(status==="KTS Minor")return"status-minor";if(status==="KTS Mayor")return"status-mayor";return"status-review"}
+function statusBadge(status){if(!status)return`<span class="status-box status-review">-</span>`;return`<span class="status-box ${getStatusClass(status)}">${escapeHTML(status)}</span>`}
+function formatVerification(value){const labels={sesuai_praktik_baik:"Sesuai + Praktik Baik",sesuai:"Sesuai",sebagian_sesuai:"Sebagian Sesuai",tidak_sesuai:"Tidak Sesuai",tidak_tersedia:"Tidak Tersedia",tidak_dapat_diakses:"Tidak Dapat Diakses",tidak_relevan:"Tidak Relevan"};return labels[value]||"-"}
+function isFinding(row){return["PB","OB","KTS Minor","KTS Mayor"].includes(row.statusFinal)}
+function needsFollowUp(row){return["OB","KTS Minor","KTS Mayor"].includes(row.statusFinal)}
+function getCounts(){const counts={"Sesuai":0,"PB":0,"OB":0,"KTS Minor":0,"KTS Mayor":0,"Perlu Review":0,"Belum Diisi":0};auditRows.forEach(row=>{if(!row.statusFinal)counts["Belum Diisi"]++;else if(counts[row.statusFinal]!==undefined)counts[row.statusFinal]++});return counts}
+function renderIdentityPanel(targetId){const target=document.getElementById(targetId);if(!target)return;const data=loadData();const identity=data.identity||{};target.innerHTML=`<div class="identity-box"><strong>Nama Prodi</strong>${escapeHTML(identity.namaProdi)||"-"}</div><div class="identity-box"><strong>Auditor</strong>${escapeHTML(identity.namaAuditor)||"-"}</div><div class="identity-box"><strong>Auditee</strong>${escapeHTML(identity.namaAuditee)||"-"}</div><div class="identity-box"><strong>Tanggal Audit</strong>${escapeHTML(identity.tanggalAudit)||"-"}</div>`}
+function renderSummaryCards(targetId){const target=document.getElementById(targetId);if(!target)return;const counts=getCounts();const statuses=["Sesuai","PB","OB","KTS Minor","KTS Mayor","Belum Diisi"];target.innerHTML=statuses.map(status=>`<div class="summary-card"><div class="number">${counts[status]||0}</div><div class="label">${escapeHTML(status)}</div></div>`).join("")}
+function addAuditRow(){auditRows.push({id:Date.now(),standar:"",indikator:"",bukti:"",jenis:"",lokasi:"",verifikasi:"",catatan:"",saranStatus:"",statusFinal:"",rekomendasi:""});renderForm1B();saveAllFromForm1B(false)}
+function deleteAuditRow(id){if(!confirm("Hapus butir audit ini?"))return;auditRows=auditRows.filter(row=>row.id!==id);renderForm1B();saveAllFromForm1B(false)}
+function updateRow(id,field,value){const row=auditRows.find(item=>item.id===id);if(!row)return;const oldSuggestion=row.saranStatus;row[field]=value;if(field==="verifikasi"){row.saranStatus=suggestStatus(value);if(!row.statusFinal||row.statusFinal===oldSuggestion)row.statusFinal=row.saranStatus}renderForm1B();saveAllFromForm1B(false)}
+function renderForm1B(){const body=document.getElementById("form1bBody");if(!body)return;body.innerHTML="";auditRows.forEach((row,index)=>{const tr=document.createElement("tr");tr.innerHTML=`<td style="text-align:center;">${index+1}</td><td><textarea oninput="updateRow(${row.id}, 'standar', this.value)">${escapeHTML(row.standar)}</textarea></td><td><textarea oninput="updateRow(${row.id}, 'indikator', this.value)">${escapeHTML(row.indikator)}</textarea></td><td><textarea oninput="updateRow(${row.id}, 'bukti', this.value)">${escapeHTML(row.bukti)}</textarea></td><td><select onchange="updateRow(${row.id}, 'jenis', this.value)"><option value="">Pilih</option>${["Fisik","Softcopy","Link","Softcopy/Fisik","Softcopy/Link","Wawancara","Observasi"].map(opt=>`<option value="${opt}" ${row.jenis===opt?"selected":""}>${opt}</option>`).join("")}</select></td><td><textarea placeholder="Opsional. Contoh: dokumen fisik di prodi / softcopy ditunjukkan auditee / link jika ada" oninput="updateRow(${row.id}, 'lokasi', this.value)">${escapeHTML(row.lokasi)}</textarea><div class="small">Tidak wajib diisi.</div></td><td><select onchange="updateRow(${row.id}, 'verifikasi', this.value)"><option value="">Pilih hasil</option><option value="sesuai_praktik_baik" ${row.verifikasi==="sesuai_praktik_baik"?"selected":""}>Sesuai + Praktik Baik</option><option value="sesuai" ${row.verifikasi==="sesuai"?"selected":""}>Sesuai</option><option value="sebagian_sesuai" ${row.verifikasi==="sebagian_sesuai"?"selected":""}>Sebagian Sesuai</option><option value="tidak_sesuai" ${row.verifikasi==="tidak_sesuai"?"selected":""}>Tidak Sesuai</option><option value="tidak_tersedia" ${row.verifikasi==="tidak_tersedia"?"selected":""}>Tidak Tersedia</option><option value="tidak_dapat_diakses" ${row.verifikasi==="tidak_dapat_diakses"?"selected":""}>Tidak Dapat Diakses</option><option value="tidak_relevan" ${row.verifikasi==="tidak_relevan"?"selected":""}>Tidak Relevan</option></select></td><td><textarea oninput="updateRow(${row.id}, 'catatan', this.value)" placeholder="Catatan auditor jika diperlukan">${escapeHTML(row.catatan)}</textarea></td><td style="text-align:center;">${statusBadge(row.saranStatus)}</td><td><select onchange="updateRow(${row.id}, 'statusFinal', this.value)"><option value="">Pilih status</option>${["Sesuai","PB","OB","KTS Minor","KTS Mayor","Perlu Review"].map(opt=>`<option value="${opt}" ${row.statusFinal===opt?"selected":""}>${opt}</option>`).join("")}</select></td><td><textarea oninput="updateRow(${row.id}, 'rekomendasi', this.value)" placeholder="Isi jika ada temuan/perbaikan">${escapeHTML(row.rekomendasi)}</textarea></td><td style="text-align:center;"><button class="btn-danger" onclick="deleteAuditRow(${row.id})">Hapus</button></td>`;body.appendChild(tr)})}
+function renderForm2(){const body=document.getElementById("form2Body");if(!body)return;const findings=auditRows.filter(isFinding);if(findings.length===0){body.innerHTML=`<tr><td colspan="8" class="no-data">Belum ada temuan/praktik baik yang terisi.</td></tr>`;return}body.innerHTML=findings.map((row,index)=>`<tr><td style="text-align:center;">${index+1}</td><td>${escapeHTML(row.standar)}</td><td>${escapeHTML(row.indikator)}</td><td>${escapeHTML(row.bukti)}</td><td>${formatVerification(row.verifikasi)}</td><td style="text-align:center;">${statusBadge(row.statusFinal)}</td><td>${escapeHTML(row.catatan)}</td><td>${escapeHTML(row.rekomendasi)}</td></tr>`).join("")}
+function renderForm3(){const body=document.getElementById("form3Body");if(!body)return;const counts=getCounts();const descriptions={"Sesuai":"Bukti sesuai dengan indikator audit.","PB":"Terdapat praktik baik yang dapat dipertahankan atau direplikasi.","OB":"Observasi/perlu perhatian, belum menjadi ketidaksesuaian serius.","KTS Minor":"Ketidaksesuaian ringan yang membutuhkan perbaikan.","KTS Mayor":"Ketidaksesuaian mayor/serius yang membutuhkan tindak lanjut prioritas.","Perlu Review":"Butir perlu ditinjau kembali oleh auditor.","Belum Diisi":"Auditor belum memilih status final."};body.innerHTML=Object.keys(counts).map(status=>`<tr><td style="text-align:center;">${statusBadge(status)}</td><td style="text-align:center;font-weight:bold;">${counts[status]}</td><td>${descriptions[status]}</td></tr>`).join("")}
+function loadFollowupData(){try{return JSON.parse(localStorage.getItem(FOLLOWUP_KEY))||{}}catch(e){return{}}}
+function saveFollowupData(data){localStorage.setItem(FOLLOWUP_KEY,JSON.stringify(data))}
+function updateFollowup(rowId,field,value){const data=loadFollowupData();if(!data[rowId])data[rowId]={};data[rowId][field]=value;saveFollowupData(data)}
+function renderForm4(){const body=document.getElementById("form4Body");if(!body)return;const followUps=auditRows.filter(needsFollowUp);const followupData=loadFollowupData();if(followUps.length===0){body.innerHTML=`<tr><td colspan="8" class="no-data">Belum ada temuan yang memerlukan tindak lanjut.</td></tr>`;return}body.innerHTML=followUps.map((row,index)=>{const saved=followupData[row.id]||{};return`<tr><td style="text-align:center;">${index+1}</td><td>${escapeHTML(row.standar)}</td><td>${escapeHTML(row.indikator)}<br><br><strong>Catatan:</strong> ${escapeHTML(row.catatan)}</td><td style="text-align:center;">${statusBadge(row.statusFinal)}</td><td>${escapeHTML(row.rekomendasi)}</td><td><textarea placeholder="Diisi auditee setelah audit" oninput="updateFollowup(${row.id}, 'rencana', this.value)">${escapeHTML(saved.rencana)}</textarea></td><td><input type="date" value="${escapeHTML(saved.targetWaktu)}" onchange="updateFollowup(${row.id}, 'targetWaktu', this.value)" /></td><td><input type="text" placeholder="Nama penanggung jawab" value="${escapeHTML(saved.pic)}" oninput="updateFollowup(${row.id}, 'pic', this.value)" /></td></tr>`}).join("")}
+function renderAllCommon(){renderIdentityPanel("identityPanel");renderIdentityPanel("identityPanel2");renderIdentityPanel("identityPanel3");renderIdentityPanel("identityPanel4");renderSummaryCards("summaryCards");renderSummaryCards("dashboardCards");renderForm2();renderForm3();renderForm4()}
+function initPage(){const data=loadData();setIdentityToPage(data.identity||{});auditRows=data.auditRows||[];["namaProdi","namaAuditor","namaAuditee","tanggalAudit","periodeAudit"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener("input",saveIdentityOnly)});renderForm1B();renderAllCommon()}
+document.addEventListener("DOMContentLoaded",initPage);
+</script>
 </body>
 </html>
