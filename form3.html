@@ -1158,6 +1158,17 @@
             <div class="panel-body">
               <div class="signature-grid">
                 <div class="signature-card">
+                  <h5>Unit/Prodi yang Diaudit</h5>
+                  <div class="field">
+                    <label>Nama Unit/Prodi</label>
+                    <input data-sign="unitProdiNama" type="text">
+                  </div>
+                  <div class="field">
+                    <label>Tanggal</label>
+                    <input data-sign="unitProdiTanggal" type="date">
+                  </div>
+                </div>
+                <div class="signature-card">
                   <h5>Wakil Auditi</h5>
                   <div class="field">
                     <label>Nama</label>
@@ -1266,6 +1277,33 @@
       return target;
     }
 
+    function mergeNonEmptyFields(target, source){
+      Object.entries(source || {}).forEach(([key,value]) => {
+        if(value !== undefined && value !== null && String(value).trim() !== "") target[key] = value;
+      });
+      return target;
+    }
+
+    function signatureDefaults(){
+      const meta = readForm1bMeta();
+      const identity = {...(form2.identity || {}), ...(state.identity || {}), ...meta};
+      return {
+        unitProdiNama: identity.prodi || identity.unitProdi || identity.auditi || "",
+        unitProdiTanggal: identity.tanggalAudit || "",
+        wakilAuditiNama: identity.wakilAuditi || identity.auditee || identity.auditi || "",
+        wakilAuditiTanggal: identity.tanggalAudit || "",
+        auditorKetuaNama: identity.auditorKetua || identity.auditor || "",
+        auditorKetuaTanggal: identity.tanggalAudit || "",
+        auditorAnggotaNama: identity.auditorAnggota || "",
+        auditorAnggotaTanggal: identity.tanggalAudit || ""
+      };
+    }
+
+    function applySignatureDefaults(finding){
+      if(!finding)return;
+      finding.signatures = mergeNonEmptyFields(signatureDefaults(), finding.signatures || {});
+    }
+
     function readForm1bMeta(){
       const form1b = parseJSON(localStorage.getItem(FORM1B_KEY)) || {meta:{}};
       return form1b.meta || {};
@@ -1354,14 +1392,7 @@
         gapStatement:"",
         impactRisk:"",
         auditeeResponse:"",
-        signatures:{
-          wakilAuditiNama:form2.identity?.wakilAuditi || "",
-          wakilAuditiTanggal:"",
-          auditorKetuaNama:form2.identity?.auditorKetua || "",
-          auditorKetuaTanggal:"",
-          auditorAnggotaNama:form2.identity?.auditorAnggota || "",
-          auditorAnggotaTanggal:""
-        },
+        signatures: signatureDefaults(),
         updatedAt:null
       };
 
@@ -1385,7 +1416,7 @@
         sourceTarget:base.sourceTarget,
         sourceAchievement:base.sourceAchievement,
         sourceNote:base.sourceNote,
-        signatures:{...base.signatures,...(old.signatures || {})}
+        signatures:mergeNonEmptyFields({...base.signatures}, old.signatures || {})
       };
     }
 
@@ -1520,6 +1551,7 @@
     function renderFinding(){
       const finding = currentFinding();
       if(!finding)return;
+      applySignatureDefaults(finding);
 
       document.getElementById("pageFindingTitle").textContent =
         `${finding.noForm3} · Butir ${finding.kode}`;
