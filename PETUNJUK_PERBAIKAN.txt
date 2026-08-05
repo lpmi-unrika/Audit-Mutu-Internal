@@ -1,0 +1,5 @@
+PERBAIKAN IDENTITAS FORM 3 SIAMI UNRIKA
+
+Ganti form3.html lama di GitHub dengan form3.html dari paket ini.
+Perbaikan memastikan identitas program studi/unit, fakultas, wakil auditi, auditor ketua, dan auditor anggota muncul pada Form 3 pertama hingga terakhir.
+Data Form 3 lama pada browser tetap dimigrasikan saat halaman dibuka.

@@ -936,7 +936,7 @@
             <div class="panel-head">
               <div>
                 <h4>Identitas Audit dan Nomor Temuan</h4>
-                <p>Identitas audit disinkronkan dari Form 2.</p>
+                <p>Identitas audit berlaku sama dan ditampilkan pada seluruh Form 3.</p>
               </div>
               <div class="section-letter">ID</div>
             </div>
@@ -973,6 +973,10 @@
                 <div class="field">
                   <label>Auditor Anggota</label>
                   <input id="auditorAnggota" data-identity type="text">
+                </div>
+                <div class="field">
+                  <label>Wakil Auditi / Auditee</label>
+                  <input id="wakilAuditi" data-identity type="text">
                 </div>
                 <div class="field">
                   <label>No. Temuan</label>
@@ -1241,6 +1245,20 @@
       "impactRisk"
     ];
 
+    const SHARED_IDENTITY_FIELDS = [
+      "prodi",
+      "tahapAudit",
+      "tahunAkademik",
+      "fakultas",
+      "lokasi",
+      "tanggalAudit",
+      "wakilAuditi",
+      "auditorKetua",
+      "auditorAnggota",
+      "distribusi",
+      "auditId"
+    ];
+
     let session = null;
     let form2 = {identity:{},rows:[],updatedAt:null};
     let state = {
@@ -1261,6 +1279,61 @@
     function getSession(){
       return parseJSON(sessionStorage.getItem(SESSION_KEY)) ||
              parseJSON(localStorage.getItem(SESSION_KEY));
+    }
+
+    function nonEmpty(value){
+      return String(value ?? "").trim() !== "";
+    }
+
+    function mergeIdentity(primary={}, fallback={}){
+      const merged = {};
+      SHARED_IDENTITY_FIELDS.forEach(field => {
+        merged[field] = nonEmpty(primary[field])
+          ? primary[field]
+          : (fallback[field] ?? "");
+      });
+      Object.keys(fallback || {}).forEach(key => {
+        if(!(key in merged))merged[key] = fallback[key];
+      });
+      Object.keys(primary || {}).forEach(key => {
+        if(!(key in merged) || nonEmpty(primary[key]))merged[key] = primary[key];
+      });
+      return merged;
+    }
+
+    function hydrateSharedIdentity(){
+      const form2Identity = form2.identity || {};
+      const form2Signatures = form2.signatures || {};
+      const sourceIdentity = {
+        ...form2Identity,
+        wakilAuditi: form2Identity.wakilAuditi || form2Signatures.wakilAuditiNama || "",
+        auditorKetua: form2Identity.auditorKetua || form2Signatures.auditorKetuaNama || "",
+        auditorAnggota: form2Identity.auditorAnggota || form2Signatures.auditorAnggotaNama || ""
+      };
+
+      // Data yang sudah diisi di Form 3 dipertahankan, tetapi kolom kosong
+      // selalu dilengkapi kembali dari identitas Form 2.
+      state.identity = mergeIdentity(state.identity || {}, sourceIdentity);
+      if(!state.identity.distribusi){
+        state.identity.distribusi = "Auditi; Auditor; UPM/GPM; Arsip";
+      }
+
+      (state.findings || []).forEach(finding => {
+        finding.identitySnapshot = {...state.identity};
+        finding.signatures = finding.signatures || {};
+
+        // Nama pihak audit berlaku untuk seluruh temuan dalam satu penugasan.
+        // Karena itu, nama yang sama disalin ke Form 3 kedua dan seterusnya.
+        if(nonEmpty(state.identity.wakilAuditi)){
+          finding.signatures.wakilAuditiNama = state.identity.wakilAuditi;
+        }
+        if(nonEmpty(state.identity.auditorKetua)){
+          finding.signatures.auditorKetuaNama = state.identity.auditorKetua;
+        }
+        if(nonEmpty(state.identity.auditorAnggota)){
+          finding.signatures.auditorAnggotaNama = state.identity.auditorAnggota;
+        }
+      });
     }
 
     function escapeHTML(value){
@@ -1354,6 +1427,7 @@
         gapStatement:row.pernyataanKesenjangan || row.ringkasan || "",
         impactRisk:"",
         auditeeResponse:"",
+        identitySnapshot:{...(form2.identity || {})},
         signatures:{
           wakilAuditiNama:form2.identity?.wakilAuditi || "",
           wakilAuditiTanggal:"",
@@ -1397,6 +1471,7 @@
         gapStatement:keep("gapStatement"),
         impactRisk:old.impactRisk || "",
         auditeeResponse:old.auditeeResponse || "",
+        identitySnapshot:mergeIdentity(old.identitySnapshot || {}, base.identitySnapshot || {}),
         signatures:{...base.signatures,...(old.signatures || {})}
       };
     }
@@ -1417,10 +1492,7 @@
         makeFinding(row,index,existing.get(Number(row.sourceNo)))
       );
 
-      state.identity = {...form2.identity,...state.identity};
-      if(!state.identity.distribusi){
-        state.identity.distribusi = "Auditi; Auditor; UPM/GPM; Arsip";
-      }
+      hydrateSharedIdentity();
 
       state.currentIndex = Math.min(
         Math.max(0,Number(state.currentIndex || 0)),
@@ -1511,8 +1583,14 @@
     }
 
     function renderIdentity(){
+      const finding = currentFinding();
+      const identity = mergeIdentity(
+        state.identity || {},
+        finding?.identitySnapshot || {}
+      );
+
       document.querySelectorAll("[data-identity]").forEach(input => {
-        input.value = state.identity?.[input.id] ?? "";
+        input.value = identity[input.id] ?? "";
       });
     }
 
@@ -1535,8 +1613,17 @@
         input.value = finding[input.dataset.current] ?? "";
       });
 
+      const signatureFallback = {
+        wakilAuditiNama: state.identity?.wakilAuditi || "",
+        auditorKetuaNama: state.identity?.auditorKetua || "",
+        auditorAnggotaNama: state.identity?.auditorAnggota || ""
+      };
+
       document.querySelectorAll("[data-sign]").forEach(input => {
-        input.value = finding.signatures?.[input.dataset.sign] ?? "";
+        const key = input.dataset.sign;
+        input.value = nonEmpty(finding.signatures?.[key])
+          ? finding.signatures[key]
+          : (signatureFallback[key] || "");
       });
 
       setText("sourceButir", `${finding.kode} · Form 1b butir ${finding.sourceNo}`);
@@ -1588,6 +1675,19 @@
         finding.signatures[input.dataset.sign] = input.value;
       });
 
+      // Bila nama hanya diisi pada blok konfirmasi Form 3 pertama,
+      // jadikan nama tersebut identitas bersama untuk seluruh temuan.
+      if(nonEmpty(finding.signatures.wakilAuditiNama)){
+        state.identity.wakilAuditi = finding.signatures.wakilAuditiNama;
+      }
+      if(nonEmpty(finding.signatures.auditorKetuaNama)){
+        state.identity.auditorKetua = finding.signatures.auditorKetuaNama;
+      }
+      if(nonEmpty(finding.signatures.auditorAnggotaNama)){
+        state.identity.auditorAnggota = finding.signatures.auditorAnggotaNama;
+      }
+
+      hydrateSharedIdentity();
       finding.updatedAt = new Date().toISOString();
     }
 
@@ -1747,10 +1847,12 @@
 
       readForm2();
       loadState();
+      hydrateSharedIdentity();
 
       if(!state.findings.length || !state.sourceUpdatedAt){
         syncFromForm2(false);
       }else{
+        localStorage.setItem(FORM3_KEY,JSON.stringify(state));
         renderAll();
       }
 
