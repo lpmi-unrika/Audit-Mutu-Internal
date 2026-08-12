@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b365c">
+  <title>Form 2 | SIAMI UNRIKA</title>
+  <meta name="description" content="Form 2 Ringkasan Temuan Audit SIAMI Universitas Riau Kepulauan">
+  <style>
+    :root{
+      --navy:#0b365c;--navy-dark:#072943;--blue:#175a8c;--blue-2:#2f80ed;
+      --cyan:#38bdf8;--white:#fff;--page:#f3f7fa;--panel:#fff;--text:#1f2937;
+      --muted:#667085;--border:#d5dee8;--soft:#eaf3fb;--pale:#f7fafc;
+      --success:#16834a;--success-soft:#eaf8f0;--warning:#b76e00;
+      --warning-soft:#fff5df;--danger:#b42318;--danger-soft:#fff0ef;
+      --shadow:0 12px 30px rgba(11,54,92,.09)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--page);color:var(--text)}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .topbar{position:sticky;top:0;z-index:50;min-height:72px;padding:11px 24px;display:flex;
+      align-items:center;justify-content:space-between;gap:18px;background:rgba(255,255,255,.97);
+      border-bottom:1px solid var(--border);backdrop-filter:blur(10px)}
+    .brand{display:flex;align-items:center;gap:12px}.brand-mark{width:46px;height:46px;border-radius:13px;
+      display:grid;place-items:center;background:linear-gradient(135deg,var(--navy),var(--blue-2));
+      color:#fff;font-weight:900}.brand h1{margin:0;color:var(--navy);font-size:18px}.brand p{margin:3px 0 0;
+      color:var(--muted);font-size:11px}.top-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .btn{min-height:40px;border:0;border-radius:10px;padding:0 13px;font-size:12px;font-weight:800;transition:.18s}
+    .btn:hover{transform:translateY(-1px)}.btn-primary{color:#fff;background:linear-gradient(135deg,var(--navy),var(--blue-2))}
+    .btn-soft{color:var(--navy);background:var(--soft);border:1px solid #c7dceb}.btn-success{color:#fff;background:var(--success)}
+    .btn-danger{color:var(--danger);background:var(--danger-soft);border:1px solid #f2c8c4}
+    .layout{width:min(1500px,96%);margin:22px auto 58px;display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px;align-items:start}
+    .sidebar{position:sticky;top:94px;display:grid;gap:15px}.panel{background:#fff;border:1px solid var(--border);border-radius:18px;
+      box-shadow:var(--shadow);overflow:hidden}.panel-pad{padding:18px}.panel h2,.panel h3{margin:0;color:var(--navy)}
+    .panel h3{font-size:15px}.small{color:var(--muted);font-size:11px;line-height:1.55}
+    .workflow{display:grid;gap:9px;margin-top:14px}.workflow-step{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;
+      border:1px solid #e2e9ef;background:#fafcfd}.workflow-step .num{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;
+      color:#738495;background:#e9eef2;font-size:11px;font-weight:900}.workflow-step strong{display:block;color:#40566a;font-size:11px}
+    .workflow-step span{display:block;margin-top:2px;color:#8a98a5;font-size:9px}.workflow-step.done{border-color:#b9e1c6;background:#f3fbf6}
+    .workflow-step.done .num{color:#fff;background:var(--success)}.workflow-step.active{border-color:#b5d5eb;background:#f3faff}
+    .workflow-step.active .num{color:#fff;background:var(--blue)}
+    .summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}.summary-card{padding:10px;border-radius:11px;
+      background:var(--pale);border:1px solid #edf1f4}.summary-card strong{display:block;color:var(--navy);font-size:20px}.summary-card span{color:var(--muted);font-size:9px}
+    .summary-card.total{grid-column:1/-1;background:var(--soft);border-color:#cfe0ed}.sidebar-actions{display:grid;gap:8px;margin-top:15px}
+    .source-status{margin-top:12px;padding:11px;border-radius:11px;background:#f7fafc;border:1px solid #e5ebf0;color:var(--muted);font-size:10px;line-height:1.5}
+    .main{display:grid;gap:18px}.hero{padding:23px 25px;color:#fff;border-radius:19px;overflow:hidden;position:relative;
+      background:radial-gradient(circle at 88% 12%,rgba(56,189,248,.28),transparent 28%),linear-gradient(135deg,var(--navy),#14598f);box-shadow:var(--shadow)}
+    .hero::after{content:"02";position:absolute;right:24px;bottom:-40px;font-size:130px;font-weight:900;color:rgba(255,255,255,.055)}
+    .hero-inner{position:relative;z-index:1}.hero-label{font-size:10px;font-weight:900;letter-spacing:1px;color:#a9daf7;text-transform:uppercase}
+    .hero h2{margin:7px 0 0;font-size:27px}.hero p{max-width:850px;margin:9px 0 0;color:#d4e8f6;font-size:12px;line-height:1.65}
+    .notice{padding:13px 15px;border:1px solid #c9deed;border-radius:13px;background:#f0f8fd;color:#315a76;font-size:11px;line-height:1.55}
+    .notice.warning{border-color:#eed49b;background:var(--warning-soft);color:#765015}.section-head{padding:16px 19px;display:flex;align-items:center;
+      justify-content:space-between;gap:12px;border-bottom:1px solid #e8edf1}.section-head h3{font-size:15px}.section-body{padding:18px}
+    .identity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px}.field.wide{grid-column:span 2}
+    .field label{font-size:10px;font-weight:800;color:#42566a}.input,select,textarea{width:100%;border:1px solid var(--border);border-radius:10px;
+      background:#fff;color:var(--text);outline:none;transition:.18s}.input,select{height:41px;padding:0 11px}textarea{min-height:96px;padding:10px 11px;resize:vertical;line-height:1.5}
+    .input:focus,select:focus,textarea:focus{border-color:#78add5;box-shadow:0 0 0 4px rgba(47,128,237,.10)}
+    .findings-list{display:grid;gap:14px}.finding-card{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff}
+    .finding-head{padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f8fafc;border-bottom:1px solid #e7edf2}
+    .finding-id{display:flex;align-items:center;gap:10px}.finding-no{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;
+      background:var(--navy);font-size:11px;font-weight:900}.finding-head strong{display:block;color:#30485c;font-size:12px}.finding-head span{display:block;margin-top:3px;color:var(--muted);font-size:9px}
+    .class-badge{padding:7px 9px;border-radius:999px;color:var(--blue);background:var(--soft);font-size:9px;font-weight:900;white-space:nowrap}
+    .finding-source{padding:12px 15px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border-bottom:1px solid #edf1f4;background:#fcfdfe}
+    .source-cell{padding:9px;border-radius:9px;background:#fff;border:1px solid #edf1f4}.source-cell label{display:block;color:#8493a1;font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.4px}
+    .source-cell p{margin:4px 0 0;color:#43586a;font-size:10px;line-height:1.45;white-space:pre-wrap}.finding-fields{padding:15px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 210px;gap:12px;align-items:start}
+    .number-box{padding:11px;border-radius:11px;border:1px solid #dce6ed;background:#f8fbfd}.number-box label{display:block;color:#687d8f;font-size:9px;font-weight:900}
+    .number-pair{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.number-token{min-height:37px;padding:7px;border-radius:8px;display:grid;place-items:center;
+      text-align:center;color:#51677a;background:#fff;border:1px solid #dce5ec;font-size:9px;font-weight:900}.number-token.active{color:#fff;background:var(--blue);border-color:var(--blue)}
+    .empty-state{padding:34px;text-align:center;border:2px dashed #cedbe5;border-radius:15px;background:#fafcfd}.empty-state strong{display:block;color:var(--navy);font-size:15px}
+    .empty-state p{max-width:560px;margin:8px auto 16px;color:var(--muted);font-size:11px;line-height:1.55}
+    .recap-table{width:100%;border-collapse:collapse}.recap-table th,.recap-table td{padding:10px;border:1px solid #dbe4eb;text-align:left;font-size:10px}
+    .recap-table th{color:#fff;background:var(--navy)}.recap-table td:nth-child(2){width:90px;text-align:center;font-weight:900}.recap-table td:nth-child(3){color:var(--muted)}
+    .status-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:16px}.status-box{padding:11px;border-radius:11px;border:1px solid #dfe7ed;background:#fafcfd}
+    .status-box label{display:block;min-height:28px;color:#53687a;font-size:9px;font-weight:800;line-height:1.35}.status-box input{width:100%;height:36px;margin-top:7px;border:1px solid var(--border);border-radius:8px;padding:0 9px}
+    .conclusion-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.radio-card{display:flex;align-items:flex-start;gap:9px;padding:11px;
+      border:1px solid #dfe7ed;border-radius:11px;background:#fafcfd;color:#475d70;font-size:10px;font-weight:700}.radio-card input{margin-top:1px;accent-color:var(--blue)}
+    .text-sections{display:grid;grid-template-columns:1fr 1fr;gap:14px}.text-panel textarea{min-height:155px}.inline-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:9px}
+    .sign-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sign-card{padding:14px;border:1px solid #dfe7ed;border-radius:13px;background:#fafcfd}.sign-card h4{margin:0 0 11px;color:var(--navy);font-size:11px}
+    .footer-nav{padding:17px 19px;display:flex;align-items:center;justify-content:space-between;gap:12px}.footer-info{color:var(--muted);font-size:10px;line-height:1.5}.footer-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .toast{position:fixed;right:22px;bottom:22px;z-index:100;padding:12px 15px;border-radius:11px;color:#fff;background:#20384c;box-shadow:0 12px 28px rgba(0,0,0,.2);
+      font-size:11px;opacity:0;transform:translateY(10px);pointer-events:none;transition:.22s}.toast.show{opacity:1;transform:none}
+    @media(max-width:1120px){.layout{grid-template-columns:1fr}.sidebar{position:static;grid-template-columns:1fr 1fr}.finding-fields{grid-template-columns:1fr 1fr}.number-box{grid-column:1/-1}}
+    @media(max-width:760px){.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%}.top-actions .btn{flex:1}.layout{width:92%}.sidebar{grid-template-columns:1fr}
+      .identity-grid,.text-sections,.sign-grid{grid-template-columns:1fr}.field.wide{grid-column:auto}.finding-source{grid-template-columns:1fr 1fr}.finding-fields{grid-template-columns:1fr}.status-grid{grid-template-columns:1fr 1fr}.conclusion-options{grid-template-columns:1fr}.footer-nav{align-items:stretch;flex-direction:column}.footer-actions{display:grid}.footer-actions .btn{width:100%}}
+    @media(max-width:480px){.finding-source,.status-grid{grid-template-columns:1fr}.hero h2{font-size:22px}}
+    @media print{
+      body{background:#fff;font-family:Arial,sans-serif}.no-print,.sidebar,.topbar,.toast{display:none!important}.layout{display:block;width:100%;margin:0}.main{gap:10px}.panel,.hero{box-shadow:none;border-radius:0;border:1px solid #999;break-inside:avoid}.hero{color:#000;background:#fff}.hero::after{display:none}.hero-label,.hero p{color:#000}.finding-card{break-inside:avoid}.input,select,textarea{border:0!important;box-shadow:none!important;padding:0}.section-head{padding:9px}.section-body{padding:10px}.finding-fields{grid-template-columns:1.25fr 1fr 180px}.btn{display:none!important}
+    }
+  
+    /* Revision: evidence traceability and automatic Form 3 drafts */
+    .evidence-source-wrap{padding:13px 15px;border-bottom:1px solid #e8eef3;background:#fbfdfe}
+    .evidence-source-wrap h4{margin:0 0 9px;color:var(--navy);font-size:10px}
+    .source-evidence-table{border:1px solid #dce6ed;border-radius:10px;overflow:hidden}
+    .source-evidence-head,.source-evidence-row{display:grid;grid-template-columns:minmax(180px,1.15fr) 70px minmax(150px,.9fr) minmax(180px,1fr);gap:7px;align-items:center}
+    .source-evidence-head{padding:7px 9px;color:#65798a;background:#edf5f9;font-size:8px;font-weight:900;text-transform:uppercase}
+    .source-evidence-row{padding:8px 9px;border-top:1px solid #e3ebf0;color:#4a6173;font-size:9px;line-height:1.45}
+    .source-evidence-row strong{color:#334b5e;font-size:9px}
+    .evidence-status{display:inline-grid;width:28px;height:25px;place-items:center;border-radius:7px;font-weight:900}
+    .evidence-status.a{color:#11683b;background:#e8f8ee}
+    .evidence-status.s{color:#8a5805;background:#fff3d8}
+    .evidence-status.t{color:#a1281f;background:#fff0ef}
+    .evidence-empty{padding:10px;border:1px dashed #cedbe4;border-radius:9px;color:#738493;background:#fff;font-size:9px}
+    .finding-fields.revised{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 220px}
+    .form3-draft{border-top:1px solid #e6edf2;background:#f8fbfd}
+    .form3-draft summary{padding:12px 15px;color:var(--blue);font-size:10px;font-weight:900;cursor:pointer}
+    .form3-draft-grid{padding:0 15px 13px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .form3-draft-grid textarea{min-height:118px}
+    .draft-actions{padding:0 15px 13px;display:flex;justify-content:flex-end}
+    @media(max-width:1100px){
+      .finding-fields.revised{grid-template-columns:1fr 1fr}
+      .finding-fields.revised>div:last-child{grid-column:1/-1}
+    }
+    @media(max-width:760px){
+      .source-evidence-head{display:none}
+      .source-evidence-row{grid-template-columns:1fr}
+      .finding-fields.revised,.form3-draft-grid{grid-template-columns:1fr}
+      .finding-fields.revised>div:last-child{grid-column:auto}
+    }
+    @media print{
+      .evidence-source-wrap{padding:6px}
+      .source-evidence-head,.source-evidence-row{grid-template-columns:1.15fr 45px 1fr 1fr;gap:3px}
+      .source-evidence-head{font-size:6px;padding:4px}
+      .source-evidence-row{font-size:6px;padding:4px}
+      .evidence-status{width:20px;height:18px;border-radius:0}
+      .form3-draft{break-inside:avoid}
+      .form3-draft-grid{padding:0 6px 6px;gap:4px}
+      .form3-draft summary{padding:5px;font-size:7px}
+      .form3-draft-grid textarea{min-height:50px;font-size:6px}
+    }
+
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand"><div class="brand-mark">AMI</div><div><h1>SIAMI UNRIKA</h1><p>Form 2 · Ringkasan Temuan Audit</p></div></div>
+    <div class="top-actions">
+      <button class="btn btn-soft" type="button" onclick="goDashboard()">Dashboard</button>
+      <button class="btn btn-soft" type="button" onclick="goForm1b()">← Form 1b</button>
+      <button class="btn btn-soft" type="button" onclick="window.print()">Cetak / PDF</button>
+      <button class="btn btn-primary" type="button" onclick="saveAll(true)">Simpan Draft</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar no-print">
+      <section class="panel panel-pad">
+        <h3>Alur Audit</h3>
+        <div class="workflow">
+          <div class="workflow-step done"><div class="num">✓</div><div><strong>Form 1b</strong><span>Checklist kinerja prodi</span></div></div>
+          <div class="workflow-step active"><div class="num">2</div><div><strong>Form 2</strong><span>Ringkasan temuan</span></div></div>
+          <div class="workflow-step"><div class="num">3</div><div><strong>Form 3</strong><span>Deskripsi temuan</span></div></div>
+          <div class="workflow-step"><div class="num">4</div><div><strong>Form 4</strong><span>PTK dan verifikasi</span></div></div>
+        </div>
+      </section>
+
+      <section class="panel panel-pad">
+        <h3>Rekapitulasi</h3>
+        <div class="summary-grid">
+          <div class="summary-card"><strong id="sidePB">0</strong><span>Praktik Baik</span></div>
+          <div class="summary-card"><strong id="sideK">0</strong><span>Kesesuaian</span></div>
+          <div class="summary-card"><strong id="sideOB">0</strong><span>Observasi</span></div>
+          <div class="summary-card"><strong id="sideMi">0</strong><span>KTS Minor</span></div>
+          <div class="summary-card"><strong id="sideMa">0</strong><span>KTS Mayor</span></div>
+          <div class="summary-card"><strong id="sideF3">0</strong><span>Form 3</span></div>
+          <div class="summary-card total"><strong id="sideTotal">0</strong><span>Total baris Form 2</span></div>
+        </div>
+        <div class="source-status" id="sourceStatus">Belum disinkronkan dari Form 1b.</div>
+        <div class="sidebar-actions">
+          <button class="btn btn-soft" type="button" onclick="syncFromForm1b(true)">Sinkronkan dari Form 1b</button>
+          <button class="btn btn-soft" type="button" onclick="exportData()">Ekspor Cadangan JSON</button>
+        </div>
+      </section>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero-inner"><div class="hero-label">Borang Audit Mutu Internal</div><h2>FORM 2 — RINGKASAN TEMUAN AUDIT</h2>
+          <p>Ringkaskan hasil yang telah dikonfirmasi dalam pertemuan penutupan. Klasifikasi: PB = Praktik Baik; K = Kesesuaian; OB = Observasi/Peluang Peningkatan; Mi = KTS Minor; Ma = KTS Mayor. Setiap OB, Mi, dan Ma dilanjutkan ke Form 3; Mi dan Ma juga dilanjutkan ke Form 4.</p></div>
+      </section>
+
+      <div class="notice" id="syncNotice">Form 2 mengambil otomatis PB, OB, Mi, dan Ma dari Form 1b. Klasifikasi hanya diubah pada Form 1b; redaksi ringkasan tetap dapat disempurnakan Auditor.</div>
+
+      <section class="panel">
+        <div class="section-head"><div><h3>Identitas Audit</h3><div class="small">Data awal disalin dari Form 1b dan dapat disesuaikan.</div></div><span class="small">Status dokumen: Terkendali · Revisi 00</span></div>
+        <div class="section-body identity-grid">
+          <div class="field"><label>Auditi</label><input class="input" id="prodi" data-identity type="text"></div>
+          <div class="field"><label>Tahap Audit</label><input class="input" id="tahapAudit" data-identity type="text"></div>
+          <div class="field"><label>Tahun Akademik</label><input class="input" id="tahunAkademik" data-identity type="text"></div>
+          <div class="field"><label>UPPS / Fakultas / Unit Induk</label><input class="input" id="fakultas" data-identity type="text"></div>
+          <div class="field"><label>Lokasi</label><input class="input" id="lokasi" data-identity type="text"></div>
+          <div class="field"><label>Tanggal Audit</label><input class="input" id="tanggalAudit" data-identity type="date"></div>
+          <div class="field"><label>Wakil Auditi</label><input class="input" id="wakilAuditi" data-identity type="text"></div>
+          <div class="field"><label>Auditor Ketua</label><input class="input" id="auditorKetua" data-identity type="text"></div>
+          <div class="field"><label>Auditor Anggota</label><input class="input" id="auditorAnggota" data-identity type="text"></div>
+          <div class="field"><label>Ruang Lingkup</label><input class="input" id="ruangLingkup" data-identity type="text"></div>
+          <div class="field"><label>Periode Data</label><input class="input" id="periodeData" data-identity type="text"></div>
+          <div class="field"><label>Waktu Audit</label><input class="input" id="waktuAudit" data-identity type="text"></div>
+          <div class="field wide"><label>Distribusi</label><input class="input" id="distribusi" data-identity type="text" value="Auditi; Auditor; UPM/GPM; Arsip"></div>
+          <div class="field"><label>ID Audit</label><input class="input" id="auditId" data-identity type="text"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head"><div><h3>Ringkasan Temuan / Bukti Objektif</h3><div class="small" id="rowSubtitle">0 butir dipilih dari Form 1b.</div></div>
+          <button class="btn btn-soft no-print" type="button" onclick="syncFromForm1b(true)">Perbarui dari Form 1b</button></div>
+        <div class="section-body"><div class="findings-list" id="findingsList"></div></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head"><div><h3>A. Rekapitulasi Temuan</h3><div class="small">Jumlah dan nomor temuan diperbarui otomatis berdasarkan klasifikasi.</div></div></div>
+        <div class="section-body">
+          <table class="recap-table">
+            <thead><tr><th>Klasifikasi</th><th>Jumlah</th><th>Nomor Temuan / Catatan</th></tr></thead>
+            <tbody id="recapBody"></tbody>
+          </table>
+          <h3 style="font-size:13px;margin-top:20px">Ringkasan status capaian Renstra/Monev prodi</h3>
+          <div class="status-grid">
+            <div class="status-box"><label>Tercapai</label><input type="number" min="0" data-status="tercapai"></div>
+            <div class="status-box"><label>Sesuai jalur</label><input type="number" min="0" data-status="sesuaiJalur"></div>
+            <div class="status-box"><label>Berisiko</label><input type="number" min="0" data-status="berisiko"></div>
+            <div class="status-box"><label>Tidak tercapai</label><input type="number" min="0" data-status="tidakTercapai"></div>
+            <div class="status-box"><label>Tidak dapat diverifikasi</label><input type="number" min="0" data-status="tidakDiverifikasi"></div>
+          </div>
+          <h3 style="font-size:13px;margin-top:20px">Kesimpulan umum efektivitas sistem mutu auditee</h3>
+          <div class="conclusion-options">
+            <label class="radio-card"><input type="radio" name="conclusion" value="Efektif"> Efektif</label>
+            <label class="radio-card"><input type="radio" name="conclusion" value="Efektif dengan peluang peningkatan"> Efektif dengan peluang peningkatan</label>
+            <label class="radio-card"><input type="radio" name="conclusion" value="Memerlukan tindakan korektif"> Memerlukan tindakan korektif</label>
+            <label class="radio-card"><input type="radio" name="conclusion" value="Belum dapat disimpulkan"> Belum dapat disimpulkan</label>
+          </div>
+          <div class="field" style="margin-top:12px"><label>Catatan kesimpulan</label><textarea id="conclusionNote" placeholder="Tuliskan dasar kesimpulan umum auditor."></textarea></div>
+        </div>
+      </section>
+
+      <section class="text-sections">
+        <div class="panel text-panel">
+          <div class="section-head"><div><h3>B. Praktik Baik / Kekuatan Utama</h3><div class="small">Uraikan praktik baik yang perlu dipertahankan atau direplikasi.</div></div></div>
+          <div class="section-body"><textarea id="strengths" placeholder="Tuliskan praktik baik dan kekuatan utama auditee."></textarea>
+            <div class="inline-actions no-print"><button class="btn btn-soft" type="button" onclick="fillStrengths()">Isi dari PB</button></div></div>
+        </div>
+        <div class="panel text-panel">
+          <div class="section-head"><div><h3>C. Area Prioritas Perbaikan dan Risiko</h3><div class="small">Uraikan observasi, ketidaksesuaian, dan risiko utama.</div></div></div>
+          <div class="section-body"><textarea id="priorities" placeholder="Tuliskan area prioritas perbaikan dan risiko utama."></textarea>
+            <div class="inline-actions no-print"><button class="btn btn-soft" type="button" onclick="fillPriorities()">Isi dari OB/Mi/Ma</button></div></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head"><div><h3>Pengesahan Ringkasan Hasil Audit</h3><div class="small">Lengkapi nama dan tanggal pengesahan setelah pertemuan penutupan.</div></div></div>
+        <div class="section-body sign-grid">
+          <div class="sign-card"><h4>Wakil Auditi</h4><div class="field"><label>Nama</label><input class="input" data-sign="wakilAuditiNama" type="text"></div><div class="field"><label>Tanggal</label><input class="input" data-sign="wakilAuditiTanggal" type="date"></div></div>
+          <div class="sign-card"><h4>Auditor Ketua</h4><div class="field"><label>Nama</label><input class="input" data-sign="auditorKetuaNama" type="text"></div><div class="field"><label>Tanggal</label><input class="input" data-sign="auditorKetuaTanggal" type="date"></div></div>
+          <div class="sign-card"><h4>Auditor Anggota</h4><div class="field"><label>Nama</label><input class="input" data-sign="auditorAnggotaNama" type="text"></div><div class="field"><label>Tanggal</label><input class="input" data-sign="auditorAnggotaTanggal" type="date"></div></div>
+        </div>
+      </section>
+
+      <section class="panel no-print">
+        <div class="footer-nav"><div class="footer-info"><strong id="activeUser">Pengguna SIAMI</strong><br><span id="lastSaved">Belum pernah disimpan</span></div>
+          <div class="footer-actions"><button class="btn btn-soft" type="button" onclick="goForm1b()">← Kembali ke Form 1b</button><button class="btn btn-primary" type="button" onclick="saveAll(true)">Simpan Draft</button><button class="btn btn-success" type="button" onclick="continueToForm3()">Lanjut ke Form 3 →</button></div></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast">Data tersimpan.</div>
+<script src="preview.js?v=8"></script>
+<script src="audit-items.js?v=8"></script>
+<script src="audit-items-unit.js?v=8"></script>
+<script>
+  const CURRENT_ASSIGNMENT=SIAMI_PREVIEW.assignment();
+  const IS_UNIT_AUDIT=CURRENT_ASSIGNMENT.auditeeType==="unit";
+  const MASTER_ITEMS=IS_UNIT_AUDIT?SIAMI_UNIT_AUDIT_ITEMS(CURRENT_ASSIGNMENT.unitName):SIAMI_AUDIT_ITEMS;
+  const AUDITEE_SUBJECT=IS_UNIT_AUDIT?"Unit kerja":"Program studi";
+  const FORM1B_KEY = "siami_preview_form1b_2026_v7";
+  const FORM2_KEY = "siami_preview_form2_2026_v7";
+  const SESSION_KEY = "siamiPreviewSession";
+  const CLASS_LABELS = {
+    PB:"Praktik Baik",
+    K:"Kesesuaian",
+    OB:"Observasi/Peluang Peningkatan",
+    Mi:"Ketidaksesuaian Minor",
+    Ma:"Ketidaksesuaian Mayor"
+  };
+  const RESULT_LABELS = {
+    A:"Ada/lengkap",
+    S:"Sebagian/belum lengkap",
+    T:"Tidak ada/tidak dapat diverifikasi"
+  };
+
+  let session=null;
+  let source={meta:{},answers:{},updatedAt:null};
+  let state={
+    identity:{},
+    rows:[],
+    renstraStatus:{tercapai:0,sesuaiJalur:0,berisiko:0,tidakTercapai:0,tidakDiverifikasi:0},
+    conclusion:"",
+    conclusionNote:"",
+    strengths:"",
+    priorities:"",
+    signatures:{},
+    sourceUpdatedAt:null,
+    generatedAt:null,
+    updatedAt:null,
+    version:2
+  };
+  let saveTimer;
+
+  function parseJSON(value){
+    try{return JSON.parse(value || "null")}
+    catch(error){return null}
+  }
+
+  function getSession(){
+    return parseJSON(sessionStorage.getItem(SESSION_KEY)) ||
+           parseJSON(localStorage.getItem(SESSION_KEY));
+  }
+
+  function escapeHTML(value){
+    return String(value ?? "")
+      .replaceAll("&","&amp;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;")
+      .replaceAll("'","&#039;");
+  }
+
+  function escapeAttr(value){
+    return escapeHTML(value).replaceAll("`","&#096;");
+  }
+
+  function showToast(message){
+    const toast=document.getElementById("toast");
+    toast.textContent=message;
+    toast.classList.add("show");
+    clearTimeout(window.form2Toast);
+    window.form2Toast=setTimeout(()=>toast.classList.remove("show"),2500);
+  }
+
+  function formatDateTime(value){
+    if(!value)return "-";
+    const d=new Date(value);
+    if(Number.isNaN(d.getTime()))return "-";
+    return d.toLocaleString("id-ID",{
+      day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"
+    });
+  }
+
+  function goDashboard(){
+    saveAll(false);
+    window.location.href="dashboard.html";
+  }
+
+  function goForm1b(){
+    saveAll(false);
+    window.location.href="form1b.html";
+  }
+
+  function readSource(){
+    source=parseJSON(localStorage.getItem(FORM1B_KEY)) ||
+      {meta:{},answers:{},updatedAt:null};
+  }
+
+  function loadState(){
+    const stored=parseJSON(localStorage.getItem(FORM2_KEY));
+    if(stored && Array.isArray(stored.rows)){
+      state={
+        ...state,
+        ...stored,
+        identity:{...state.identity,...(stored.identity || {})},
+        renstraStatus:{...state.renstraStatus,...(stored.renstraStatus || {})},
+        signatures:{...state.signatures,...(stored.signatures || {})}
+      };
+    }
+    state.version=2;
+  }
+
+  function activeChecks(answer){
+    return (answer?.evidenceChecks || []).filter(c=>String(c.name || "").trim());
+  }
+
+  function calculatedResult(answer){
+    const checks=activeChecks(answer);
+    if(checks.length){
+      if(checks.some(c=>!["A","S","T"].includes(c.status)))return answer.hasilBukti || "";
+      if(checks.some(c=>c.status==="T"))return "T";
+      if(checks.some(c=>c.status==="S"))return "S";
+      return "A";
+    }
+    return answer.manualResult || answer.hasilBukti || "";
+  }
+
+  function evidenceGroups(answer){
+    const groups={A:[],S:[],T:[]};
+    activeChecks(answer).forEach(check=>{
+      if(!groups[check.status])return;
+      groups[check.status].push({
+        name:check.name,
+        documentRef:check.documentRef || "",
+        note:check.note || "",
+        official:Boolean(check.official),
+        status:check.status
+      });
+    });
+    return groups;
+  }
+
+  function evidenceText(entry){
+    return [
+      entry.name,
+      entry.documentRef ? `(${entry.documentRef})` : "",
+      entry.note ? `— ${entry.note}` : ""
+    ].filter(Boolean).join(" ");
+  }
+
+  function buildDrafts(item,answer){
+    const groups=evidenceGroups(answer);
+    const result=calculatedResult(answer);
+    const available=groups.A.map(evidenceText);
+    const partial=groups.S.map(evidenceText);
+    const missing=groups.T.map(evidenceText);
+    const factual=[];
+
+    if(available.length)factual.push(`Bukti tersedia dan lengkap: ${available.join("; ")}.`);
+    if(partial.length)factual.push(`Bukti tersedia tetapi belum lengkap: ${partial.join("; ")}.`);
+    if(missing.length)factual.push(`Bukti tidak tersedia atau tidak dapat diverifikasi: ${missing.join("; ")}.`);
+    if(!factual.length && answer.catatan)factual.push(answer.catatan.trim());
+
+    const objective=[];
+    if(available.length)objective.push(`Bukti lengkap yang diverifikasi: ${available.join("; ")}.`);
+    if(partial.length)objective.push(`Bukti sebagian yang diverifikasi: ${partial.join("; ")}.`);
+    if(missing.length)objective.push(`Bukti yang diminta tetapi tidak dapat ditunjukkan: ${missing.join("; ")}.`);
+    if(!objective.length && answer.catatan)objective.push(answer.catatan.trim());
+
+    const deficient=[...partial,...missing];
+    let gap="";
+    if(deficient.length){
+      gap=`${AUDITEE_SUBJECT} belum dapat menunjukkan atau memverifikasi secara lengkap bukti pada butir ${item.kode}, yaitu ${deficient.join("; ")}. Dengan demikian, pemenuhan terhadap kriteria “${item.indikator}” belum dapat dipastikan secara penuh.`;
+    }else if(result==="A"){
+      gap=`Seluruh bukti wajib pada butir ${item.kode} tersedia dan dapat diverifikasi.`;
+    }else if(answer.catatan){
+      gap=answer.catatan.trim();
+    }
+
+    const requirement=[
+      item.indikator,
+      item.bukti && !["—","-"].includes(item.bukti) ? `Bukti yang dipersyaratkan: ${item.bukti}` : "",
+      answer.target ? `Target ${IS_UNIT_AUDIT?"unit":"prodi"}: ${answer.target}.` : "",
+      item.acuan && item.acuan!=="-" ? `Acuan: ${item.acuan}` : ""
+    ].filter(Boolean).join(" ");
+
+    const summary=result==="A"
+      ? `Butir ${item.kode} sesuai berdasarkan bukti yang telah diverifikasi. ${factual.join(" ")}`
+      : gap || factual.join(" ");
+
+    return {
+      ringkasan:summary,
+      kriteria:[
+        item.indikator,
+        item.acuan && item.acuan!=="-" ? `Acuan: ${item.acuan}` : ""
+      ].filter(Boolean).join(" "),
+      persyaratanTarget:requirement,
+      kondisiFaktual:factual.join(" "),
+      buktiObjektif:objective.join(" "),
+      pernyataanKesenjangan:gap
+    };
+  }
+
+  function keepEdited(old,field,newAuto){
+    if(!old)return newAuto;
+    const oldValue=String(old[field] || "");
+    const oldAuto=String(old.autoDrafts?.[field] || "");
+    if(!oldValue || oldValue===oldAuto)return newAuto;
+    return oldValue;
+  }
+
+  function buildRow(item,answer,old){
+    const auto=buildDrafts(item,answer);
+    const result=calculatedResult(answer);
+    const evidenceDetails=activeChecks(answer).map(c=>({
+      name:c.name || "",
+      status:c.status || "",
+      documentRef:c.documentRef || "",
+      note:c.note || "",
+      official:Boolean(c.official)
+    }));
+
+    return {
+      sourceNo:item.no,
+      kode:item.kode,
+      aspek:item.aspek,
+      indikator:item.indikator,
+      buktiWajib:item.bukti,
+      acuan:item.acuan,
+      hasilBukti:result,
+      target:answer.target || "",
+      capaian:answer.capaian || "",
+      catatanSumber:answer.catatan || "",
+      evidenceDetails,
+      ringkasan:keepEdited(old,"ringkasan",auto.ringkasan),
+      kriteria:keepEdited(old,"kriteria",auto.kriteria),
+      persyaratanTarget:keepEdited(old,"persyaratanTarget",auto.persyaratanTarget),
+      kondisiFaktual:keepEdited(old,"kondisiFaktual",auto.kondisiFaktual),
+      buktiObjektif:keepEdited(old,"buktiObjektif",auto.buktiObjektif),
+      pernyataanKesenjangan:keepEdited(old,"pernyataanKesenjangan",auto.pernyataanKesenjangan),
+      klasifikasi:answer.klasifikasi || "",
+      noForm3:old?.noForm3 || "",
+      noForm4:old?.noForm4 || "",
+      autoDrafts:auto,
+      updatedAt:old?.updatedAt || null
+    };
+  }
+
+  function syncFromForm1b(manual=false){
+    collectAll();
+    readSource();
+    const selected=MASTER_ITEMS.filter(item=>source.answers?.[item.no]?.masukForm2);
+    const existing=new Map((state.rows || []).map(row=>[Number(row.sourceNo),row]));
+    state.rows=selected.map(item=>
+      buildRow(item,source.answers[item.no] || {},existing.get(Number(item.no)))
+    );
+
+    const assignmentIdentity={
+      prodi:CURRENT_ASSIGNMENT.unitName || "",fakultas:CURRENT_ASSIGNMENT.faculty || "",
+      lokasi:CURRENT_ASSIGNMENT.location || "",tanggalAudit:CURRENT_ASSIGNMENT.auditDate || "",
+      wakilAuditi:CURRENT_ASSIGNMENT.auditeeName || "",auditorKetua:CURRENT_ASSIGNMENT.leadAuditor || "",
+      auditorAnggota:CURRENT_ASSIGNMENT.memberAuditor || "",auditId:CURRENT_ASSIGNMENT.auditId || "",
+      tahunAkademik:CURRENT_ASSIGNMENT.academicYear || "2025/2026"
+    };
+    state.identity={...state.identity};
+    Object.entries(assignmentIdentity).forEach(([k,v])=>{
+      if(String(v||"").trim() && !String(state.identity[k]||"").trim())state.identity[k]=v;
+    });
+    Object.entries(source.meta || {}).forEach(([k,v])=>{
+      if(String(v??"").trim()!=="")state.identity[k]=v;
+    });
+    if(!state.signatures.wakilAuditiNama && state.identity.wakilAuditi)state.signatures.wakilAuditiNama=state.identity.wakilAuditi;
+    if(!state.signatures.auditorKetuaNama && state.identity.auditorKetua)state.signatures.auditorKetuaNama=state.identity.auditorKetua;
+    if(!state.signatures.auditorAnggotaNama && state.identity.auditorAnggota)state.signatures.auditorAnggotaNama=state.identity.auditorAnggota;
+    if(!state.identity.distribusi)state.identity.distribusi="Auditi; Auditor; UPM/GPM; Arsip";
+    state.sourceUpdatedAt=source.updatedAt || null;
+    if(!state.generatedAt)state.generatedAt=new Date().toISOString();
+    assignDocumentNumbers();
+    state.updatedAt=new Date().toISOString();
+    state.version=2;
+    localStorage.setItem(FORM2_KEY,JSON.stringify(state));
+    renderAll();
+
+    if(manual){
+      showToast(`${state.rows.length} baris Form 2 diperbarui dari verifikasi bukti Form 1b.`);
+    }
+  }
+
+  function assignDocumentNumbers(){
+    let f3=0;
+    let f4=0;
+    (state.rows || []).forEach(row=>{
+      row.noForm3=["OB","Mi","Ma"].includes(row.klasifikasi)
+        ? `F3-${String(++f3).padStart(3,"0")}` : "";
+      row.noForm4=["Mi","Ma"].includes(row.klasifikasi)
+        ? `F4-${String(++f4).padStart(3,"0")}` : "";
+    });
+  }
+
+  function renderEvidenceDetails(row){
+    if(!row.evidenceDetails?.length){
+      return `<div class="evidence-empty">Tidak ada daftar bukti khusus pada Form 1b. Hasil diverifikasi berdasarkan catatan atau data unit pemilik.</div>`;
+    }
+    return `
+      <div class="source-evidence-table">
+        <div class="source-evidence-head">
+          <span>Bukti</span><span>Status</span><span>Identitas</span><span>Catatan</span>
+        </div>
+        ${row.evidenceDetails.map(item=>`
+          <div class="source-evidence-row">
+            <strong>${escapeHTML(item.name)}</strong>
+            <span class="evidence-status ${String(item.status || "").toLowerCase()}">${escapeHTML(item.status || "-")}</span>
+            <span>${escapeHTML(item.documentRef || "-")}</span>
+            <span>${escapeHTML(item.note || "-")}</span>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function renderRows(){
+    const list=document.getElementById("findingsList");
+    const rows=state.rows || [];
+    document.getElementById("rowSubtitle").textContent=
+      `${rows.length} butir dipilih dari Form 1b. Draf Form 3 dibuat dari status setiap bukti.`;
+
+    if(!rows.length){
+      list.innerHTML=`
+        <div class="empty-state">
+          <strong>Belum ada butir untuk Form 2</strong>
+          <p>Kembali ke Form 1b dan selesaikan verifikasi A/S/T. PB, OB, Mi, dan Ma akan masuk Form 2 secara otomatis.</p>
+          <button class="btn btn-primary no-print" type="button" onclick="goForm1b()">Buka Form 1b</button>
+        </div>`;
+      return;
+    }
+
+    list.innerHTML=rows.map((row,index)=>{
+      const classLabel=CLASS_LABELS[row.klasifikasi] || "Belum diklasifikasi";
+      const result=RESULT_LABELS[row.hasilBukti] || "Belum dicatat";
+      const selected=value=>row.klasifikasi===value ? "selected" : "";
+
+      return `
+        <article class="finding-card" id="finding-${row.sourceNo}">
+          <div class="finding-head">
+            <div class="finding-id">
+              <div class="finding-no">${index+1}</div>
+              <div>
+                <strong>${escapeHTML(row.kode)} · ${escapeHTML(row.aspek)}</strong>
+                <span>Sumber: Form 1b butir ${row.sourceNo}</span>
+              </div>
+            </div>
+            <div class="class-badge" id="badge-${row.sourceNo}">${escapeHTML(classLabel)}</div>
+          </div>
+
+          <div class="finding-source">
+            <div class="source-cell"><label>Hasil Umum Bukti</label><p>${escapeHTML(row.hasilBukti || "-")} · ${escapeHTML(result)}</p></div>
+            <div class="source-cell"><label>Target</label><p>${escapeHTML(row.target || "-")}</p></div>
+            <div class="source-cell"><label>Capaian</label><p>${escapeHTML(row.capaian || "-")}</p></div>
+            <div class="source-cell"><label>Catatan Umum Form 1b</label><p>${escapeHTML(row.catatanSumber || "-")}</p></div>
+          </div>
+
+          <div class="evidence-source-wrap">
+            <h4>Rincian Bukti dari Form 1b</h4>
+            ${renderEvidenceDetails(row)}
+          </div>
+
+          <div class="finding-fields revised">
+            <div class="field">
+              <label>Ringkasan Temuan / Hasil Audit *</label>
+              <textarea oninput="updateRow(${index},'ringkasan',this.value)"
+                placeholder="Ringkaskan hasil audit.">${escapeHTML(row.ringkasan || "")}</textarea>
+            </div>
+            <div class="field">
+              <label>Kriteria / Standar *</label>
+              <textarea oninput="updateRow(${index},'kriteria',this.value)"
+                placeholder="Tuliskan kriteria atau standar.">${escapeHTML(row.kriteria || "")}</textarea>
+            </div>
+            <div>
+              <div class="field">
+                <label>Klasifikasi Final dari Form 1b</label>
+                <input class="input" value="${escapeHTML(row.klasifikasi ? `${row.klasifikasi} · ${classLabel}` : "Belum diklasifikasikan")}" readonly>
+                <span class="small">Perubahan klasifikasi dilakukan pada Form 1b oleh Auditor.</span>
+              </div>
+              <div class="number-box">
+                <label>Nomor dokumen lanjutan</label>
+                <div class="number-pair">
+                  <div class="number-token ${row.noForm3 ? "active" : ""}">${escapeHTML(row.noForm3 || "Tanpa F3")}</div>
+                  <div class="number-token ${row.noForm4 ? "active" : ""}">${escapeHTML(row.noForm4 || "Tanpa F4")}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <details class="form3-draft" open>
+            <summary>Draf otomatis untuk Form 3</summary>
+            <div class="form3-draft-grid">
+              <div class="field">
+                <label>Persyaratan / Target *</label>
+                <textarea oninput="updateRow(${index},'persyaratanTarget',this.value)">${escapeHTML(row.persyaratanTarget || "")}</textarea>
+              </div>
+              <div class="field">
+                <label>Kondisi Faktual *</label>
+                <textarea oninput="updateRow(${index},'kondisiFaktual',this.value)">${escapeHTML(row.kondisiFaktual || "")}</textarea>
+              </div>
+              <div class="field">
+                <label>Bukti Objektif *</label>
+                <textarea oninput="updateRow(${index},'buktiObjektif',this.value)">${escapeHTML(row.buktiObjektif || "")}</textarea>
+              </div>
+              <div class="field">
+                <label>Pernyataan Temuan / Kesenjangan *</label>
+                <textarea oninput="updateRow(${index},'pernyataanKesenjangan',this.value)">${escapeHTML(row.pernyataanKesenjangan || "")}</textarea>
+              </div>
+            </div>
+            <div class="draft-actions no-print">
+              <button class="btn btn-soft" type="button" onclick="restoreAutoDraft(${index})">Gunakan Lagi Draf Otomatis</button>
+            </div>
+          </details>
+        </article>
+      `;
+    }).join("");
+  }
+
+  function restoreAutoDraft(index){
+    const row=state.rows[index];
+    if(!row)return;
+    Object.entries(row.autoDrafts || {}).forEach(([key,value])=>{
+      row[key]=value;
+    });
+    row.updatedAt=new Date().toISOString();
+    saveAll(false);
+    renderRows();
+    showToast("Draf otomatis dipulihkan dari rincian bukti Form 1b.");
+  }
+
+  function updateRow(index,field,value,rerender=false){
+    if(!state.rows[index])return;
+    state.rows[index][field]=value;
+    state.rows[index].updatedAt=new Date().toISOString();
+    if(field==="klasifikasi")assignDocumentNumbers();
+    autoSave();
+    if(rerender){
+      renderRows();
+      renderRecap();
+    }
+  }
+
+  function recap(){
+    const counts={PB:0,K:0,OB:0,Mi:0,Ma:0,blank:0};
+    (state.rows || []).forEach(row=>{
+      row.klasifikasi ? counts[row.klasifikasi]++ : counts.blank++;
+    });
+    return counts;
+  }
+
+  function renderRecap(){
+    const counts=recap();
+    const numbers=code=>(state.rows || [])
+      .filter(row=>row.klasifikasi===code)
+      .map(row=>row.noForm3 || row.noForm4 || row.kode)
+      .join(", ") || "-";
+
+    const data=[
+      ["Praktik Baik",counts.PB,numbers("PB")],
+      ["Kesesuaian",counts.K,numbers("K")],
+      ["Observasi/Peluang Peningkatan",counts.OB,numbers("OB")],
+      ["Ketidaksesuaian Minor",counts.Mi,numbers("Mi")],
+      ["Ketidaksesuaian Mayor",counts.Ma,numbers("Ma")],
+      ["TOTAL",state.rows.length,
+        `Form 3: ${(state.rows || []).filter(r=>r.noForm3).length}; Form 4: ${(state.rows || []).filter(r=>r.noForm4).length}`]
+    ];
+
+    document.getElementById("recapBody").innerHTML=data.map(row=>`
+      <tr><td>${escapeHTML(row[0])}</td><td>${row[1]}</td><td>${escapeHTML(row[2])}</td></tr>
+    `).join("");
+
+    document.getElementById("sidePB").textContent=counts.PB;
+    document.getElementById("sideK").textContent=counts.K;
+    document.getElementById("sideOB").textContent=counts.OB;
+    document.getElementById("sideMi").textContent=counts.Mi;
+    document.getElementById("sideMa").textContent=counts.Ma;
+    document.getElementById("sideF3").textContent=(state.rows || []).filter(r=>r.noForm3).length;
+    document.getElementById("sideTotal").textContent=state.rows.length;
+  }
+
+  function renderIdentity(){
+    document.querySelectorAll("[data-identity]").forEach(input=>{
+      input.value=state.identity?.[input.id] ?? "";
+    });
+  }
+
+  function renderOtherFields(){
+    document.querySelectorAll("[data-status]").forEach(input=>{
+      input.value=state.renstraStatus?.[input.dataset.status] ?? 0;
+    });
+    document.querySelectorAll('input[name="conclusion"]').forEach(input=>{
+      input.checked=input.value===state.conclusion;
+    });
+    document.getElementById("conclusionNote").value=state.conclusionNote || "";
+    document.getElementById("strengths").value=state.strengths || "";
+    document.getElementById("priorities").value=state.priorities || "";
+    document.querySelectorAll("[data-sign]").forEach(input=>{
+      input.value=state.signatures?.[input.dataset.sign] ?? "";
+    });
+  }
+
+  function renderSourceStatus(){
+    const status=document.getElementById("sourceStatus");
+    status.textContent=`Form 1b terakhir disimpan ${formatDateTime(source.updatedAt)}. ${state.rows.length} butir disinkronkan.`;
+
+    const notice=document.getElementById("syncNotice");
+    if(source.updatedAt && state.sourceUpdatedAt && source.updatedAt!==state.sourceUpdatedAt){
+      notice.className="notice warning";
+      notice.textContent="Form 1b berubah setelah sinkronisasi terakhir. Tekan “Perbarui dari Form 1b” agar rincian bukti dan draf Form 3 diperbarui.";
+    }else{
+      notice.className="notice";
+      notice.textContent="Rincian A/S/T setiap bukti dari Form 1b digunakan untuk menyusun kondisi faktual, bukti objektif, dan pernyataan kesenjangan secara otomatis.";
+    }
+  }
+
+  function renderAll(){
+    renderIdentity();
+    renderRows();
+    renderRecap();
+    renderOtherFields();
+    renderSourceStatus();
+    updateSavedText();
+  }
+
+  function collectAll(){
+    document.querySelectorAll("[data-identity]").forEach(input=>{
+      state.identity[input.id]=input.value;
+    });
+    document.querySelectorAll("[data-status]").forEach(input=>{
+      state.renstraStatus[input.dataset.status]=Number(input.value || 0);
+    });
+    state.conclusion=document.querySelector('input[name="conclusion"]:checked')?.value || "";
+    state.conclusionNote=document.getElementById("conclusionNote")?.value || "";
+    state.strengths=document.getElementById("strengths")?.value || "";
+    state.priorities=document.getElementById("priorities")?.value || "";
+    document.querySelectorAll("[data-sign]").forEach(input=>{
+      state.signatures[input.dataset.sign]=input.value;
+    });
+  }
+
+  function autoSave(){
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(()=>saveAll(false),450);
+  }
+
+  function saveAll(show=false){
+    collectAll();
+    assignDocumentNumbers();
+    state.updatedAt=new Date().toISOString();
+    state.version=2;
+    localStorage.setItem(FORM2_KEY,JSON.stringify(state));
+    renderRecap();
+    updateSavedText();
+    if(show)showToast("Form 2 berhasil disimpan.");
+  }
+
+  function updateSavedText(){
+    document.getElementById("lastSaved").textContent=
+      state.updatedAt ? `Terakhir disimpan: ${formatDateTime(state.updatedAt)}` : "Belum pernah disimpan";
+  }
+
+  function fillStrengths(){
+    const text=(state.rows || [])
+      .filter(row=>row.klasifikasi==="PB")
+      .map((row,index)=>`${index+1}. ${row.ringkasan}`)
+      .join("\n");
+    state.strengths=text;
+    document.getElementById("strengths").value=text;
+    autoSave();
+    showToast(text ? "Praktik baik diisi dari klasifikasi PB." : "Belum ada klasifikasi PB.");
+  }
+
+  function fillPriorities(){
+    const text=(state.rows || [])
+      .filter(row=>["OB","Mi","Ma"].includes(row.klasifikasi))
+      .map((row,index)=>`${index+1}. [${row.klasifikasi}] ${row.pernyataanKesenjangan || row.ringkasan}`)
+      .join("\n");
+    state.priorities=text;
+    document.getElementById("priorities").value=text;
+    autoSave();
+    showToast(text ? "Area prioritas diisi dari OB/Mi/Ma." : "Belum ada OB, Mi, atau Ma.");
+  }
+
+  function continueToForm3(){
+    saveAll(false);
+    if(!state.rows.length){
+      showToast("Belum ada ringkasan temuan pada Form 2.");
+      return;
+    }
+
+    const basicIncomplete=state.rows.filter(row=>
+      !row.klasifikasi ||
+      !String(row.ringkasan || "").trim() ||
+      !String(row.kriteria || "").trim()
+    );
+    if(basicIncomplete.length){
+      showToast(`${basicIncomplete.length} baris belum memiliki ringkasan, kriteria, atau klasifikasi.`);
+      document.getElementById(`finding-${basicIncomplete[0].sourceNo}`)?.scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+
+    const form3Rows=state.rows.filter(row=>row.noForm3);
+    if(!form3Rows.length){
+      showToast("Tidak ada OB, Mi, atau Ma yang memerlukan Form 3.");
+      return;
+    }
+
+    const draftIncomplete=form3Rows.filter(row=>
+      !String(row.persyaratanTarget || "").trim() ||
+      !String(row.kondisiFaktual || "").trim() ||
+      !String(row.buktiObjektif || "").trim() ||
+      !String(row.pernyataanKesenjangan || "").trim()
+    );
+    if(draftIncomplete.length){
+      showToast(`${draftIncomplete.length} draf Form 3 belum lengkap.`);
+      document.getElementById(`finding-${draftIncomplete[0].sourceNo}`)?.scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+
+    window.location.href="form3.html";
+  }
+
+  function exportData(){
+    saveAll(false);
+    const blob=new Blob([JSON.stringify({
+      system:"SIAMI UNRIKA",form:"Form 2",version:2,
+      exportedAt:new Date().toISOString(),data:state
+    },null,2)],{type:"application/json"});
+    const link=document.createElement("a");
+    link.href=URL.createObjectURL(blob);
+    link.download=`Form2_${state.identity.auditId || "AUDIT"}.json`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+    showToast("Cadangan Form 2 berhasil diekspor.");
+  }
+
+  function bindEvents(){
+    document.querySelectorAll("[data-identity],[data-status],[data-sign],#conclusionNote,#strengths,#priorities")
+      .forEach(input=>input.addEventListener("input",autoSave));
+    document.querySelectorAll('input[name="conclusion"]')
+      .forEach(input=>input.addEventListener("change",autoSave));
+  }
+
+  function hydrateIdentityOnly(){
+    const a=CURRENT_ASSIGNMENT;
+    const fallback={
+      prodi:a.unitName||"",fakultas:a.faculty||"",lokasi:a.location||"",
+      tanggalAudit:a.auditDate||"",wakilAuditi:a.auditeeName||"",
+      auditorKetua:a.leadAuditor||"",auditorAnggota:a.memberAuditor||"",
+      auditId:a.auditId||"",tahunAkademik:a.academicYear||"2025/2026"
+    };
+    Object.entries(fallback).forEach(([k,v])=>{
+      if(String(v||"").trim() && !String(state.identity[k]||"").trim())state.identity[k]=v;
+    });
+    Object.entries(source.meta || {}).forEach(([k,v])=>{
+      if(String(v??"").trim()!=="")state.identity[k]=v;
+    });
+    if(!state.identity.distribusi)state.identity.distribusi="Auditi; Auditor; UPM/GPM; Arsip";
+    if(!state.signatures.wakilAuditiNama && state.identity.wakilAuditi)state.signatures.wakilAuditiNama=state.identity.wakilAuditi;
+    if(!state.signatures.auditorKetuaNama && state.identity.auditorKetua)state.signatures.auditorKetuaNama=state.identity.auditorKetua;
+    if(!state.signatures.auditorAnggotaNama && state.identity.auditorAnggota)state.signatures.auditorAnggotaNama=state.identity.auditorAnggota;
+  }
+
+  function initialize(){
+    session=getSession();
+    if(!session){
+      window.location.replace("index.html");
+      return;
+    }
+    document.getElementById("activeUser").textContent=
+      `${session.name || "Pengguna SIAMI"} · ${session.roleLabel || "Auditor"}`;
+
+    readSource();
+    loadState();
+    hydrateIdentityOnly();
+    if(!state.sourceUpdatedAt || (source.updatedAt && source.updatedAt!==state.sourceUpdatedAt)){
+      syncFromForm1b(false);
+    }else{
+      localStorage.setItem(FORM2_KEY,JSON.stringify(state));
+      renderAll();
+    }
+    bindEvents();
+
+    window.addEventListener("beforeunload",()=>saveAll(false));
+    document.addEventListener("visibilitychange",()=>{
+      if(document.hidden)saveAll(false);
+    });
+  }
+
+  initialize();
+</script>
+
+
+<footer class="avc-footer"><strong>© 2026 LPMI Universitas Riau Kepulauan</strong><br><span class="developer">Developed by Artha Vistara Cendekia</span></footer>
+</body>
+</html>

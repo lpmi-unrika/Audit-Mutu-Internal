@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Persiapan Bukti Form 1b | SIAMI UNRIKA</title><link rel="stylesheet" href="preview.css?v=10">
+<script src="preview.js?v=8"></script><script src="audit-items.js?v=8"></script><script src="audit-items-unit.js?v=8"></script></head><body>
+<header class="topbar"><div class="brand"><div class="brandmark">AMI</div><div><h1>SIAMI UNRIKA</h1><p>Sistem Informasi Audit Mutu Internal</p></div></div>
+<div class="account"><span class="pill" id="accountPill">Memuat akun...</span><button class="btn soft" onclick="SIAMI_PREVIEW.logout()">Keluar</button></div></header><div class="shell"><aside class="side">
+<div class="panel"><h3>Menu Auditee</h3><div class="nav mt">
+<a href="auditee.html">Dashboard Auditee</a>
+<a href="auditee-bukti.html" class="active">Persiapan Bukti Form 1b</a>
+<a href="auditee-form3.html">Tanggapan Temuan Form 3</a>
+<a href="auditee-form4.html">Tindakan Koreksi & RTL</a>
+<a href="auditee-persetujuan.html">Persetujuan Saya</a>
+<a href="auditee-status.html">Status Audit</a>
+<a href="cek-alur.html">Panduan Uji Alur</a>
+</div></div>
+<div class="panel"><h3>Prinsip Akses</h3><p class="small">Akun Auditee menampilkan bagian yang memang menjadi tanggung jawab Auditee. Penilaian A/S/T dan klasifikasi tetap dilakukan Auditor.</p></div>
+</aside><main class="main">
+<section class="hero"><h2>Persiapan Bukti Form 1b — <span id="heroTotal">59</span> Butir</h2><p>Auditee menyiapkan dokumen/bukti untuk setiap butir. Status A/S/T, klasifikasi PB/K/OB/Mi/Ma, dan catatan verifikasi tetap menjadi kewenangan Auditor.</p></section>
+<div id="noAssignment" class="notice warn" style="display:none">Belum ada penugasan aktif. Admin LPMI harus menentukan unit terlebih dahulu.</div>
+<div id="workspace">
+<div class="grid g4">
+ <div class="card stat"><span>UNIT</span><strong id="unitShort" style="font-size:16px">-</strong><span id="facultyText">-</span></div>
+ <div class="card stat"><span>TOTAL BUTIR</span><strong id="totalButir">59</strong><span id="formTypeText">Form 1b</span></div>
+ <div class="card stat"><span>BUKTI TERISI</span><strong id="filledEvidence">0</strong><span>file/link</span></div>
+ <div class="card stat"><span>BUTIR DENGAN BUKTI</span><strong id="readyItems">0</strong><span id="readyOf">dari 59</span></div>
+</div>
+<div class="notice"><strong>Ketentuan bukti:</strong> PDF maksimum 2 MB per file. Untuk dokumen yang lebih besar, gunakan tautan dokumen yang dapat diakses oleh tim auditor.</div>
+<div id="itemList"></div>
+</div>
+<script>
+const assignment=SIAMI_PREVIEW.assignment();
+const AUDIT_ITEMS=assignment.auditeeType==="unit"?SIAMI_UNIT_AUDIT_ITEMS(assignment.unitName):SIAMI_AUDIT_ITEMS;
+const AUDIT_TOTAL=AUDIT_ITEMS.length;
+let saved=SIAMI_PREVIEW.evidence();let itemData=SIAMI_PREVIEW.auditeeItems();
+function key(no,i){return SIAMI_PREVIEW.evidenceKey(assignment.unitId,no,i)}
+function itemKey(no){return `${assignment.unitId}:${no}`}
+function hasData(d){return !!(d&&(d.fileName||d.linkUrl||d.documentRef))}
+function update(no,i,field,value){const k=key(no,i);saved[k]={...(saved[k]||{}),[field]:value,updatedAt:new Date().toISOString()};SIAMI_PREVIEW.saveEvidence(saved);render()}
+function updateItem(no,field,value){const k=itemKey(no);itemData[k]={...(itemData[k]||{}),[field]:value,updatedAt:new Date().toISOString()};SIAMI_PREVIEW.saveAuditeeItems(itemData)}
+function chooseFile(no,i,input){
+ const f=input.files?.[0];if(!f)return;
+ if(f.type&&f.type!=="application/pdf"){alert("Hanya PDF yang diizinkan.");input.value="";return}
+ if(f.size>2*1024*1024){alert("PDF maksimal 2 MB. Gunakan link untuk file lebih besar.");input.value="";return}
+ const k=key(no,i);saved[k]={...(saved[k]||{}),fileName:f.name,fileSize:f.size,updatedAt:new Date().toISOString()};SIAMI_PREVIEW.saveEvidence(saved);render()
+}
+function removeFile(no,i){const k=key(no,i);if(saved[k]){saved[k].fileName="";saved[k].fileSize=0;SIAMI_PREVIEW.saveEvidence(saved);render()}}
+function render(){
+ const has=SIAMI_PREVIEW.hasAssignment();noAssignment.style.display=has?"none":"block";workspace.style.display=has?"block":"none";if(!has)return;
+ unitShort.textContent=assignment.unitName;facultyText.textContent=assignment.faculty||"-";
+ heroTotal.textContent=AUDIT_TOTAL;totalButir.textContent=AUDIT_TOTAL;readyOf.textContent=`dari ${AUDIT_TOTAL}`;
+ formTypeText.textContent=assignment.auditeeType==="unit"?"Form 1b Unit Pendukung":"Form 1b Program Studi";
+ let filled=0,itemsWith=0;
+ itemList.innerHTML=AUDIT_ITEMS.map(item=>{
+  const names=(item.evidenceItems&&item.evidenceItems.length)?item.evidenceItems:["Bukti tambahan/pendukung (jika relevan)"];
+  let itemCount=0;
+  const rows=names.map((name,i)=>{
+   const d=saved[key(item.no,i)]||{};if(hasData(d)){filled++;itemCount++}
+   return `<div class="evidence">
+    <div class="evtitle"><strong>${SIAMI_PREVIEW.escape(name)}</strong><span class="badge ${hasData(d)?"ok":"wait"}">${hasData(d)?"Terisi":"Belum"}</span></div>
+    <div class="evgrid">
+     <div class="field"><label>PDF maks. 2 MB</label><input type="file" accept="application/pdf" onchange="chooseFile(${item.no},${i},this)">
+      <div class="small">${d.fileName?`Dipilih: ${SIAMI_PREVIEW.escape(d.fileName)} · ${Math.round((d.fileSize||0)/1024)} KB`:"Belum ada PDF."}</div>
+      ${d.fileName?`<button class="btn danger mt" type="button" onclick="removeFile(${item.no},${i})">Hapus PDF</button>`:""}</div>
+     <div class="field"><label>Atau link dokumen</label><input value="${SIAMI_PREVIEW.escape(d.linkUrl||"")}" placeholder="https://drive.google.com/..." onchange="update(${item.no},${i},'linkUrl',this.value.trim())">${d.linkUrl?`<div class="mt"><a class="btn soft" target="_blank" rel="noopener" href="${SIAMI_PREVIEW.escape(d.linkUrl)}">Buka link</a></div>`:""}</div>
+     <div class="field"><label>Identitas dokumen</label><input value="${SIAMI_PREVIEW.escape(d.documentRef||"")}" placeholder="Nama/nomor/tanggal dokumen" onchange="update(${item.no},${i},'documentRef',this.value.trim())"></div>
+    </div></div>`;
+  }).join("");
+  if(itemCount>0)itemsWith++;
+  const meta=itemData[itemKey(item.no)]||{};
+  return `<section class="card item"><div class="itemhead"><div><div class="code">${item.no}. ${SIAMI_PREVIEW.escape(item.kode)}</div><h4>${SIAMI_PREVIEW.escape(item.aspek)}</h4><p>${SIAMI_PREVIEW.escape(item.indikator)}</p></div><span class="badge ${itemCount?"ok":"wait"}">${itemCount}/${names.length}</span></div>
+   <div class="itembody">
+    <div class="grid g2" style="margin-bottom:10px">
+     <div class="field"><label>Target Auditee</label><input value="${SIAMI_PREVIEW.escape(meta.target||"")}" placeholder="Target pada butir ini" onchange="updateItem(${item.no},'target',this.value.trim())"></div>
+     <div class="field"><label>Capaian / Keterangan Auditee</label><input value="${SIAMI_PREVIEW.escape(meta.capaian||"")}" placeholder="Capaian sampai periode audit" onchange="updateItem(${item.no},'capaian',this.value.trim())"></div>
+    </div>${rows}
+   </div></section>`;
+ }).join("");
+ filledEvidence.textContent=filled;readyItems.textContent=itemsWith;
+}
+function clearEvidence(){
+ if(!confirm("Hapus bukti dan target/capaian Auditee untuk unit aktif?"))return;
+ Object.keys(saved).filter(k=>k.startsWith(assignment.unitId+":")).forEach(k=>delete saved[k]);
+ Object.keys(itemData).filter(k=>k.startsWith(assignment.unitId+":")).forEach(k=>delete itemData[k]);
+ SIAMI_PREVIEW.saveEvidence(saved);SIAMI_PREVIEW.saveAuditeeItems(itemData);render()
+}
+render();
+</script>
+</main></div>
+<script>
+(function(){
+ const s=SIAMI_PREVIEW.session();
+ if(!s){location.href="index.html";return;}
+ if(s.role!=="auditee"){location.href=SIAMI_PREVIEW.roleHome(s.role);return;}
+ const el=document.getElementById("accountPill");if(el)el.textContent=`${s.name||"Pengguna"} · ${s.roleLabel||"Auditee"}`;
+})();
+</script>
+
+<footer class="avc-footer"><strong>© 2026 LPMI Universitas Riau Kepulauan</strong><br><span class="developer">Developed by Artha Vistara Cendekia</span></footer>
+</body></html>

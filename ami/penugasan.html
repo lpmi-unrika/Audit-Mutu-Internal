@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Penugasan Auditor | SIAMI UNRIKA</title><link rel="stylesheet" href="preview.css?v=7"></head><body>
+<header class="topbar"><div class="brand"><div class="brandmark">AMI</div><div><h1>SIAMI UNRIKA</h1><p>Sistem Informasi Audit Mutu Internal</p></div></div>
+<div class="account"><span class="pill" id="accountPill">Memuat akun...</span><button class="btn soft" onclick="SIAMI_PREVIEW.logout()">Keluar</button></div></header>
+<div class="shell"><aside class="side">
+<div class="panel"><h3>Menu Admin LPMI</h3><div class="nav mt"><a href="monitoring.html">Monitoring</a><a href="master-unit.html">Master 26 Auditee</a><a href="penugasan.html" class="active">Penugasan Auditor</a><a href="cek-alur.html">Panduan Alur</a></div></div>
+<div class="panel"><h3>Form 1b Otomatis</h3><p class="small">Jenis Form 1b ditentukan dari jenis auditee pada master. Program studi memakai 59 butir; unit pendukung memakai 25 butir.</p></div></aside>
+<main class="main">
+<section class="hero"><h2>Penugasan Auditor</h2><p>Pilih auditee. UPPS/unit induk, jenis Form 1b, tim auditor, dan tanggal audit terisi otomatis. Nama auditor dan tanggal tetap dapat diubah manual.</p></section>
+<section class="card"><div class="itemhead"><div><div class="code">PENUGASAN AUDIT</div><h4>Hubungkan Auditee dengan Tim Auditor</h4><p>Data awal diambil dari Master 26 Auditee AMI 2026.</p></div></div>
+<div class="itembody"><form id="assignForm" class="grid g2">
+ <div class="field"><label>Pilih Auditee</label><select id="unitId" required><option value="">— Pilih salah satu dari 26 auditee —</option></select></div>
+ <div class="field"><label>Jenis Auditee / Form 1b</label><input id="auditeeTypeLabel" readonly></div>
+ <div class="field"><label>UPPS / Fakultas / Unit Induk</label><input id="faculty" readonly></div>
+ <div class="field"><label>Wakil Auditi / Auditee</label><input id="auditeeName"></div>
+ <div class="field"><label>Auditor Ketua</label><input id="leadAuditor"></div>
+ <div class="field"><label>Auditor Anggota</label><input id="memberAuditor"></div>
+ <div class="field"><label>Tanggal Audit</label><input id="auditDate" type="date"></div>
+ <div class="field"><label>Lokasi Audit</label><input id="location"></div>
+ <div class="field"><label>ID Audit</label><input id="auditId" readonly></div>
+ <div class="actions"><button class="btn primary" type="submit">Simpan Penugasan</button><button class="btn soft" type="button" onclick="clearAssignment()">Kosongkan Penugasan</button></div>
+</form></div></section></main></div>
+<script src="preview.js?v=7"></script>
+<script>
+const units=SIAMI_PREVIEW.ensureUnits().filter(u=>u.active!==false);
+unitId.innerHTML += units.map(u=>`<option value="${u.id}">${SIAMI_PREVIEW.escape(u.name)} — ${u.auditeeType==="unit"?"Unit Pendukung":"Program Studi/Program"}</option>`).join("");
+function selectedUnit(){return units.find(u=>u.id===unitId.value)}
+function applyUnit(){
+ const u=selectedUnit();
+ faculty.value=u?.faculty||"";
+ auditeeTypeLabel.value=u?(u.auditeeType==="unit"?"Unit Pendukung · Form 1b 25 butir":"Program Studi/Program · Form 1b 59 butir"):"";
+ leadAuditor.value=u?.leadAuditor||"";
+ memberAuditor.value=u?.memberAuditor||"";
+ auditDate.value=u?.auditDate||"";
+ auditId.value=u?`AUDIT-2026-${u.id}-001`:"";
+}
+unitId.addEventListener("change",applyUnit);
+function fill(a){
+ unitId.value=a.unitId||"";auditeeName.value=a.auditeeName||"";location.value=a.location||"Universitas Riau Kepulauan";
+ if(unitId.value){applyUnit(); if(a.leadAuditor)leadAuditor.value=a.leadAuditor;if(a.memberAuditor)memberAuditor.value=a.memberAuditor;if(a.auditDate)auditDate.value=a.auditDate;}
+ else{faculty.value="";auditeeTypeLabel.value="";leadAuditor.value="";memberAuditor.value="";auditDate.value="";auditId.value="";}
+}
+fill(SIAMI_PREVIEW.assignment());
+assignForm.addEventListener("submit",e=>{
+ e.preventDefault();const u=selectedUnit();if(!u){alert("Pilih auditee terlebih dahulu.");return;}
+ const a={...SIAMI_PREVIEW.emptyAssignment(),
+   unitId:u.id,unitName:u.name,faculty:u.faculty||"",auditeeType:u.auditeeType||"prodi",
+   auditeeName:auditeeName.value.trim(),leadAuditor:leadAuditor.value.trim(),memberAuditor:memberAuditor.value.trim(),
+   auditDate:auditDate.value,location:location.value.trim(),auditId:auditId.value,updatedAt:new Date().toISOString()
+ };
+ SIAMI_PREVIEW.saveAssignment(a);
+ SIAMI_PREVIEW.resetAuditOnly();
+ const label=u.auditeeType==="unit"?"Form 1b Unit Pendukung · 25 butir":"Form 1b Program Studi · 59 butir";
+ alert(`Penugasan ${u.name} disimpan. ${label} akan dibuka.`);
+ window.location.href=SIAMI_PREVIEW.form1bUrl();
+});
+function clearAssignment(){if(!confirm("Kosongkan penugasan aktif?"))return;SIAMI_PREVIEW.resetCurrentAssignment();fill(SIAMI_PREVIEW.emptyAssignment());}
+const s=SIAMI_PREVIEW.session();if(!s){location.href="index.html"}else accountPill.textContent=`${s.name||"Pengguna"} · ${s.roleLabel||s.role}`;
+</script>
+<footer class="avc-footer"><strong>© 2026 LPMI Universitas Riau Kepulauan</strong><br><span class="developer">Developed by Artha Vistara Cendekia</span></footer>
+</body></html>
