@@ -1,0 +1,11 @@
+SIAMI UNRIKA — UPDATE v5
+
+Perubahan master unit sesuai hasil revisi:
+1. CEDC diubah menjadi P2K2 di seluruh source HTML/JS/master data.
+2. Puskom diubah menjadi Pusat Layanan Terpadu (PLT).
+3. Auditor PLT ditetapkan:
+   - Auditor Ketua: Alpino Susanto, Ph.D.
+   - Auditor Anggota: Ismarti, Ph.D.
+4. Bukti spesifik fungsi utama PLT (butir 6.1–6.5) disesuaikan dengan layanan terpadu: katalog/SLA, SOP lintas unit, kanal layanan, tiket/permintaan, koordinasi, keluhan, waktu penyelesaian, tingkat penyelesaian, dan perbaikan layanan.
+5. Semua fitur v4 tetap dipertahankan.
+6. Ditambahkan migrasi otomatis untuk preview GitHub: localStorage lama akan memperbarui nama U25/U26 dan auditor U26 sesuai master v5, sehingga tidak perlu menghapus data browser hanya untuk melihat perubahan nama/auditor.

@@ -959,6 +959,7 @@
       .status-banner{padding:6px;border-radius:0;font-size:7px}
     }
   </style>
+<link rel="stylesheet" href="accessibility.css?v=11">
 </head>
 <body>
   <div class="app">
@@ -1118,6 +1119,10 @@
                 <div class="field">
                   <label>Auditor Anggota</label>
                   <input id="auditorAnggota" data-identity type="text">
+                </div>
+                <div class="field">
+                  <label>Ketua LPMI</label>
+                  <input id="ketuaLPMI" type="text" value="Ismarti, Ph.D." readonly>
                 </div>
                 <div class="field">
                   <label>No. Form 4 / PTK</label>
@@ -1534,7 +1539,7 @@
                   <h5>Ketua LPMI / Pejabat Berwenang</h5>
                   <div class="field">
                     <label>Nama</label>
-                    <input data-closure="lpmiName" type="text">
+                    <input data-closure="lpmiName" type="text" value="Ismarti, Ph.D." readonly>
                   </div>
                   <div class="field">
                     <label>Tanggal</label>
@@ -1554,7 +1559,7 @@
               <button class="btn btn-soft" type="button" onclick="previousPTK()">← Sebelumnya</button>
               <button class="btn btn-primary" type="button" onclick="saveAll(true)">Simpan Draft</button>
               <button class="btn btn-soft" type="button" onclick="nextPTK()">Selanjutnya →</button>
-              <button class="btn btn-success" type="button" onclick="continueToReport()">Lanjut ke Laporan →</button>
+              <button class="btn btn-success" type="button" onclick="continueToReport()">Buka & Unduh Laporan Hasil →</button>
             </div>
           </div>
         </div>
@@ -1749,7 +1754,7 @@
           auditeeDate:"",
           verifierName:finding.signatures?.auditorKetuaNama || form3.identity?.auditorKetua || "",
           verifierDate:"",
-          lpmiName:"",
+          lpmiName:"Ismarti, Ph.D.",
           lpmiDate:""
         },
         updatedAt:null
@@ -2254,11 +2259,11 @@
     }
 
     function continueToReport(){
-      if(!state.ptks.length){
-        showToast("Tidak ada Form 4 yang dapat dilanjutkan.");
-        return;
+      // Laporan hasil AMI tetap tersedia walaupun tidak ada Form 4,
+      // misalnya ketika seluruh hasil berhenti di Form 1b/Form 2/Form 3.
+      if(state.ptks.length){
+        saveAll(false);
       }
-      if(!validateCore())return;
       window.location.href = "laporan.html";
     }
 

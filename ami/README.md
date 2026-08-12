@@ -20,5 +20,5 @@ Daftar unit audit AMI 2026 sudah dimuat otomatis pada `preview.js` dan tetap dap
 - Program studi/program: Form 1b 59 butir.
 - Unit pendukung: Form 1b 25 butir.
 - Sistem Informasi = Program Studi, Fakultas Teknik.
-- Puskom = Unit Pendukung.
+- Pusat Layanan Terpadu (PLT) = Unit Pendukung.
 - Jenis Form 1b dipilih otomatis berdasarkan Master Auditee.

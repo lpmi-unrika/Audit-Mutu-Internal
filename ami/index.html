@@ -109,7 +109,13 @@
       box-shadow:0 16px 28px rgba(125,94,0,.32);
     }
 
-  </style>
+  
+    .manual-section{width:min(1200px,92%);margin:0 auto 34px;padding:26px;border:2px solid var(--yellow);border-radius:22px;background:#fffdf3;box-shadow:0 18px 42px rgba(0,0,0,.18)}
+    .manual-section h3{margin:0;color:var(--blue);font-size:24px}.manual-section>p{margin:8px 0 18px;color:#555;font-size:15px;line-height:1.65}
+    .manual-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.manual-card{padding:18px;border:1px solid #d7c45a;border-radius:15px;background:#fff8cf}.manual-card strong{display:block;color:#111;font-size:16px}.manual-card span{display:block;margin:6px 0 14px;color:#555;font-size:13px;line-height:1.5}.manual-card a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 13px;border-radius:10px;background:#073B7A;color:#fff;font-weight:800;text-decoration:none}
+    @media(max-width:760px){.manual-grid{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="accessibility.css?v=11">
 </head>
 <body>
 <div class="page">
@@ -147,7 +153,17 @@
     </section>
   </main>
 
-  <footer>© 2026 Lembaga Penjaminan Mutu Internal · Universitas Riau Kepulauan<br><strong>Developed by Artha Vistara Cendekia</strong></footer>
+  
+  <section class="manual-section" id="manual-pengguna">
+    <h3>Manual Pengguna SIAMI</h3>
+    <p>Pilih panduan sesuai peran pengguna. Manual dapat dibuka atau disimpan sebagai PDF.</p>
+    <div class="manual-grid">
+      <div class="manual-card"><strong>Admin LPMI</strong><span>Pengguna, penugasan, monitoring, laporan, dan pengelolaan AMI.</span><a href="manual/Manual_SIAMI_UNRIKA_Admin_LPMI.pdf" target="_blank">Buka Manual Admin</a></div>
+      <div class="manual-card"><strong>Auditor</strong><span>Pemeriksaan bukti, Form 1b–4, verifikasi, dan penutupan temuan.</span><a href="manual/Manual_SIAMI_UNRIKA_Auditor.pdf" target="_blank">Buka Manual Auditor</a></div>
+      <div class="manual-card"><strong>Auditee</strong><span>Upload bukti, tanggapan Form 3, RTL Form 4, dan persetujuan.</span><a href="manual/Manual_SIAMI_UNRIKA_Auditee.pdf" target="_blank">Buka Manual Auditee</a></div>
+    </div>
+  </section>
+<footer>© 2026 Lembaga Penjaminan Mutu Internal · Universitas Riau Kepulauan<br><strong>Developed by Artha Vistara Cendekia</strong></footer>
 </div>
 <script>
   const SESSION_KEY="siamiPreviewSession",IDENTITY_KEY="siamiPreviewIdentity";

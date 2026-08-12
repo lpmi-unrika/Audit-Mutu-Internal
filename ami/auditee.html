@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Dashboard Auditee | SIAMI UNRIKA</title><link rel="stylesheet" href="preview.css?v=9">
-<script src="preview.js?v=9"></script><script src="audit-items.js?v=9"></script><script src="audit-items-unit.js?v=9"></script></head><body>
+<script src="preview.js?v=9"></script><script src="audit-items.js?v=9"></script><script src="audit-items-unit.js?v=9"></script><link rel="stylesheet" href="accessibility.css?v=11">
+</head><body>
 <header class="topbar"><div class="brand"><div class="brandmark">AMI</div><div><h1>SIAMI UNRIKA</h1><p>Sistem Informasi Audit Mutu Internal</p></div></div>
 <div class="account"><span class="pill" id="accountPill">Memuat akun...</span><button class="btn soft" onclick="SIAMI_PREVIEW.logout()">Keluar</button></div></header><div class="shell"><aside class="side">
 <div class="panel"><h3>Menu Auditee</h3><div class="nav mt">
@@ -26,7 +27,7 @@
 </div>
 <section class="card"><div class="itemhead"><div><div class="code">RUANG KERJA AUDITEE</div><h4>Tugas Saya dalam AMI</h4><p>Setiap bagian di bawah mengikuti alur dokumen Form 1b, Form 3, dan Form 4.</p></div></div>
 <div class="itembody"><div class="workspace-list">
- <div class="workspace-card"><h4>1. Persiapan Bukti Form 1b — <span id="auditeeTotalTitle">59</span> Butir</h4><p>Unggah PDF maksimal 2 MB atau tautan bukti, isi identitas dokumen, target auditee, dan capaian. Auditor yang memberi status A/S/T.</p><div class="actions"><a class="btn primary" href="auditee-bukti.html">Buka Form 1b</a><span class="badge info" id="buktiProgress">0/59 butir</span></div></div>
+ <div class="workspace-card"><h4>1. Persiapan Bukti Form 1b — <span id="auditeeTotalTitle">59</span> Butir</h4><p>Unggah PDF maksimal 2 MB atau tautan bukti, isi target Auditee dan capaian. Auditor yang memberi status A/S/T.</p><div class="actions"><a class="btn primary" href="auditee-bukti.html">Buka Form 1b</a><span class="badge info" id="buktiProgress">0/59 butir</span></div></div>
  <div class="workspace-card"><h4>2. Tanggapan Temuan Form 3</h4><p>Lihat kriteria, kondisi faktual, bukti objektif, dan pernyataan temuan yang dibuat auditor. Isi Tanggapan Awal Auditi dan konfirmasi temuan secara elektronik.</p><div class="actions"><a class="btn primary" href="auditee-form3.html">Buka Tanggapan Form 3</a><span class="badge wait" id="f3Pending">0 menunggu</span></div></div>
  <div class="workspace-card"><h4>3. Tindakan Koreksi & RTL Form 4</h4><p>Untuk KTS Minor/Mayor: isi koreksi segera, akar penyebab, rencana tindakan, dan bukti pelaksanaan. Persetujuan rencana dilakukan secara elektronik.</p><div class="actions"><a class="btn primary" href="auditee-form4.html">Buka Form 4 Saya</a><span class="badge wait" id="f4Pending">0 RTL</span></div></div>
  <div class="workspace-card"><h4>4. Persetujuan Saya</h4><p>Rekap persetujuan elektronik Form 3, persetujuan rencana tindak lanjut Form 4, dan persetujuan penutupan bila temuan telah dinyatakan ditutup.</p><div class="actions"><a class="btn soft" href="auditee-persetujuan.html">Lihat Persetujuan</a><span class="badge info" id="approvalCount">0 disetujui</span></div></div>

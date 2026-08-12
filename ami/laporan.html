@@ -1,44 +1,208 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Laporan Audit Terintegrasi | SIAMI UNRIKA</title><link rel="stylesheet" href="preview.css?v=10"></head><body>
-<header class="topbar"><div class="brand"><div class="brandmark">AMI</div><div><h1>SIAMI UNRIKA</h1><p>Sistem Informasi Audit Mutu Internal</p></div></div>
-<div class="account"><span class="pill" id="accountPill">Memuat akun...</span><button class="btn soft" onclick="SIAMI_PREVIEW.logout()">Keluar</button></div></header>
-<div class="shell"><aside class="side"><div class="panel"><h3>Menu Auditor / LPMI</h3><div class="nav mt"><a href="dashboard.html" class="">Dashboard Auditor</a><a href="laporan.html" class="active">Trace Laporan</a><a href="cek-alur.html" class="">Panduan Uji Alur</a></div></div>
-<div class="panel"><h3>Dokumen Audit</h3><p class="small">Laporan menggabungkan hasil verifikasi, temuan, tindakan koreksi, RTL, dan status penutupan dalam satu rangkaian audit.</p></div></aside>
-<main class="main"><section class="hero"><h2>Laporan Audit Terintegrasi</h2><p>Tinjau keterhubungan hasil Form 1b, Form 2, Form 3, dan Form 4 dalam satu rangkaian audit.</p></section>
-<div class="notice"><strong>Laporan audit:</strong> data Form 1b → Form 2 → Form 3 → Form 4 ditampilkan secara terintegrasi untuk memudahkan penelusuran setiap temuan.</div>
-<div class="grid g4">
- <div class="card stat"><span>FORM 1b DINILAI</span><strong id="f1">0</strong><span id="f1TotalText">dari 59</span></div>
- <div class="card stat"><span>FORM 2</span><strong id="f2">0</strong><span>baris ringkasan</span></div>
- <div class="card stat"><span>FORM 3</span><strong id="f3">0</strong><span>temuan</span></div>
- <div class="card stat"><span>FORM 4</span><strong id="f4">0</strong><span>PTK/RTL</span></div>
-</div>
-<section class="card"><div class="itemhead"><div><div class="code">TRACE DATA</div><h4>Jejak Data Antar-Form</h4><p>Gunakan bagian ini untuk memastikan satu butir yang diuji tetap memiliki kode dan isi yang konsisten.</p></div></div>
-<div class="itembody"><div id="trace"></div></div></section>
-<div class="actions"><a class="btn soft" href="form4.html">← Kembali ke Form 4</a><a class="btn primary" href="cek-alur.html">Panduan Uji Alur</a></div>
-<script>
-function j(k,f){try{return JSON.parse(localStorage.getItem(k)||"null")||f}catch(e){return f}}
-const a=j("siami_preview_form1b_2026_v7",{answers:{}}),b=j("siami_preview_form2_2026_v7",{rows:[]}),c=j("siami_preview_form3_2026_v7",{findings:[]}),d=j("siami_preview_form4_2026_v7",{ptks:[]});
-f1.textContent=Object.values(a.answers||{}).filter(x=>x&&(x.hasilBukti||x.manualResult)).length;f2.textContent=(b.rows||[]).length;f3.textContent=(c.findings||[]).length;f4.textContent=(d.ptks||[]).length;
-const rows=(b.rows||[]).map(r=>{
- const f=(c.findings||[]).find(x=>Number(x.sourceNo)===Number(r.sourceNo));
- const p=(d.ptks||[]).find(x=>Number(x.sourceNo)===Number(r.sourceNo));
- return `<div class="evidence"><div class="evtitle"><strong>Butir ${r.kode} · ${SIAMI_PREVIEW.escape(r.aspek)}</strong><span class="badge info">${r.klasifikasi||"-"}</span></div>
- <div class="grid g3 mt"><div><div class="small">Form 2</div><strong>${SIAMI_PREVIEW.escape(r.noForm3||"Tidak membuat F3")}</strong><div class="small">${SIAMI_PREVIEW.escape(r.pernyataanKesenjangan||r.ringkasan||"-")}</div></div>
- <div><div class="small">Form 3</div><strong>${f?SIAMI_PREVIEW.escape(f.noForm3):"-"}</strong><div class="small">${f?SIAMI_PREVIEW.escape(f.gapStatement||"-"):"Tidak dibuat"}</div></div>
- <div><div class="small">Form 4</div><strong>${p?SIAMI_PREVIEW.escape(p.noForm4):"-"}</strong><div class="small">${p?"PTK/RTL tersedia":"Tidak diperlukan"}</div></div></div></div>`;
-}).join("");
-trace.innerHTML=rows||'<div class="notice">Belum ada data Form 2. Jalankan skenario uji terlebih dahulu.</div>';
-</script>
-</main></div>
-<script src="preview.js?v=8"></script><script src="audit-items.js?v=8"></script><script src="audit-items-unit.js?v=8"></script>
-<script>
-(function(){
- const s=SIAMI_PREVIEW.session();
- if(!s){location.href="index.html";return;}
- const el=document.getElementById("accountPill"); if(el)el.textContent=`${s.name||"Pengguna"} · ${s.roleLabel||s.role}`;
-})();
-</script>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="theme-color" content="#073B7A">
+  <title>Analisis & Laporan Hasil AMI | SIAMI UNRIKA</title>
+  <meta name="description" content="Analisis ketercapaian, kekuatan, kelemahan, tindak lanjut, dan laporan hasil AMI SIAMI UNRIKA">
+  <link rel="stylesheet" href="preview.css?v=11">
+  <link rel="stylesheet" href="accessibility.css?v=11">
+  <style>
+    .report-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;flex-wrap:wrap}
+    .report-title h3{margin:0;color:var(--navy);font-size:22px}.report-title p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.55}
+    .metric-big{padding:22px;text-align:center}.metric-big strong{display:block;color:var(--blue);font-size:44px;line-height:1}.metric-big span{display:block;margin-top:8px;color:var(--muted);font-weight:800}
+    .chart-card{padding:20px}.radar-wrap{width:min(620px,100%);margin:0 auto}.radar-wrap svg{width:100%;height:auto;display:block}
+    .legend-note{margin-top:12px;text-align:center;color:var(--muted);font-size:13px;line-height:1.55}
+    .analysis-list{display:grid;gap:9px}.analysis-row{padding:12px 13px;border:1px solid #d8cf91;border-radius:12px;background:#fffdf3;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.analysis-row strong{font-size:14px}.analysis-row span{font-size:14px;font-weight:900;color:var(--blue)}
+    .scorebar{height:9px;margin-top:7px;background:#e8e1bc;border-radius:999px;overflow:hidden}.scorebar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--yellow));border-radius:999px}
+    .rank-table td:first-child,.rank-table th:first-child{text-align:center;width:70px}.current-rank td{background:#fff3b5!important;font-weight:800}
+    .download-panel{display:flex;gap:9px;flex-wrap:wrap}
+    .formula{padding:13px 15px;border-left:5px solid var(--blue);background:#fff8cf;border-radius:10px;color:#383838;font-size:14px;line-height:1.65}
+    .trace-card{padding:14px;border:1px solid #ddcf86;border-radius:13px;background:#fffdf3;margin-top:9px}.trace-card h4{margin:0;color:var(--navy);font-size:15px}.trace-card p{margin:6px 0 0;color:#555;font-size:13px;line-height:1.55}
+    .report-sign{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.signbox{min-height:130px;padding:18px;border:1px solid #d7c45a;border-radius:13px;background:#fffdf3}.signbox strong{display:block;color:var(--navy)}.signbox span{display:block;margin-top:65px;font-weight:800}
+    @media(max-width:800px){.report-sign{grid-template-columns:1fr}}
+    @media print{.download-panel,.no-print{display:none!important}.chart-card,.card{break-inside:avoid}.report-sign{grid-template-columns:1fr 1fr}.shell{width:100%!important;margin:0!important}.hero{border:1px solid #333!important}}
+  </style>
+  <script src="preview.js?v=11"></script>
+  <script src="audit-items.js?v=11"></script>
+  <script src="audit-items-unit.js?v=11"></script>
+  <script src="evidence-store.js?v=11"></script>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="brand"><div class="brandmark">AMI</div><div><h1>SIAMI UNRIKA</h1><p>Analisis dan Laporan Hasil AMI</p></div></div>
+  <div class="account"><span class="pill" id="accountPill">Memuat akun...</span><button class="btn soft" onclick="SIAMI_PREVIEW.logout()">Keluar</button></div>
+</header>
+<div class="shell">
+  <aside class="side no-print">
+    <div class="panel"><h3>Menu Auditor / LPMI</h3><div class="nav mt">
+      <a href="dashboard.html">Dashboard Auditor</a>
+      <a href="form1b.html">Form 1b</a>
+      <a href="form2.html">Form 2</a>
+      <a href="form3.html">Form 3</a>
+      <a href="form4.html">Form 4</a>
+      <a href="laporan.html" class="active">Analisis & Laporan</a>
+      <a href="laporan-fakultas.html">Laporan Fakultas</a>
+    </div></div>
+    <div class="panel"><h3>Ketua LPMI</h3><p class="small"><strong>Ismarti, Ph.D.</strong></p></div>
+  </aside>
 
+  <main class="main">
+    <section class="hero"><h2>Analisis & Laporan Hasil Audit Mutu Internal</h2><p>Ringkasan ketercapaian, peta kekuatan–kelemahan, klasifikasi temuan, tindak lanjut, dan peringkat berdasarkan hasil Form 1b–Form 4.</p></section>
+
+    <section class="card" style="padding:20px">
+      <div class="report-head">
+        <div class="report-title"><h3 id="unitName">-</h3><p id="unitMeta">-</p></div>
+        <div class="download-panel no-print">
+          <button class="btn primary" onclick="window.print()">Cetak / Simpan PDF</button>
+          <button class="btn soft" onclick="downloadCSV()">Unduh Ringkasan CSV</button>
+          <button class="btn soft" onclick="downloadRadar()">Unduh Grafik SVG</button>
+          <button class="btn soft" onclick="downloadAllEvidence()">Unduh Semua Bukti (.zip)</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid g4">
+      <section class="card metric-big"><strong id="achievement">0%</strong><span>Ketercapaian</span></section>
+      <section class="card metric-big"><strong id="coverage">0%</strong><span>Butir Terverifikasi</span></section>
+      <section class="card metric-big"><strong id="openFindings">0</strong><span>Temuan Terbuka</span></section>
+      <section class="card metric-big"><strong id="closedFindings">0</strong><span>Temuan Ditutup</span></section>
+    </div>
+
+    <div class="formula"><strong>Dasar persentase ketercapaian:</strong> A = 100, S = 50, T = 0. Nilai dihitung dari seluruh butir Form 1b. Persentase ini digunakan untuk monitoring internal AMI dan <strong>bukan skor akreditasi BAN-PT/LAM</strong>. Peringkat hanya memasukkan audit yang seluruh butirnya sudah terverifikasi.</div>
+
+    <div class="grid g2">
+      <section class="card chart-card">
+        <div class="report-title"><h3>Jaring Laba-Laba Kekuatan & Kelemahan</h3><p>Persentase ketercapaian tiap kriteria/kelompok audit.</p></div>
+        <div class="radar-wrap" id="radarWrap"></div>
+        <div class="legend-note">Semakin mendekati sisi luar, semakin tinggi ketercapaian pada area tersebut.</div>
+      </section>
+      <section class="card chart-card">
+        <div class="report-title"><h3>Kekuatan & Area Prioritas</h3><p>Diurutkan berdasarkan persentase ketercapaian kelompok audit.</p></div>
+        <div class="grid g2 mt">
+          <div><div class="section-title">Kekuatan Utama</div><div id="strengths" class="analysis-list"></div></div>
+          <div><div class="section-title">Area Prioritas</div><div id="weaknesses" class="analysis-list"></div></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="padding:20px">
+      <div class="report-title"><h3>Rekap Form 1b dan Klasifikasi</h3><p>Distribusi hasil verifikasi dan klasifikasi auditor.</p></div>
+      <div class="tablewrap mt"><table><thead><tr><th>Indikator</th><th>Jumlah</th><th>Persentase dari Total Butir</th></tr></thead><tbody id="recapBody"></tbody></table></div>
+    </section>
+
+    <section class="card" style="padding:20px">
+      <div class="report-title"><h3>Jejak Temuan dan Tindak Lanjut</h3><p>Temuan Form 2 yang diteruskan ke Form 3 dan Form 4.</p></div>
+      <div id="trace"></div>
+    </section>
+
+    <section class="card" style="padding:20px">
+      <div class="report-title"><h3>Peringkat Persentase Ketercapaian</h3><p>Program studi/program dan unit pendukung ditampilkan pada tabel terpisah agar perbandingan lebih proporsional.</p></div>
+      <div class="grid g2 mt">
+        <div><div class="section-title">Program Studi / Program</div><div class="tablewrap"><table class="rank-table"><thead><tr><th>Rank</th><th>Auditee</th><th>Fakultas</th><th>Ketercapaian</th></tr></thead><tbody id="rankProdi"></tbody></table></div></div>
+        <div><div class="section-title">Unit Pendukung</div><div class="tablewrap"><table class="rank-table"><thead><tr><th>Rank</th><th>Unit</th><th>Kelompok</th><th>Ketercapaian</th></tr></thead><tbody id="rankUnit"></tbody></table></div></div>
+      </div>
+    </section>
+
+    <section class="card" style="padding:20px">
+      <div class="report-title"><h3>Kesimpulan dan Rekomendasi LPMI</h3><p>Narasi akhir dapat diisi Ketua/Admin LPMI sebelum laporan difinalkan.</p></div>
+      <div class="grid g2 mt">
+        <div class="field"><label>Kesimpulan</label><textarea id="conclusion" placeholder="Tuliskan kesimpulan umum hasil AMI..."></textarea></div>
+        <div class="field"><label>Rekomendasi Prioritas</label><textarea id="recommendation" placeholder="Tuliskan rekomendasi prioritas perbaikan..."></textarea></div>
+      </div>
+      <div class="actions mt no-print"><button class="btn primary" onclick="saveNarrative()">Simpan Kesimpulan & Rekomendasi</button></div>
+    </section>
+
+    <section class="report-sign">
+      <div class="signbox"><strong>Auditor Ketua</strong><span id="auditorSign">-</span></div>
+      <div class="signbox"><strong>Ketua LPMI</strong><span>Ismarti, Ph.D.</span></div>
+    </section>
+
+    <div class="actions no-print"><a class="btn soft" href="form4.html">← Kembali ke Form 4</a><a class="btn primary" href="dashboard.html">Dashboard</a></div>
+  </main>
+</div>
 <footer class="avc-footer"><strong>© 2026 LPMI Universitas Riau Kepulauan</strong><br><span class="developer">Developed by Artha Vistara Cendekia</span></footer>
-</body></html>
+
+<script>
+const F1='siami_preview_form1b_2026_v7',F2='siami_preview_form2_2026_v7',F3='siami_preview_form3_2026_v7',F4='siami_preview_form4_2026_v7';
+const SNAP='siami_analytics_snapshots_v11',NARR='siami_report_narratives_v11';
+function j(k,f){try{return JSON.parse(localStorage.getItem(k)||'null')||f}catch(e){return f}}
+const assignment=SIAMI_PREVIEW.assignment();
+const f1=j(F1,{answers:{},meta:{}}),f2=j(F2,{rows:[]}),f3=j(F3,{findings:[]}),f4=j(F4,{ptks:[]});
+const items=assignment.auditeeType==='unit'?SIAMI_UNIT_AUDIT_ITEMS(assignment.unitName):SIAMI_AUDIT_ITEMS;
+const total=items.length;
+const scoreMap={A:100,S:50,T:0};
+function resultOf(a){const r=String(a?.hasilBukti||a?.manualResult||'').toUpperCase();return ['A','S','T'].includes(r)?r:''}
+function pct(n,d){return d?Math.round((n/d)*1000)/10:0}
+function esc(v){return SIAMI_PREVIEW.escape(v)}
+function shortGroup(g){return String(g||'').replace(/^\d+\.\s*/, '').replace(/DAN/g,'&').trim()}
+const results=items.map(it=>({item:it,answer:f1.answers?.[it.no]||{},result:resultOf(f1.answers?.[it.no])}));
+const assessed=results.filter(x=>x.result).length;
+const scoreTotal=results.reduce((n,x)=>n+(scoreMap[x.result]??0),0);
+const achievementValue=pct(scoreTotal,total*100);
+const coverageValue=pct(assessed,total);
+const ast={A:0,S:0,T:0};results.forEach(x=>{if(x.result)ast[x.result]++});
+const cls={PB:0,K:0,OB:0,Mi:0,Ma:0};results.forEach(x=>{const c=x.answer?.klasifikasi;if(cls[c]!==undefined)cls[c]++});
+const groups={};
+results.forEach(x=>{const g=x.item.kelompok||'Lainnya';if(!groups[g])groups[g]={name:g,total:0,score:0,assessed:0};groups[g].total++;groups[g].score+=(scoreMap[x.result]??0);if(x.result)groups[g].assessed++});
+const criteria=Object.values(groups).map(g=>({...g,pct:pct(g.score,g.total*100),coverage:pct(g.assessed,g.total)}));
+const closed=(f4.ptks||[]).filter(p=>String(p.verification?.findingStatus||'').toUpperCase()==='DITUTUP').length;
+const open=Math.max(0,(f4.ptks||[]).length-closed);
+
+function makeRadarSVG(data){
+ const n=data.length||1,cx=270,cy=270,R=180;
+ const pt=(i,r)=>{const a=-Math.PI/2+(Math.PI*2*i/n);return [cx+Math.cos(a)*r,cy+Math.sin(a)*r]};
+ const poly=r=>Array.from({length:n},(_,i)=>pt(i,r).map(v=>v.toFixed(1)).join(',')).join(' ');
+ let grid='';[.2,.4,.6,.8,1].forEach(v=>grid+=`<polygon points="${poly(R*v)}" fill="none" stroke="#cfc38a" stroke-width="1"/><text x="${cx+5}" y="${cy-R*v+13}" font-size="11" fill="#756f55">${Math.round(v*100)}%</text>`);
+ let axes='',labels='';data.forEach((d,i)=>{const p=pt(i,R);axes+=`<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="#ddd4a1"/>`;const l=pt(i,R+36);const label=shortGroup(d.name);const shown=label.length>24?label.slice(0,22)+'…':label;const anchor=l[0]<cx-12?'end':l[0]>cx+12?'start':'middle';labels+=`<text x="${l[0]}" y="${l[1]}" text-anchor="${anchor}" dominant-baseline="middle" font-size="12" font-weight="700" fill="#243746"><title>${esc(label)}: ${d.pct}%</title>${esc(shown)}</text>`});
+ const values=data.map((d,i)=>pt(i,R*(Math.max(0,Math.min(100,d.pct))/100)).map(v=>v.toFixed(1)).join(',')).join(' ');
+ return `<svg id="radarSvg" viewBox="0 0 540 540" role="img" aria-label="Jaring laba-laba ketercapaian per kriteria"><rect width="540" height="540" fill="#fffdf3" rx="18"/>${grid}${axes}<polygon points="${values}" fill="rgba(0,87,184,.22)" stroke="#0057B8" stroke-width="3"/>${data.map((d,i)=>{const p=pt(i,R*(d.pct/100));return `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#F4C300" stroke="#073B7A" stroke-width="2"><title>${esc(shortGroup(d.name))}: ${d.pct}%</title></circle>`}).join('')}${labels}<circle cx="${cx}" cy="${cy}" r="3" fill="#073B7A"/></svg>`;
+}
+function analysisRows(arr){return arr.map(g=>`<div class="analysis-row"><div><strong>${esc(shortGroup(g.name))}</strong><div class="scorebar"><i style="width:${g.pct}%"></i></div></div><span>${g.pct}%</span></div>`).join('')||'<div class="notice">Belum ada data.</div>'}
+function saveSnapshot(){
+ const all=j(SNAP,{});const key=assignment.unitId||assignment.unitName||'current';
+ all[key]={unitId:assignment.unitId,name:assignment.unitName||f1.meta?.prodi||'-',faculty:assignment.faculty||f1.meta?.fakultas||'-',auditeeType:assignment.auditeeType||'prodi',achievement:achievementValue,coverage:coverageValue,criteria,updatedAt:new Date().toISOString()};
+ localStorage.setItem(SNAP,JSON.stringify(all));return all;
+}
+function renderRank(target,rows,currentId){
+ const el=document.getElementById(target);const eligible=rows.filter(x=>Number(x.coverage)>=100).sort((a,b)=>b.achievement-a.achievement||String(a.name).localeCompare(String(b.name)));
+ el.innerHTML=eligible.length?eligible.map((x,i)=>`<tr class="${x.unitId===currentId?'current-rank':''}"><td>${i+1}</td><td>${esc(x.name)}</td><td>${esc(x.faculty||'-')}</td><td><strong>${x.achievement}%</strong></td></tr>`).join(''):'<tr><td colspan="4">Belum ada audit lengkap yang dapat diperingkat.</td></tr>';
+}
+function renderTrace(){
+ const rows=f2.rows||[];trace.innerHTML=rows.length?rows.map(r=>{const f=(f3.findings||[]).find(x=>Number(x.sourceNo)===Number(r.sourceNo));const p=(f4.ptks||[]).find(x=>Number(x.sourceNo)===Number(r.sourceNo));return `<div class="trace-card"><h4>Butir ${esc(r.kode||r.sourceNo)} · ${esc(r.klasifikasi||'-')} · ${esc(r.aspek||'Temuan')}</h4><p><strong>Form 2:</strong> ${esc(r.pernyataanKesenjangan||r.ringkasan||'-')}</p><p><strong>Form 3:</strong> ${f?esc(f.gapStatement||f.noForm3||'-'):'Tidak diperlukan/Belum tersedia'} · <strong>Form 4:</strong> ${p?esc(p.verification?.findingStatus||'RTL tersedia'):'Tidak diperlukan/Belum tersedia'}</p></div>`}).join(''):'<div class="notice mt">Belum ada temuan pada Form 2.</div>';
+}
+function renderRecap(){
+ const rows=[['A · Ada/Lengkap',ast.A],['S · Sebagian',ast.S],['T · Tidak Ada/Tidak Terverifikasi',ast.T],['PB · Praktik Baik',cls.PB],['K · Kesesuaian',cls.K],['OB · Observasi/Peluang Peningkatan',cls.OB],['Mi · KTS Minor',cls.Mi],['Ma · KTS Mayor',cls.Ma]];
+ recapBody.innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${pct(r[1],total)}%</td></tr>`).join('');
+}
+function loadNarrative(){const all=j(NARR,{});const k=assignment.unitId||'current';const n=all[k]||{};conclusion.value=n.conclusion||'';recommendation.value=n.recommendation||''}
+function saveNarrative(){const all=j(NARR,{});const k=assignment.unitId||'current';all[k]={conclusion:conclusion.value.trim(),recommendation:recommendation.value.trim(),updatedAt:new Date().toISOString()};localStorage.setItem(NARR,JSON.stringify(all));alert('Kesimpulan dan rekomendasi tersimpan.');}
+function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+function downloadBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),800)}
+function downloadCSV(){
+ const snaps=Object.values(j(SNAP,{}));
+ const rankProdiRows=snaps.filter(x=>x.auditeeType!=='unit'&&Number(x.coverage)>=100).sort((a,b)=>b.achievement-a.achievement||String(a.name).localeCompare(String(b.name)));
+ const rankUnitRows=snaps.filter(x=>x.auditeeType==='unit'&&Number(x.coverage)>=100).sort((a,b)=>b.achievement-a.achievement||String(a.name).localeCompare(String(b.name)));
+ const lines=[
+  ['LAPORAN HASIL AMI',assignment.unitName],['Fakultas/Unit Induk',assignment.faculty],['Ketua LPMI','Ismarti, Ph.D.'],['Ketercapaian',achievementValue+'%'],['Butir Terverifikasi',coverageValue+'%'],
+  [],['Kriteria/Area','Ketercapaian','Coverage'],...criteria.map(c=>[shortGroup(c.name),c.pct+'%',c.coverage+'%']),
+  [],['Klasifikasi','Jumlah'],...Object.entries(cls),
+  [],['PERINGKAT PROGRAM STUDI / PROGRAM'],['Rank','Auditee','Fakultas','Ketercapaian'],...rankProdiRows.map((x,i)=>[i+1,x.name,x.faculty||'-',x.achievement+'%']),
+  [],['PERINGKAT UNIT PENDUKUNG'],['Rank','Unit','Unit Induk','Ketercapaian'],...rankUnitRows.map((x,i)=>[i+1,x.name,x.faculty||'-',x.achievement+'%'])
+ ];
+ const csv='\ufeff'+lines.map(r=>r.map(csvCell).join(',')).join('\r\n');downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),`Laporan_AMI_${String(assignment.unitName||'Auditee').replace(/[^a-z0-9_-]+/gi,'_')}.csv`)
+}
+function downloadRadar(){const svg=document.getElementById('radarSvg');if(!svg)return;const text='<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(svg);downloadBlob(new Blob([text],{type:'image/svg+xml'}),`Jaring_Ketercapaian_${String(assignment.unitName||'Auditee').replace(/[^a-z0-9_-]+/gi,'_')}.svg`)}
+async function downloadAllEvidence(){await SIAMI_EVIDENCE_STORE.downloadUnitZip(assignment.unitId,assignment.unitName,SIAMI_PREVIEW.evidence())}
+function render(){
+ unitName.textContent=assignment.unitName||f1.meta?.prodi||'Auditee';unitMeta.textContent=`${assignment.faculty||f1.meta?.fakultas||'-'} · ${assignment.period||'AMI 2026'} · Ketua LPMI: Ismarti, Ph.D.`;auditorSign.textContent=assignment.leadAuditor||f1.meta?.auditorKetua||'-';
+ achievement.textContent=achievementValue+'%';coverage.textContent=coverageValue+'%';openFindings.textContent=open;closedFindings.textContent=closed;
+ radarWrap.innerHTML=makeRadarSVG(criteria);
+ const sorted=[...criteria].sort((a,b)=>b.pct-a.pct);strengths.innerHTML=analysisRows(sorted.slice(0,3));weaknesses.innerHTML=analysisRows([...criteria].sort((a,b)=>a.pct-b.pct).slice(0,3));
+ renderRecap();renderTrace();const snaps=saveSnapshot();renderRank('rankProdi',Object.values(snaps).filter(x=>x.auditeeType!=='unit'),assignment.unitId);renderRank('rankUnit',Object.values(snaps).filter(x=>x.auditeeType==='unit'),assignment.unitId);loadNarrative();
+}
+(function init(){const s=SIAMI_PREVIEW.session();if(!s){location.href='index.html';return}if(s.role==='auditee'){location.href='auditee-status.html';return}accountPill.textContent=`${s.name||'Pengguna'} · ${s.roleLabel||s.role}`;render()})();
+</script>
+</body>
+</html>

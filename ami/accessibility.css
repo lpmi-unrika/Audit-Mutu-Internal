@@ -1,0 +1,41 @@
+/* SIAMI accessibility typography — enlarged for comfortable reading */
+html{font-size:17px}
+body{font-size:17px;line-height:1.65}
+button,input,select,textarea{font-size:16px!important;line-height:1.5}
+.brand h1{font-size:21px!important}.brand p{font-size:14px!important}
+.panel h3,.section-head h3{font-size:17px!important}
+.hero h2{font-size:31px!important}.hero p{font-size:17px!important}
+.small,.side-summary-note,.footer-info{font-size:14px!important;line-height:1.65!important}
+.nav a,.nav button{font-size:15px!important;padding:13px 14px!important}
+.field label,.identity-field label,.readonly-block label{font-size:14px!important;line-height:1.45!important}
+.field input,.field select,.input,select{min-height:44px!important}
+.btn{font-size:15px!important;min-height:46px!important;padding-left:16px!important;padding-right:16px!important}
+.notice{font-size:15px!important;line-height:1.7!important}
+.itemhead h4,.workspace-card h4,.evtitle strong,.finding-selector strong{font-size:16px!important;line-height:1.5!important}
+.itemhead p,.workspace-card p,.finding-selector span,.readonly-block p{font-size:14px!important;line-height:1.65!important}
+.code,.badge,.pill,.stat span,.kpi-label,.workflow-step,.side-summary-label{font-size:12px!important}
+.stat strong,.kpi-value{font-size:27px!important}
+th{font-size:14px!important;line-height:1.45!important;padding:12px!important}td{font-size:15px!important;line-height:1.6!important;padding:12px!important}
+.timeline-row strong,.approval-title strong{font-size:14px!important}.timeline-row p,.approval-meta div,.checkline{font-size:13px!important}
+.section-title{font-size:14px!important}
+.rtl-row input,.rtl-row textarea{font-size:14px!important}
+.avc-footer{font-size:14px!important}
+
+/* Form 1b specific */
+.audit-item,.document-head{font-size:16px!important}
+.item-title strong,.static-box p,.evidence-panel-head strong{font-size:16px!important;line-height:1.6!important}
+.static-box label,.evidence-origin,.overall-result-box span{font-size:12px!important}
+.evidence-panel-head span,.overall-result-box small,.field small{font-size:12px!important;line-height:1.55!important}
+.evidence-table-head{font-size:12px!important}
+.evidence-row{font-size:15px!important}
+.mini-status span,.radio-option span{font-size:13px!important}
+.identity-field input{font-size:15px!important;min-height:44px!important}
+
+/* Form 2–4 specific */
+.workflow-step strong,.finding-card strong,.source-evidence-row,.source-evidence-row strong{font-size:13px!important}
+.source-evidence-head{font-size:12px!important}
+.panel-head h4{font-size:17px!important}.panel-head p{font-size:13px!important;line-height:1.55!important}
+.signature-card h5,.sign-card h4{font-size:14px!important}
+
+@media(max-width:700px){html{font-size:15px}.hero h2{font-size:25px!important}}
+@media print{body{font-size:11pt!important}.small{font-size:9pt!important}}

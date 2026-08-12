@@ -1,0 +1,21 @@
+SIAMI UNRIKA — UPDATE SETELAH RAPAT LPMI
+Tanggal: 12 Agustus 2026
+
+Perubahan utama:
+1. Form 1b tidak lagi meminta Nama/Nomor/Identitas Dokumen secara manual. Bukti yang tampil kepada Auditor berasal dari PDF/tautan yang disampaikan Auditee.
+2. Auditor dapat mengunduh PDF bukti satu per satu dan tersedia tombol Unduh Semua Bukti (.zip).
+3. Ukuran huruf, label, tombol, dan isi tabel diperbesar untuk keterbacaan yang lebih baik.
+4. Form 4 memiliki tombol yang jelas untuk membuka Analisis & Laporan Hasil AMI. Laporan tetap dapat dibuka walaupun suatu audit tidak menghasilkan Form 4.
+5. Ketua LPMI ditetapkan sebagai Ismarti, Ph.D. pada Form 1b–4 dan laporan.
+6. Manual Admin LPMI, Auditor, dan Auditee ditempel pada halaman masuk AMI.
+7. Laporan hasil AMI dilengkapi persentase ketercapaian, radar/spider chart kekuatan–kelemahan, rekap A/S/T dan klasifikasi, jejak tindak lanjut, serta ranking Prodi/Program dan Unit Pendukung.
+8. Hasil dapat dicetak/disimpan PDF; ringkasan + ranking dapat diunduh CSV; radar dapat diunduh SVG.
+
+Rumus persentase ketercapaian sementara untuk monitoring internal:
+A = 100, S = 50, T = 0.
+Rumus ini BUKAN skor akreditasi BAN-PT/LAM dan dapat diubah jika LPMI menetapkan bobot lain.
+
+Catatan implementasi produksi:
+- File bukti harus disimpan pada storage server yang dilindungi hak akses.
+- Tombol unduh ZIP di produksi harus membuat satu arsip untuk seluruh bukti auditee pada audit yang dipilih.
+- Analitik/ranking produksi harus membaca seluruh audit dari database berdasarkan periode, prodi/unit, dan fakultas.

@@ -447,7 +447,14 @@
       .auto-draft{display:none}
     }
 
+  
+    .auditee-document-card{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 10px;border:1px solid #c9deed;border-radius:10px;background:#eef7fd;color:#315a76;line-height:1.5}
+    .auditee-document-card>div{flex:1;min-width:180px}.auditee-document-card strong{font-size:13px}.auditee-document-card span{font-size:12px}
+    .auditee-document-card .btn{min-height:34px;padding:6px 10px}
+    .no-evidence-uploaded{display:block;padding:10px;border:1px dashed #c8d6e1;border-radius:9px;color:#748493;background:#fff;font-size:12px;line-height:1.45}
   </style>
+<link rel="stylesheet" href="accessibility.css?v=11">
+<script src="evidence-store.js?v=11"></script>
 </head>
 <body>
   <header class="topbar">
@@ -465,6 +472,7 @@
       <label class="btn btn-soft" for="importFile">Impor Cadangan</label>
       <input id="importFile" type="file" accept=".json" class="hidden" onchange="importData(event)">
       <button class="btn btn-soft" onclick="window.print()">Cetak / PDF</button>
+      <button class="btn btn-soft" onclick="downloadAllEvidenceZip()">Unduh Semua Bukti (.zip)</button>
       <button class="btn btn-primary" onclick="saveAll(true)">Simpan Form 1b</button>
     </div>
   </header>
@@ -492,12 +500,8 @@
       </section>
 
       <section class="panel">
-        <h3>Informasi Penyimpanan</h3>
-        <p class="small">
-          Isian disimpan otomatis pada browser perangkat ini. Gunakan
-          <strong>Ekspor Cadangan</strong> sebelum berpindah perangkat.
-          Pada tahap integrasi berikutnya, data akan disimpan ke Google Sheets.
-        </p>
+        <h3>Pengelolaan Form</h3>
+        <p class="small">Gunakan Simpan Draft secara berkala. Ekspor Cadangan dapat digunakan sebagai salinan data kerja audit.</p>
         <button class="btn btn-danger" style="width:100%" onclick="resetForm()">Kosongkan Isian</button>
       </section>
     </aside>
@@ -559,6 +563,10 @@
           <div class="identity-field">
             <label>Auditor Anggota</label>
             <input id="auditorAnggota" data-meta type="text">
+          </div>
+          <div class="identity-field">
+            <label>Ketua LPMI</label>
+            <input id="ketuaLPMI" type="text" value="Ismarti, Ph.D." readonly>
           </div>
           <div class="identity-field">
             <label>Ruang Lingkup</label>
@@ -827,7 +835,8 @@
     const groups={A:[],S:[],T:[]};
     checks.forEach(c=>{
       if(groups[c.status]){
-        const detail=[c.name,c.documentRef ? `(${c.documentRef})` : "",c.note ? `— ${c.note}` : ""]
+        const sourceDoc=c.auditeeFileName ? `(${c.auditeeFileName})` : (c.auditeeLink ? `(tautan dokumen)` : "");
+        const detail=[c.name,sourceDoc,c.note ? `— ${c.note}` : ""]
           .filter(Boolean).join(" ");
         groups[c.status].push(detail);
       }
@@ -947,14 +956,11 @@
         check.auditeeFileName=source.fileName || "";
         check.auditeeFileSize=Number(source.fileSize || 0);
         check.auditeeLink=source.linkUrl || "";
-        if(!String(check.documentRef||"").trim()){
-          check.documentRef=source.documentRef || source.fileName || "";
-        }
       });
 
       if(!officialNames.length){
         const source=evidence[SIAMI_PREVIEW.evidenceKey(assignment.unitId,item.no,0)];
-        if(source && (source.fileName || source.linkUrl || source.documentRef)){
+        if(source && (source.fileName || source.linkUrl)){
           let check=answer.evidenceChecks.find(c=>c.id===`auditee-preview-${item.no}`);
           if(!check){
             check={id:`auditee-preview-${item.no}`,name:"Bukti tambahan/pendukung dari Auditee",official:false,status:"",documentRef:"",note:""};
@@ -963,9 +969,6 @@
           check.auditeeFileName=source.fileName || "";
           check.auditeeFileSize=Number(source.fileSize || 0);
           check.auditeeLink=source.linkUrl || "";
-          if(!String(check.documentRef||"").trim()){
-            check.documentRef=source.documentRef || source.fileName || "";
-          }
         }
       }
       state.answers[item.no]=answer;
@@ -1006,6 +1009,18 @@
     return `<span class="overall-chip ${result.toLowerCase()}">${result} · ${RESULT_LABELS[result]}</span>`;
   }
 
+  async function downloadAuditeeFile(no,index){
+    const a=SIAMI_PREVIEW.assignment();
+    const key=SIAMI_PREVIEW.evidenceKey(a.unitId,no,index);
+    const meta=SIAMI_PREVIEW.evidence()[key] || {};
+    await SIAMI_EVIDENCE_STORE.downloadFile(key,meta.fileName || "dokumen.pdf");
+  }
+
+  async function downloadAllEvidenceZip(){
+    const a=SIAMI_PREVIEW.assignment();
+    await SIAMI_EVIDENCE_STORE.downloadUnitZip(a.unitId,a.unitName,SIAMI_PREVIEW.evidence());
+  }
+
   function renderEvidenceRow(item,answer,check,index){
     const radio=code=>check.status===code ? "checked" : "";
     const nameCell=check.official
@@ -1034,16 +1049,12 @@
             <span>T</span>
           </label>
         </div>
-        <div>
-          <input class="input" type="text" value="${escapeAttr(check.documentRef)}"
-            placeholder="Nama/nomor/tanggal dokumen"
-            oninput="updateEvidence(${item.no},${index},'documentRef',this.value,false)">
+        <div class="auditee-document-cell">
           ${(check.auditeeFileName || check.auditeeLink) ? `
-            <div style="margin-top:6px;padding:7px 8px;border-radius:8px;background:#eef7fd;color:#315a76;font-size:8px;line-height:1.45">
-              <strong>Bukti dari Auditee:</strong>
-              ${check.auditeeFileName ? `<span>${escapeHTML(check.auditeeFileName)}${check.auditeeFileSize ? ` · ${Math.round(check.auditeeFileSize/1024)} KB` : ""}</span>` : ""}
-              ${check.auditeeLink ? `<a href="${escapeAttr(check.auditeeLink)}" target="_blank" rel="noopener" style="display:inline-block;margin-left:5px;color:#175a8c;font-weight:900">Buka link ↗</a>` : ""}
-            </div>` : ""}
+            <div class="auditee-document-card">
+              ${check.auditeeFileName ? `<div><strong>${escapeHTML(check.auditeeFileName)}</strong>${check.auditeeFileSize ? `<span> · ${Math.round(check.auditeeFileSize/1024)} KB</span>` : ""}</div><button class="btn btn-soft no-print" type="button" onclick="downloadAuditeeFile(${item.no},${index})">Unduh PDF</button>` : ""}
+              ${check.auditeeLink ? `<a class="btn btn-soft no-print" href="${escapeAttr(check.auditeeLink)}" target="_blank" rel="noopener">Buka Dokumen ↗</a>` : ""}
+            </div>` : `<span class="no-evidence-uploaded">Belum ada dokumen yang diunggah Auditee.</span>`}
         </div>
         <div>
           <input class="input" type="text" value="${escapeAttr(check.note)}"
@@ -1132,7 +1143,7 @@
         <div class="evidence-panel">
           <div class="evidence-panel-head">
             <div>
-              <strong>Verifikasi Bukti per Dokumen/Data</strong>
+              <strong>Verifikasi Dokumen Bukti</strong>
               <span>Nilai setiap bukti secara terpisah agar Form 2 dan Form 3 dapat disusun otomatis.</span>
             </div>
             <div>${resultBadge(status)}</div>
@@ -1142,7 +1153,7 @@
             <div class="evidence-table-head">
               <div>Bukti yang Diverifikasi</div>
               <div>Status</div>
-              <div>Identitas Dokumen/Data</div>
+              <div>Dokumen yang Diunggah Auditee</div>
               <div>Catatan Verifikasi</div>
               <div></div>
             </div>

@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Persiapan Bukti Form 1b | SIAMI UNRIKA</title><link rel="stylesheet" href="preview.css?v=10">
-<script src="preview.js?v=8"></script><script src="audit-items.js?v=8"></script><script src="audit-items-unit.js?v=8"></script></head><body>
+<script src="preview.js?v=8"></script><script src="audit-items.js?v=8"></script><script src="audit-items-unit.js?v=8"></script><link rel="stylesheet" href="accessibility.css?v=11">
+<script src="evidence-store.js?v=11"></script>
+</head><body>
 <header class="topbar"><div class="brand"><div class="brandmark">AMI</div><div><h1>SIAMI UNRIKA</h1><p>Sistem Informasi Audit Mutu Internal</p></div></div>
 <div class="account"><span class="pill" id="accountPill">Memuat akun...</span><button class="btn soft" onclick="SIAMI_PREVIEW.logout()">Keluar</button></div></header><div class="shell"><aside class="side">
 <div class="panel"><h3>Menu Auditee</h3><div class="nav mt">
@@ -25,6 +27,7 @@
  <div class="card stat"><span>BUTIR DENGAN BUKTI</span><strong id="readyItems">0</strong><span id="readyOf">dari 59</span></div>
 </div>
 <div class="notice"><strong>Ketentuan bukti:</strong> PDF maksimum 2 MB per file. Untuk dokumen yang lebih besar, gunakan tautan dokumen yang dapat diakses oleh tim auditor.</div>
+<div class="actions no-print"><button class="btn soft" type="button" onclick="downloadAllEvidence()">Unduh Semua Bukti (.zip)</button></div>
 <div id="itemList"></div>
 </div>
 <script>
@@ -34,16 +37,21 @@ const AUDIT_TOTAL=AUDIT_ITEMS.length;
 let saved=SIAMI_PREVIEW.evidence();let itemData=SIAMI_PREVIEW.auditeeItems();
 function key(no,i){return SIAMI_PREVIEW.evidenceKey(assignment.unitId,no,i)}
 function itemKey(no){return `${assignment.unitId}:${no}`}
-function hasData(d){return !!(d&&(d.fileName||d.linkUrl||d.documentRef))}
+function hasData(d){return !!(d&&(d.fileName||d.linkUrl))}
 function update(no,i,field,value){const k=key(no,i);saved[k]={...(saved[k]||{}),[field]:value,updatedAt:new Date().toISOString()};SIAMI_PREVIEW.saveEvidence(saved);render()}
 function updateItem(no,field,value){const k=itemKey(no);itemData[k]={...(itemData[k]||{}),[field]:value,updatedAt:new Date().toISOString()};SIAMI_PREVIEW.saveAuditeeItems(itemData)}
-function chooseFile(no,i,input){
+async function chooseFile(no,i,input){
  const f=input.files?.[0];if(!f)return;
  if(f.type&&f.type!=="application/pdf"){alert("Hanya PDF yang diizinkan.");input.value="";return}
  if(f.size>2*1024*1024){alert("PDF maksimal 2 MB. Gunakan link untuk file lebih besar.");input.value="";return}
- const k=key(no,i);saved[k]={...(saved[k]||{}),fileName:f.name,fileSize:f.size,updatedAt:new Date().toISOString()};SIAMI_PREVIEW.saveEvidence(saved);render()
+ const k=key(no,i);
+ await SIAMI_EVIDENCE_STORE.putFile(k,f,{unitId:assignment.unitId,itemNo:no,index:i});
+ saved[k]={...(saved[k]||{}),fileName:f.name,fileSize:f.size,updatedAt:new Date().toISOString()};
+ SIAMI_PREVIEW.saveEvidence(saved);render()
 }
-function removeFile(no,i){const k=key(no,i);if(saved[k]){saved[k].fileName="";saved[k].fileSize=0;SIAMI_PREVIEW.saveEvidence(saved);render()}}
+async function removeFile(no,i){const k=key(no,i);await SIAMI_EVIDENCE_STORE.deleteFile(k);if(saved[k]){saved[k].fileName="";saved[k].fileSize=0;SIAMI_PREVIEW.saveEvidence(saved);render()}}
+async function downloadFile(no,i){const k=key(no,i);const d=saved[k]||{};await SIAMI_EVIDENCE_STORE.downloadFile(k,d.fileName||"dokumen.pdf")}
+async function downloadAllEvidence(){await SIAMI_EVIDENCE_STORE.downloadUnitZip(assignment.unitId,assignment.unitName,saved)}
 function render(){
  const has=SIAMI_PREVIEW.hasAssignment();noAssignment.style.display=has?"none":"block";workspace.style.display=has?"block":"none";if(!has)return;
  unitShort.textContent=assignment.unitName;facultyText.textContent=assignment.faculty||"-";
@@ -58,11 +66,10 @@ function render(){
    return `<div class="evidence">
     <div class="evtitle"><strong>${SIAMI_PREVIEW.escape(name)}</strong><span class="badge ${hasData(d)?"ok":"wait"}">${hasData(d)?"Terisi":"Belum"}</span></div>
     <div class="evgrid">
-     <div class="field"><label>PDF maks. 2 MB</label><input type="file" accept="application/pdf" onchange="chooseFile(${item.no},${i},this)">
-      <div class="small">${d.fileName?`Dipilih: ${SIAMI_PREVIEW.escape(d.fileName)} · ${Math.round((d.fileSize||0)/1024)} KB`:"Belum ada PDF."}</div>
-      ${d.fileName?`<button class="btn danger mt" type="button" onclick="removeFile(${item.no},${i})">Hapus PDF</button>`:""}</div>
-     <div class="field"><label>Atau link dokumen</label><input value="${SIAMI_PREVIEW.escape(d.linkUrl||"")}" placeholder="https://drive.google.com/..." onchange="update(${item.no},${i},'linkUrl',this.value.trim())">${d.linkUrl?`<div class="mt"><a class="btn soft" target="_blank" rel="noopener" href="${SIAMI_PREVIEW.escape(d.linkUrl)}">Buka link</a></div>`:""}</div>
-     <div class="field"><label>Identitas dokumen</label><input value="${SIAMI_PREVIEW.escape(d.documentRef||"")}" placeholder="Nama/nomor/tanggal dokumen" onchange="update(${item.no},${i},'documentRef',this.value.trim())"></div>
+     <div class="field"><label>Upload dokumen PDF (maks. 2 MB)</label><input type="file" accept="application/pdf" onchange="chooseFile(${item.no},${i},this)">
+      <div class="small">${d.fileName?`Dokumen: ${SIAMI_PREVIEW.escape(d.fileName)} · ${Math.round((d.fileSize||0)/1024)} KB`:"Belum ada PDF."}</div>
+      ${d.fileName?`<div class="actions mt"><button class="btn soft" type="button" onclick="downloadFile(${item.no},${i})">Unduh PDF</button><button class="btn danger" type="button" onclick="removeFile(${item.no},${i})">Hapus PDF</button></div>`:""}</div>
+     <div class="field"><label>Atau tautan dokumen</label><input value="${SIAMI_PREVIEW.escape(d.linkUrl||"")}" placeholder="https://drive.google.com/..." onchange="update(${item.no},${i},'linkUrl',this.value.trim())">${d.linkUrl?`<div class="mt"><a class="btn soft" target="_blank" rel="noopener" href="${SIAMI_PREVIEW.escape(d.linkUrl)}">Buka Dokumen</a></div>`:""}</div>
     </div></div>`;
   }).join("");
   if(itemCount>0)itemsWith++;
