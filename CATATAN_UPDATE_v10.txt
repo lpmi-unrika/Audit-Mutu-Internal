@@ -1,0 +1,5 @@
+SIAMI UNRIKA v10
+1. Footer pada seluruh halaman: © 2026 LPMI Universitas Riau Kepulauan / Developed by Artha Vistara Cendekia.
+2. Admin LPMI memiliki rancangan halaman Laporan Akhir AMI per Fakultas.
+3. Laporan fakultas mencakup cakupan auditee, rekap PB/K/OB/Mi/Ma, temuan utama, PTK/RTL, kesimpulan/rekomendasi, dan cetak/simpan PDF.
+4. Implementasi produksi harus mengagregasikan data seluruh auditee dari database berdasarkan periode dan fakultas.

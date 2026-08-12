@@ -805,6 +805,7 @@
       .button{width:100%}
     }
   </style>
+<link rel="stylesheet" href="accessibility.css?v=11">
 </head>
 <body>
   <div class="app">
@@ -827,10 +828,10 @@
           <span class="nav-icon">✓</span>
           <span>Pelaksanaan Audit</span>
         </a>
-        <button class="disabled" type="button" onclick="featureNotice('Laporan Audit')">
+        <a href="laporan.html">
           <span class="nav-icon">▤</span>
-          <span>Laporan Audit</span>
-        </button>
+          <span>Analisis & Laporan</span>
+        </a>
       </nav>
 
       <div class="nav-label">Pengguna</div>
@@ -925,6 +926,8 @@
             <div class="stat-note">Butir yang dipilih auditor</div>
           </article>
         </section>
+
+        <div style="padding:12px 14px;border:1px solid #c9deed;border-radius:12px;background:#eef7fd;color:#315a76;font-size:11px;line-height:1.55"><strong>Penugasan audit:</strong> unit di bawah berasal dari pengaturan Admin LPMI pada halaman Penugasan. Buka Form 1b untuk melihat bukti yang telah dimasukkan Auditee.</div>
 
         <section class="dashboard-grid">
           <div class="panel">
@@ -1038,7 +1041,7 @@
               <div class="timeline" id="timeline">
                 <div class="empty-note">
                   Belum ada data Form 1b yang tersimpan. Klik <strong>Masuk Audit</strong>
-                  untuk mulai memeriksa 59 butir audit.
+                  untuk mulai memeriksa Form 1b yang sesuai dengan jenis auditee.
                 </div>
               </div>
             </section>
@@ -1050,9 +1053,10 @@
 
   <div class="toast" id="toast">Progres diperbarui.</div>
 
+  <script src="preview.js?v=9"></script>
   <script>
-    const SESSION_KEY = "siamiSession";
-    const FORM1B_KEY = "siami_unrika_form1b_2026";
+    const SESSION_KEY = "siamiPreviewSession";
+    const FORM1B_KEY = "siami_preview_form1b_2026_v7";
     const TOTAL_ITEMS = 59;
 
     let session = null;
@@ -1148,12 +1152,13 @@
 
     function renderAssignment(formState, progress) {
       const meta = formState.meta || {};
-      const prodi = String(meta.prodi || "").trim();
-      const faculty = String(meta.fakultas || "").trim();
-      const academicYear = String(meta.tahunAkademik || "2025/2026").trim();
-      const auditId = String(meta.auditId || "AMI-2026").trim();
+      const previewAssignment = (typeof SIAMI_PREVIEW!=="undefined") ? SIAMI_PREVIEW.assignment() : {};
+      const prodi = String(meta.prodi || previewAssignment.unitName || "").trim();
+      const faculty = String(meta.fakultas || previewAssignment.faculty || "").trim();
+      const academicYear = String(meta.tahunAkademik || previewAssignment.academicYear || "2025/2026").trim();
+      const auditId = String(meta.auditId || previewAssignment.auditId || "AMI-2026").trim();
 
-      setText("programName", prodi || "Audit Program Studi");
+      setText("programName", prodi || (previewAssignment.auditeeType==="unit"?"Audit Unit Pendukung":"Audit Program Studi"));
       setText("facultyName", faculty || "Fakultas belum diisi");
       setText("academicYear", academicYear);
       setText("auditCode", auditId);
@@ -1178,13 +1183,13 @@
       } else if (progress.percent < 100) {
         pill.textContent = "Sedang Berjalan";
         pill.classList.add("started");
-        setText("step1Status", `${progress.completed}/59 butir`);
+        setText("step1Status", `${progress.completed}/${AUDIT_TOTAL} butir`);
       } else {
         pill.textContent = "Form 1b Selesai";
         pill.classList.add("complete");
         step.className = "step done";
         stepIcon.textContent = "✓";
-        setText("step1Status", "59/59 butir");
+        setText("step1Status", `${AUDIT_TOTAL}/${AUDIT_TOTAL} butir`);
       }
     }
 
@@ -1202,7 +1207,7 @@
       if (formState.updatedAt) {
         entries.push({
           title: "Form 1b terakhir disimpan",
-          detail: `${formatDate(formState.updatedAt, true)} · ${progress.completed} dari 59 butir diperiksa`
+          detail: `${formatDate(formState.updatedAt, true)} · ${progress.completed} dari ${AUDIT_TOTAL} butir diperiksa`
         });
       }
 
@@ -1300,6 +1305,14 @@
         window.location.replace("index.html");
         return;
       }
+      if(session.role==="admin"){
+        window.location.replace("monitoring.html");
+        return;
+      }
+      if(session.role==="auditee"){
+        window.location.replace("auditee.html");
+        return;
+      }
 
       renderUser();
       refreshDashboard(false);
@@ -1313,5 +1326,16 @@
 
     initialize();
   </script>
+
+<script>
+(function(){
+ if(typeof SIAMI_PREVIEW!=="undefined" && !SIAMI_PREVIEW.hasAssignment()){
+   const main=document.querySelector(".main")||document.querySelector("main");
+   if(main)main.innerHTML=`<section class="hero"><h2>Dashboard Auditor</h2><p>Belum ada unit yang ditugaskan.</p></section><div class="notice">Admin LPMI harus memilih salah satu unit dari Master 26 Auditee pada menu Penugasan Auditor.</div>`;
+ }
+})();
+</script>
+
+<footer class="avc-footer"><strong>© 2026 LPMI Universitas Riau Kepulauan</strong><br><span class="developer">Developed by Artha Vistara Cendekia</span></footer>
 </body>
 </html>

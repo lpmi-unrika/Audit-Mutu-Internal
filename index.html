@@ -3,380 +3,188 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LPMI UNRIKA | Portal Penjaminan Mutu</title>
+  <meta name="theme-color" content="#111111">
+  <title>Masuk | SIAMI UNRIKA</title>
+  <meta name="description" content="Sistem Informasi Audit Mutu Internal Universitas Riau Kepulauan">
   <style>
-    :root{
-      --blue:#0b3b78;
-      --blue2:#1559a5;
-      --blue-soft:#eaf2fb;
-      --yellow:#f4c430;
-      --ink:#172033;
-      --muted:#667085;
-      --line:#dde5ef;
-      --bg:#f5f7fb;
-      --white:#fff;
-      --shadow:0 14px 34px rgba(18,49,90,.10);
-      --radius:18px;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
+    :root{--navy:#073B7A;--blue:#0057B8;--blue2:#0A4FA3;--yellow:#F4C300;--yellow2:#FFD84A;--black:#111111;--white:#FFFDF3;--text:#161616;--muted:#5F6268;--border:#C9B85C;--success:#16834a;--danger:#b42318;--shadow:0 24px 60px rgba(0,0,0,.22)}
+    *{box-sizing:border-box;margin:0;padding:0}html,body{min-height:100%}
+    body{min-height:100vh;font-family:"Segoe UI",Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 10% 10%,rgba(56,189,248,.20),transparent 28%),radial-gradient(circle at 90% 85%,rgba(47,128,237,.16),transparent 30%),linear-gradient(135deg,#f7fbff,#eaf2f8 54%,#dceaf4)}
+    button,input,select{font:inherit}.page{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto}
+    .topbar{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:18px;background:rgba(255,255,255,.9);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+    .brand{display:flex;align-items:center;gap:13px}.brand-mark{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(145deg,var(--navy),var(--blue2));box-shadow:0 12px 24px rgba(15,76,129,.24)}
+    .brand h1{font-size:20px;color:var(--navy)}.brand p{margin-top:4px;font-size:12px;color:var(--muted)}
+    .badge{padding:9px 13px;border:1px solid #c7d9e8;border-radius:999px;background:#eaf3fb;color:var(--blue);font-size:12px;font-weight:800}
+    main{width:min(1200px,92%);margin:auto;padding:52px 0;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(380px,.92fr);gap:56px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;padding:8px 12px;border-radius:999px;background:#e3f1fb;color:var(--blue);border:1px solid #c6deef;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.6px}.eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--success);box-shadow:0 0 0 5px rgba(22,131,74,.12)}
+    .intro h2{font-size:clamp(42px,5vw,66px);line-height:1.06;color:var(--navy);letter-spacing:-1.5px}.intro h2 span{color:var(--blue2)}.intro>p{max-width:650px;margin-top:23px;color:var(--muted);font-size:17px;line-height:1.75}
+    .features{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.feature{display:flex;align-items:flex-start;gap:11px;padding:14px;border:1px solid rgba(203,219,231,.9);border-radius:15px;background:rgba(255,255,255,.65)}.feature-icon{flex:0 0 36px;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#e6f2fb;font-size:18px}.feature strong{display:block;margin-bottom:3px;color:#294054;font-size:13px}.feature span{color:var(--muted);font-size:12px;line-height:1.45}
+    .login-card{position:relative;padding:34px;border:1px solid var(--border);border-radius:25px;background:rgba(255,255,255,.97);box-shadow:var(--shadow);overflow:hidden}.login-card:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--navy),var(--blue2),#38bdf8)}
+    .login-head{margin-bottom:25px}.login-head h3{color:var(--navy);font-size:27px}.login-head p{margin-top:8px;color:var(--muted);font-size:13px;line-height:1.6}
+    .field{display:grid;gap:7px;margin-bottom:16px}.field label{color:#364a5e;font-size:12px;font-weight:800}.wrap{position:relative}.icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#7890a5;pointer-events:none}.field input,.field select{width:100%;height:48px;padding:0 13px 0 42px;border:1px solid var(--border);border-radius:12px;outline:none;background:#fff;color:var(--text);transition:.2s}.field input:focus,.field select:focus{border-color:#75aadb;box-shadow:0 0 0 4px rgba(47,128,237,.11)}
+    .options{margin:4px 0 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}.remember{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;cursor:pointer}.remember input{width:16px;height:16px;accent-color:var(--blue)}.secure{color:var(--blue);font-size:11px;font-weight:700}
+    .login-btn{width:100%;height:50px;border:0;border-radius:13px;color:#fff;font-weight:800;cursor:pointer;background:linear-gradient(135deg,var(--navy),var(--blue2));box-shadow:0 12px 24px rgba(15,76,129,.22);transition:.2s}.login-btn:hover{transform:translateY(-1px);box-shadow:0 16px 28px rgba(15,76,129,.28)}.login-btn:disabled{opacity:.7;cursor:wait;transform:none}
+    .message{display:none;margin-bottom:15px;padding:11px 13px;border-radius:11px;font-size:12px;line-height:1.5}.message.error{display:block;color:var(--danger);background:#fff0ef;border:1px solid #f5c7c3}.message.success{display:block;color:#166534;background:#edf9f0;border:1px solid #bce5c7}
+    .session{display:none;margin-top:18px;padding:14px;border:1px solid #cfe1ee;border-radius:14px;background:#f6fbff}.session.show{display:block}.session p{color:var(--muted);font-size:12px;line-height:1.5}.session strong{color:var(--navy)}.session-actions{display:flex;gap:8px;margin-top:11px}.session-actions button{flex:1;border:0;border-radius:9px;padding:9px;cursor:pointer;font-size:11px;font-weight:800}.continue{background:var(--blue);color:#fff}.clear{color:var(--danger);background:#fdeceb}
+    .system-info{margin-top:22px;padding-top:18px;border-top:1px solid #e7edf2;display:flex;justify-content:space-between;gap:10px;color:#8996a4;font-size:11px}
+    footer{padding:19px 5%;text-align:center;color:#768696;font-size:12px;background:rgba(255,255,255,.55);border-top:1px solid var(--border)}
+    @media(max-width:920px){main{grid-template-columns:1fr;gap:35px;padding:38px 0}.login-card{width:min(560px,100%);margin:auto}}
+    @media(max-width:600px){.topbar{align-items:flex-start;flex-direction:column}main{width:90%}.intro h2{font-size:41px}.features{grid-template-columns:1fr}.login-card{padding:27px 21px}.options{align-items:flex-start;flex-direction:column}}
+  
+    /* Tema UNRIKA: biru, kuning, hitam */
     body{
-      margin:0;
-      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      background:var(--bg);
-      color:var(--ink);
+      color:var(--text);
+      background:
+        radial-gradient(circle at 12% 12%,rgba(244,195,0,.18),transparent 25%),
+        radial-gradient(circle at 88% 82%,rgba(0,87,184,.28),transparent 30%),
+        linear-gradient(135deg,#08131f,#062f63 55%,#101010);
     }
-    a{text-decoration:none;color:inherit}
-    .wrap{width:min(1180px,calc(100% - 32px));margin:0 auto}
     .topbar{
-      background:#071f43;
-      color:#dbe7f7;
-      font-size:13px;
-    }
-    .topbar .wrap{
-      min-height:38px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:18px;
-    }
-    header{
-      background:rgba(255,255,255,.96);
-      border-bottom:1px solid var(--line);
-      position:sticky;
-      top:0;
-      z-index:50;
-      backdrop-filter:blur(10px);
-    }
-    .nav{
-      min-height:76px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:20px;
-    }
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:13px;
+      background:rgba(12,12,12,.94);
+      border-bottom:4px solid var(--yellow);
     }
     .brand-mark{
-      width:48px;height:48px;border-radius:14px;
-      display:grid;place-items:center;
-      background:linear-gradient(135deg,var(--blue),var(--blue2));
-      color:#fff;font-weight:850;font-size:13px;
-      box-shadow:0 8px 18px rgba(11,59,120,.22);
-      position:relative;
+      color:var(--yellow);
+      background:linear-gradient(145deg,var(--blue),var(--navy));
+      border:2px solid var(--yellow);
+      box-shadow:0 12px 24px rgba(0,0,0,.32);
     }
-    .brand-mark:after{
-      content:"";
-      position:absolute;
-      width:10px;height:10px;border-radius:50%;
+    .brand h1{color:var(--yellow)}
+    .brand p{color:#ededed}
+    .badge{
+      border-color:#d2aa00;
       background:var(--yellow);
-      right:6px;top:6px;
-      border:2px solid #fff;
-    }
-    .brand-title{font-weight:850;color:var(--blue);font-size:17px;line-height:1}
-    .brand-sub{color:var(--muted);font-size:12px;margin-top:5px}
-    nav{display:flex;align-items:center;gap:4px}
-    nav a{padding:10px 12px;border-radius:10px;font-size:14px;font-weight:700;color:#344054}
-    nav a:hover{background:var(--blue-soft);color:var(--blue)}
-    nav .login{background:var(--blue);color:#fff;padding-inline:17px}
-    .hero{
-      background:
-        radial-gradient(circle at 84% 17%,rgba(244,196,48,.20),transparent 28%),
-        linear-gradient(135deg,#0b3b78 0%,#1053a0 58%,#153a66 100%);
-      color:#fff;
-    }
-    .hero-grid{
-      min-height:440px;
-      display:grid;
-      grid-template-columns:1.2fr .8fr;
-      gap:48px;
-      align-items:center;
-      padding:66px 0;
+      color:var(--black);
     }
     .eyebrow{
-      display:inline-flex;align-items:center;gap:8px;
-      border:1px solid rgba(255,255,255,.24);
-      background:rgba(255,255,255,.09);
-      padding:8px 12px;border-radius:999px;
-      font-size:13px;font-weight:750;margin-bottom:18px;
+      background:#111;
+      color:var(--yellow);
+      border-color:var(--yellow);
     }
-    .dot{width:8px;height:8px;border-radius:50%;background:var(--yellow)}
-    h1{
-      margin:0;
-      font-size:clamp(36px,5vw,60px);
-      line-height:1.04;
-      letter-spacing:-1.5px;
-      max-width:760px;
+    .eyebrow:before{background:var(--yellow);box-shadow:0 0 0 5px rgba(244,195,0,.16)}
+    .intro h2{color:#fff}
+    .intro h2 span{color:var(--yellow)}
+    .intro>p{color:#e9e9e9}
+    .feature{
+      border-color:rgba(244,195,0,.48);
+      background:rgba(13,31,52,.84);
+      box-shadow:0 8px 20px rgba(0,0,0,.12);
     }
-    .hero p{
-      margin:20px 0 28px;
-      max-width:720px;
-      color:rgba(255,255,255,.87);
-      line-height:1.75;
-      font-size:17px;
+    .feature-icon{
+      background:var(--yellow);
+      color:var(--black);
     }
-    .actions{display:flex;flex-wrap:wrap;gap:12px}
-    .btn{
-      display:inline-flex;align-items:center;justify-content:center;
-      padding:12px 18px;border-radius:12px;
-      font-weight:800;font-size:14px;
-      border:1px solid transparent;
+    .feature strong{color:var(--yellow)}
+    .feature span{color:#e7e7e7}
+    .login-card{
+      border:2px solid var(--yellow);
+      background:#fffdf3;
+      box-shadow:0 24px 60px rgba(0,0,0,.34);
     }
-    .btn-primary{background:var(--yellow);color:#1b2740}
-    .btn-secondary{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.06)}
-    .hero-card{
-      background:rgba(255,255,255,.10);
-      border:1px solid rgba(255,255,255,.23);
-      border-radius:24px;
-      padding:25px;
-      box-shadow:0 25px 60px rgba(0,0,0,.18);
-      backdrop-filter:blur(10px);
+    .login-card:before{
+      height:8px;
+      background:linear-gradient(90deg,var(--blue),var(--yellow),var(--black));
     }
-    .hero-card h3{margin:0 0 10px;font-size:19px}
-    .hero-card p{font-size:14px;margin:0;color:rgba(255,255,255,.80)}
-    .ami-mini{
-      margin-top:18px;
-      background:#fff;color:var(--ink);
-      border-radius:16px;padding:17px;
-    }
-    .ami-mini strong{color:var(--blue)}
-    .ami-mini small{display:block;color:var(--muted);margin-top:5px;line-height:1.5}
-    main{padding:62px 0 72px}
-    .section-head h2{margin:0;color:var(--blue);font-size:31px}
-    .section-head p{margin:8px 0 0;color:var(--muted);line-height:1.7;max-width:720px}
-    .modules{
-      margin-top:24px;
-      display:grid;
-      grid-template-columns:repeat(4,1fr);
-      gap:18px;
-    }
-    .module{
-      min-height:250px;
-      padding:22px;
-      border-radius:var(--radius);
+    .login-head h3{color:var(--blue)}
+    .login-head p{color:#555}
+    .field label{color:#1b1b1b}
+    .field input,.field select{
       background:#fff;
-      border:1px solid var(--line);
-      box-shadow:var(--shadow);
-      display:flex;
-      flex-direction:column;
-      position:relative;
-      overflow:hidden;
+      border-color:#c8b34e;
     }
-    .module.active{border-top:4px solid var(--yellow)}
-    .module.disabled{opacity:.78;background:#f9fafb}
-    .icon{
-      width:46px;height:46px;border-radius:13px;
-      display:grid;place-items:center;
-      background:var(--blue-soft);color:var(--blue);
-      font-size:22px;margin-bottom:18px;
+    .field input:focus,.field select:focus{
+      border-color:var(--blue);
+      box-shadow:0 0 0 4px rgba(0,87,184,.12);
     }
-    .module h3{margin:0;color:var(--blue);font-size:20px}
-    .module p{color:var(--muted);font-size:14px;line-height:1.65;margin:10px 0 18px}
-    .status{
-      display:inline-flex;
-      width:max-content;
-      padding:6px 9px;
-      border-radius:999px;
-      font-size:12px;
-      font-weight:800;
-      margin-bottom:12px;
+    .remember{color:#4e4e4e}
+    .remember input{accent-color:var(--yellow)}
+    .secure{color:var(--blue)}
+    .login-btn{
+      color:var(--black);
+      background:linear-gradient(135deg,var(--yellow),var(--yellow2));
+      border:1px solid #c99d00;
+      box-shadow:0 12px 24px rgba(125,94,0,.25);
     }
-    .status.live{background:#e8f7ed;color:#157a38}
-    .status.soon{background:#eef2f6;color:#667085}
-    .module .go{
-      margin-top:auto;
-      color:var(--blue);
-      font-size:14px;font-weight:850;
-      display:flex;gap:7px;align-items:center;
+    .login-btn:hover{
+      box-shadow:0 16px 28px rgba(125,94,0,.32);
     }
-    .module.disabled .go{color:#98a2b3}
-    .about{
-      margin-top:42px;
-      display:grid;
-      grid-template-columns:1.15fr .85fr;
-      gap:18px;
-    }
-    .panel{
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      padding:24px;
-      box-shadow:var(--shadow);
-    }
-    .panel h3{margin:0;color:var(--blue);font-size:19px}
-    .panel p{margin:9px 0 0;color:var(--muted);font-size:14px;line-height:1.75}
-    .flow{
-      display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;
-    }
-    .flow span{
-      background:var(--blue-soft);color:var(--blue);
-      font-size:12px;font-weight:800;padding:8px 10px;border-radius:10px;
-    }
-    .quick{
-      display:grid;gap:10px;margin-top:16px;
-    }
-    .quick a{
-      border:1px solid var(--line);border-radius:12px;
-      padding:13px 14px;
-      display:flex;align-items:center;justify-content:space-between;
-      font-size:14px;font-weight:800;color:#344054;
-    }
-    .quick a:hover{background:#f7fbff;color:var(--blue)}
-    footer{background:#071f43;color:#d7e2f3;padding:30px 0}
-    .footer{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:13px}
-    .footer strong{color:#fff}
-    .domain{
-      display:inline-flex;padding:6px 9px;border-radius:999px;
-      color:#ffe382;background:rgba(244,196,48,.13);
-      border:1px solid rgba(244,196,48,.32);font-weight:800;
-    }
-    @media(max-width:980px){
-      .hero-grid,.about{grid-template-columns:1fr}
-      .modules{grid-template-columns:repeat(2,1fr)}
-      nav a:not(.login){display:none}
-    }
-    @media(max-width:620px){
-      .modules{grid-template-columns:1fr}
-      .hero-grid{padding:48px 0}
-      .topbar .wrap,.footer{flex-direction:column;align-items:flex-start;padding-top:8px;padding-bottom:8px}
-    }
-  </style>
+
+  
+    .manual-section{width:min(1200px,92%);margin:0 auto 34px;padding:26px;border:2px solid var(--yellow);border-radius:22px;background:#fffdf3;box-shadow:0 18px 42px rgba(0,0,0,.18)}
+    .manual-section h3{margin:0;color:var(--blue);font-size:24px}.manual-section>p{margin:8px 0 18px;color:#555;font-size:15px;line-height:1.65}
+    .manual-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.manual-card{padding:18px;border:1px solid #d7c45a;border-radius:15px;background:#fff8cf}.manual-card strong{display:block;color:#111;font-size:16px}.manual-card span{display:block;margin:6px 0 14px;color:#555;font-size:13px;line-height:1.5}.manual-card a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 13px;border-radius:10px;background:#073B7A;color:#fff;font-weight:800;text-decoration:none}
+    @media(max-width:760px){.manual-grid{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="accessibility.css?v=11">
 </head>
 <body>
-  <div class="topbar">
-    <div class="wrap">
-      <div>Lembaga Penjaminan Mutu Internal · Universitas Riau Kepulauan</div>
-      <div>Portal Penjaminan Mutu UNRIKA</div>
-    </div>
-  </div>
-
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="index.html">
-        <div class="brand-mark">LPMI</div>
-        <div>
-          <div class="brand-title">LPMI UNRIKA</div>
-          <div class="brand-sub">Portal Penjaminan Mutu Internal</div>
-        </div>
-      </a>
-      <nav>
-        <a href="#beranda">Beranda</a>
-        <a href="#modul">Layanan</a>
-        <a href="#tentang">Tentang</a>
-        <a class="login" href="ami/index.html">Login AMI</a>
-      </nav>
-    </div>
+<div class="page">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">AMI</div><div><h1>SIAMI UNRIKA</h1><p>Sistem Informasi Audit Mutu Internal</p></div></div>
+    <div class="badge">LPMI Universitas Riau Kepulauan</div>
   </header>
 
-  <section class="hero" id="beranda">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow"><span class="dot"></span> Lembaga Penjaminan Mutu Internal</div>
-        <h1>Portal Penjaminan Mutu UNRIKA</h1>
-        <p>
-          Portal resmi LPMI Universitas Riau Kepulauan untuk mendukung pelaksanaan
-          sistem penjaminan mutu internal secara terarah, terdokumentasi, dan berkelanjutan.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="ami/index.html">Masuk ke AMI</a>
-          <a class="btn btn-secondary" href="#modul">Lihat Layanan LPMI</a>
-        </div>
-      </div>
-      <aside class="hero-card">
-        <h3>Audit Mutu Internal 2026</h3>
-        <p>AMI menjadi layanan digital pertama yang tersedia melalui portal ini.</p>
-        <div class="ami-mini">
-          <strong>SIAMI UNRIKA</strong>
-          <small>Penugasan auditor, bukti auditee, Form 1b–4, temuan, RTL, verifikasi, persetujuan, dan laporan.</small>
-        </div>
-      </aside>
-    </div>
-  </section>
-
   <main>
-    <div class="wrap">
-      <section id="modul">
-        <div class="section-head">
-          <h2>Layanan Penjaminan Mutu</h2>
-          <p>Portal dirancang untuk berkembang secara bertahap. Pada tahap saat ini, layanan yang tersedia adalah Audit Mutu Internal.</p>
-        </div>
+    <section class="intro">
+      <span class="eyebrow">Sistem Audit Mutu Terintegrasi</span>
+      <h2>Pelaksanaan audit yang lebih <span>tertib</span>, terukur, dan terdokumentasi.</h2>
+      <p>SIAMI UNRIKA mendukung auditor dalam mengelola penugasan, memeriksa bukti auditee, menyusun Form 1b hingga Form 4, serta menghasilkan laporan Audit Mutu Internal secara sistematis.</p>
+      <div class="features">
+        <article class="feature"><div class="feature-icon">📋</div><div><strong>Formulir AMI Terstruktur</strong><span>Form 1b, Form 2, Form 3, dan Form 4 dalam satu alur.</span></div></article>
+        <article class="feature"><div class="feature-icon">🔎</div><div><strong>Akses Bukti Audit</strong><span>Membuka ruang bukti auditee.</span></div></article>
+        <article class="feature"><div class="feature-icon">📈</div><div><strong>Monitoring Progres</strong><span>Memantau penugasan dan penyelesaian formulir.</span></div></article>
+        <article class="feature"><div class="feature-icon">📄</div><div><strong>Laporan Terintegrasi</strong><span>Seluruh hasil audit disusun menjadi satu laporan akhir.</span></div></article>
+      </div>
+    </section>
 
-        <div class="modules">
-          <div class="module disabled">
-            <div class="icon">📘</div>
-            <span class="status soon">Segera Hadir</span>
-            <h3>SPMI & PPEPP</h3>
-            <p>Pengelolaan dokumen mutu dan siklus Penetapan, Pelaksanaan, Evaluasi, Pengendalian, serta Peningkatan.</p>
-            <div class="go">Segera Hadir</div>
-          </div>
-
-          <div class="module disabled">
-            <div class="icon">🧭</div>
-            <span class="status soon">Segera Hadir</span>
-            <h3>RTM</h3>
-            <p>Rapat Tinjauan Manajemen dan tindak lanjut keputusan peningkatan mutu.</p>
-            <div class="go">Segera Hadir</div>
-          </div>
-
-          <a class="module active" href="ami/index.html">
-            <div class="icon">✓</div>
-            <span class="status live">Tersedia</span>
-            <h3>Audit Mutu Internal</h3>
-            <p>SIAMI untuk penugasan, pemeriksaan bukti, Form 1b–4, klasifikasi, tindak lanjut, verifikasi, dan laporan.</p>
-            <div class="go">Buka SIAMI <span>→</span></div>
-          </a>
-
-          <div class="module disabled">
-            <div class="icon">📊</div>
-            <span class="status soon">Segera Hadir</span>
-            <h3>Monev</h3>
-            <p>Monitoring dan evaluasi program studi dan unit sebagai bagian dari evaluasi pelaksanaan standar mutu.</p>
-            <div class="go">Segera Hadir</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="about" id="tentang">
-        <div class="panel">
-          <h3>Penjaminan Mutu Berkelanjutan</h3>
-          <p>
-            LPMI mendukung pelaksanaan sistem penjaminan mutu internal melalui proses yang terdokumentasi,
-            dievaluasi, dikendalikan, dan ditingkatkan secara berkelanjutan.
-          </p>
-          <div class="flow">
-            <span>Penetapan</span>
-            <span>Pelaksanaan</span>
-            <span>Evaluasi</span>
-            <span>Pengendalian</span>
-            <span>Peningkatan</span>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h3>Akses Cepat</h3>
-          <div class="quick">
-        <a href="ami/index.html#manual-pengguna"><span>Manual SIAMI</span><span>Admin · Auditor · Auditee →</span></a>
-            <a href="ami/index.html"><span>Masuk SIAMI</span><span>→</span></a>
-            <a href="ami/dashboard.html"><span>Dashboard Auditor</span><span>→</span></a>
-            <a href="ami/auditee.html"><span>Dashboard Auditee</span><span>→</span></a>
-          </div>
-        </div>
-      </section>
-    </div>
+    <section class="login-card" aria-labelledby="loginTitle">
+      <div class="login-head"><h3 id="loginTitle">Masuk ke SIAMI</h3><p>Masukkan identitas pengguna untuk mengakses ruang kerja Audit Mutu Internal.</p></div>
+      <div id="message" class="message" role="alert"></div>
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="name">Nama lengkap</label><div class="wrap"><span class="icon">👤</span><input id="name" type="text" autocomplete="name" placeholder="Masukkan nama lengkap" required></div></div>
+        <div class="field"><label for="email">Email</label><div class="wrap"><span class="icon">✉️</span><input id="email" type="email" autocomplete="email" placeholder="nama@unrika.ac.id" required></div></div>
+        <div class="field"><label for="role">Peran pengguna</label><div class="wrap"><span class="icon">🛡️</span><select id="role" required><option value="">Pilih peran</option><option value="admin">Admin LPMI</option><option value="auditee">Auditee</option><option value="auditor_ketua">Auditor Ketua</option><option value="auditor_anggota">Auditor Anggota</option></select></div></div>
+        <div class="field"><label for="period">Periode audit</label><div class="wrap"><span class="icon">📅</span><select id="period"><option value="2026">AMI 2026 · Tahun Akademik 2025/2026</option></select></div></div>
+        <div class="options"><label class="remember"><input id="remember" type="checkbox" checked> Ingat identitas pada perangkat ini</label><span class="secure">Dokumen audit bersifat terkendali</span></div>
+        <button id="loginButton" class="login-btn" type="submit">Masuk ke Dashboard</button>
+      </form>
+      <div id="sessionCard" class="session"><p>Sesi terakhir ditemukan untuk <strong id="sessionName"></strong> sebagai <strong id="sessionRole"></strong>.</p><div class="session-actions"><button type="button" class="continue" onclick="continueSession()">Lanjutkan sesi</button><button type="button" class="clear" onclick="clearSession()">Hapus sesi</button></div></div>
+      <div class="system-info"><span>SIAMI UNRIKA</span><span>Versi 1.0 · AMI 2026</span></div>
+    </section>
   </main>
 
-  <footer>
-    <div class="wrap footer">
-      <div>
-        <strong>LPMI Universitas Riau Kepulauan</strong><br>
-        Portal Penjaminan Mutu Internal<br>
-        <span style="font-size:12px;opacity:.82">Developed by Artha Vistara Cendekia</span>
-      </div>
-      <div class="domain">lpmi-unrika.id</div>
+  
+  <section class="manual-section" id="manual-pengguna">
+    <h3>Manual Pengguna SIAMI</h3>
+    <p>Pilih panduan sesuai peran pengguna. Manual dapat dibuka atau disimpan sebagai PDF.</p>
+    <div class="manual-grid">
+      <div class="manual-card"><strong>Admin LPMI</strong><span>Pengguna, penugasan, monitoring, laporan, dan pengelolaan AMI.</span><a href="manual/Manual_SIAMI_UNRIKA_Admin_LPMI.pdf" target="_blank">Buka Manual Admin</a></div>
+      <div class="manual-card"><strong>Auditor</strong><span>Pemeriksaan bukti, Form 1b–4, verifikasi, dan penutupan temuan.</span><a href="manual/Manual_SIAMI_UNRIKA_Auditor.pdf" target="_blank">Buka Manual Auditor</a></div>
+      <div class="manual-card"><strong>Auditee</strong><span>Upload bukti, tanggapan Form 3, RTL Form 4, dan persetujuan.</span><a href="manual/Manual_SIAMI_UNRIKA_Auditee.pdf" target="_blank">Buka Manual Auditee</a></div>
     </div>
-  </footer>
+  </section>
+<footer>© 2026 Lembaga Penjaminan Mutu Internal · Universitas Riau Kepulauan<br><strong>Developed by Artha Vistara Cendekia</strong></footer>
+</div>
+<script>
+  const SESSION_KEY="siamiPreviewSession",IDENTITY_KEY="siamiPreviewIdentity";
+  const roleLabels={admin:"Admin LPMI",auditee:"Auditee",auditor_ketua:"Auditor Ketua",auditor_anggota:"Auditor Anggota"};
+  const form=document.getElementById("loginForm"),button=document.getElementById("loginButton"),message=document.getElementById("message");
+  const json=(key,storage=localStorage)=>{try{return JSON.parse(storage.getItem(key)||"null")}catch(e){return null}};
+  const validEmail=email=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  function show(text,type="error"){message.className=`message ${type}`;message.textContent=text}
+  function saveSession(session,remember){sessionStorage.setItem(SESSION_KEY,JSON.stringify(session));if(remember){localStorage.setItem(SESSION_KEY,JSON.stringify(session));localStorage.setItem(IDENTITY_KEY,JSON.stringify({name:session.name,email:session.email,role:session.role,period:session.period}))}else{localStorage.removeItem(SESSION_KEY);localStorage.removeItem(IDENTITY_KEY)}localStorage.setItem("siamiPreviewRole",session.role==="admin"?"admin":session.role==="auditee"?"auditee":"auditor")}
+  function go(){const s=json(SESSION_KEY,sessionStorage)||json(SESSION_KEY);location.href=s?.role==="admin"?"monitoring.html":s?.role==="auditee"?"auditee.html":"dashboard.html"}
+  form.addEventListener("submit",e=>{e.preventDefault();message.className="message";const name=document.getElementById("name").value.trim(),email=document.getElementById("email").value.trim().toLowerCase(),role=document.getElementById("role").value,period=document.getElementById("period").value,remember=document.getElementById("remember").checked;if(name.length<3){show("Masukkan nama lengkap pengguna.");return document.getElementById("name").focus()}if(!validEmail(email)){show("Masukkan alamat email yang valid.");return document.getElementById("email").focus()}if(!role){show("Pilih peran pengguna terlebih dahulu.");return document.getElementById("role").focus()}const session={userId:`USR-${Date.now()}`,name,email,role,roleLabel:roleLabels[role],period,loginAt:new Date().toISOString()};saveSession(session,remember);button.disabled=true;button.textContent="Membuka Dashboard...";show("Identitas berhasil disimpan. Mengarahkan ke dashboard.","success");setTimeout(go,550)});
+  function continueSession(){const session=json(SESSION_KEY)||json(SESSION_KEY,sessionStorage);if(!session)return clearSession();sessionStorage.setItem(SESSION_KEY,JSON.stringify(session));localStorage.setItem("siamiPreviewRole",session.role==="admin"?"admin":session.role==="auditee"?"auditee":"auditor");go()}
+  function clearSession(){localStorage.removeItem(SESSION_KEY);localStorage.removeItem(IDENTITY_KEY);sessionStorage.removeItem(SESSION_KEY);localStorage.removeItem("siamiPreviewRole");document.getElementById("sessionCard").classList.remove("show");form.reset();document.getElementById("remember").checked=true;show("Sesi sebelumnya telah dihapus.","success")}
+  (function init(){const identity=json(IDENTITY_KEY),session=json(SESSION_KEY)||json(SESSION_KEY,sessionStorage);if(identity){document.getElementById("name").value=identity.name||"";document.getElementById("email").value=identity.email||"";document.getElementById("role").value=identity.role||"";document.getElementById("period").value=identity.period||"2026"}if(session){document.getElementById("sessionName").textContent=session.name||"Pengguna SIAMI";document.getElementById("sessionRole").textContent=session.roleLabel||roleLabels[session.role]||"Auditor";document.getElementById("sessionCard").classList.add("show")}})();
+</script>
+
+<div style="position:fixed;left:18px;bottom:18px;z-index:9999">
+  <a href="../index.html" style="display:inline-block;background:#ffffff;color:#0b3b78;border:1px solid #d7e2ef;padding:9px 12px;border-radius:10px;text-decoration:none;font:700 12px/1.2 Arial,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.12)">
+    ← Kembali ke Portal LPMI
+  </a>
+</div>
+
 </body>
 </html>

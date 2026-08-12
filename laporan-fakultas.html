@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Laporan Akhir AMI per Fakultas | SIAMI UNRIKA</title><link rel="stylesheet" href="preview.css?v=10">
+<style>
+.report-title{text-align:center;padding:8px 0 20px}.report-title h3{font-size:24px;color:#073b7a;margin:0 0 7px}.report-title p{margin:3px 0;color:#596b79}
+.filterbar{display:grid;grid-template-columns:1.4fr 1fr auto;gap:12px;align-items:end}.fieldx{display:grid;gap:6px}.fieldx label{font-size:12px;font-weight:800;color:#34495e}.fieldx select,.fieldx input,.fieldx textarea{width:100%;border:1px solid #cdd8e1;border-radius:10px;padding:10px;background:#fff}.narrative{min-height:125px;resize:vertical}.report-table{width:100%;border-collapse:collapse}.report-table th,.report-table td{padding:9px;border-bottom:1px solid #e6edf2;text-align:left;vertical-align:top}.report-table th{background:#eef6fb;color:#29475f;font-size:12px}.mutedbox{padding:13px;border-radius:12px;background:#fffaf0;border:1px solid #ead584;color:#66541d;font-size:12px;line-height:1.6}
+@media(max-width:800px){.filterbar{grid-template-columns:1fr}}
+@media print{.report-title{padding-top:0}.mutedbox{border:1px solid #bbb;background:#fff}}
+</style><link rel="stylesheet" href="accessibility.css?v=11">
+</head><body>
+<header class="topbar no-print"><div class="brand"><div class="brandmark">AMI</div><div><h1>SIAMI UNRIKA</h1><p>Sistem Informasi Audit Mutu Internal</p></div></div><div class="account"><span class="pill" id="accountPill">Memuat akun...</span><button class="btn soft" onclick="SIAMI_PREVIEW.logout()">Keluar</button></div></header>
+<div class="shell"><aside class="side no-print"><div class="panel"><h3>Menu Admin LPMI</h3><div class="nav mt"><a href="monitoring.html">Monitoring</a><a href="master-unit.html">Master 26 Auditee</a><a href="penugasan.html">Penugasan Auditor</a><a href="laporan-fakultas.html" class="active">Laporan Akhir Fakultas</a><a href="rtm-fakultas.html">Laporan RTM Fakultas</a><a href="cek-alur.html">Panduan Uji Alur</a></div></div><div class="panel"><h3>Fungsi Laporan</h3><p class="small">Gunakan halaman ini untuk menyusun rekap hasil AMI berdasarkan fakultas/kelompok unit dan periode audit.</p></div></aside>
+<main class="main">
+<section class="hero no-print"><h2>Laporan Akhir AMI per Fakultas</h2><p>Pilih periode dan fakultas, tinjau rekap, lengkapi kesimpulan/rekomendasi, kemudian cetak atau simpan sebagai PDF.</p></section>
+<section class="card no-print"><div class="itembody"><div class="filterbar"><div class="fieldx"><label>Fakultas / Kelompok Unit</label><select id="facultySelect"></select></div><div class="fieldx"><label>Periode Audit</label><select id="periodSelect"><option>AMI 2026 · TA 2025/2026</option></select></div><button class="btn primary" onclick="renderReport()">Tampilkan Laporan</button></div></div></section>
+<section class="card" id="printArea"><div class="itembody">
+<div class="report-title"><div class="code">LAPORAN AKHIR AUDIT MUTU INTERNAL</div><h3 id="reportFaculty">-</h3><p>Universitas Riau Kepulauan</p><p id="reportPeriod">AMI 2026 · Tahun Akademik 2025/2026</p></div>
+<div class="grid g4">
+ <div class="card stat"><span>PRODI / UNIT</span><strong id="auditeeCount">0</strong><span>tercakup</span></div>
+ <div class="card stat"><span>PB</span><strong id="pbCount">0</strong><span>praktik baik</span></div>
+ <div class="card stat"><span>OB</span><strong id="obCount">0</strong><span>observasi</span></div>
+ <div class="card stat"><span>KTS</span><strong id="ktsCount">0</strong><span>minor + mayor</span></div>
+</div>
+<section class="card"><div class="itemhead"><div><div class="code">A. CAKUPAN AUDIT</div><h4>Program Studi / Unit yang Tercakup</h4></div></div><div class="itembody"><div style="overflow:auto"><table class="report-table"><thead><tr><th>No.</th><th>Auditee</th><th>Jenis</th><th>Auditor Ketua</th><th>Tanggal Audit</th></tr></thead><tbody id="auditeeRows"></tbody></table></div></div></section>
+<section class="card"><div class="itemhead"><div><div class="code">B. REKAP TEMUAN</div><h4>Ringkasan Hasil AMI</h4></div></div><div class="itembody"><div style="overflow:auto"><table class="report-table"><thead><tr><th>Klasifikasi</th><th>Jumlah</th><th>Keterangan</th></tr></thead><tbody><tr><td>PB</td><td id="pbCell">0</td><td>Praktik Baik</td></tr><tr><td>K</td><td id="kCell">0</td><td>Kesesuaian</td></tr><tr><td>OB</td><td id="obCell">0</td><td>Observasi / Peluang Peningkatan</td></tr><tr><td>Mi</td><td id="miCell">0</td><td>Ketidaksesuaian Minor</td></tr><tr><td>Ma</td><td id="maCell">0</td><td>Ketidaksesuaian Mayor</td></tr></tbody></table><div class="mutedbox mt">Rekap ditampilkan berdasarkan data audit yang telah tersimpan untuk lingkup laporan yang dipilih. Laporan final sebaiknya diterbitkan setelah seluruh auditee pada fakultas/kelompok tersebut menyelesaikan proses audit dan tindak lanjut yang diwajibkan.</div></div></section>
+<section class="card"><div class="itemhead"><div><div class="code">C. TEMUAN UTAMA</div><h4>Temuan dan Pola yang Perlu Perhatian</h4></div></div><div class="itembody"><div id="findingList" class="small">Belum ada temuan yang ditampilkan.</div></div></section>
+<section class="card"><div class="itemhead"><div><div class="code">D. TINDAK LANJ</div><h4>Status PTK / RTL</h4></div></div><div class="itembody"><div class="grid g3"><div class="evidence"><div class="small">PTK/RTL Dibuat</div><strong id="rtlTotal">0</strong></div><div class="evidence"><div class="small">Sudah Diverifikasi</div><strong id="rtlVerified">0</strong></div><div class="evidence"><div class="small">Masih Terbuka</div><strong id="rtlOpen">0</strong></div></div></div></section>
+<section class="card"><div class="itemhead"><div><div class="code">E. KESIMPULAN & REKOMENDASI</div><h4>Catatan Ketua / Admin LPMI</h4></div></div><div class="itembody"><textarea id="narrative" class="narrative fieldx" placeholder="Tuliskan kesimpulan umum hasil AMI dan rekomendasi tingkat fakultas..."></textarea><div class="actions no-print"><button class="btn soft" onclick="saveNarrative()">Simpan Catatan</button></div></div></section>
+<section class="card"><div class="itembody"><div class="grid g2"><div><div class="small">Disusun oleh</div><strong>Ismarti, Ph.D.</strong><p class="small">Ketua LPMI · Lembaga Penjaminan Mutu Internal</p></div><div><div class="small">Tanggal Laporan</div><strong id="reportDate">-</strong><p class="small">Dokumen hasil Audit Mutu Internal</p></div></div></div></section>
+</div></section>
+<div class="actions no-print"><a class="btn soft" href="monitoring.html">← Kembali ke Monitoring</a><a class="btn primary" href="rtm-fakultas.html">Lanjut ke Laporan RTM Fakultas →</a><button class="btn primary" onclick="window.print()">Cetak / Simpan PDF</button></div>
+</main></div>
+<script src="preview.js?v=8"></script><script>
+const $=id=>document.getElementById(id);
+function json(k,f){try{return JSON.parse(localStorage.getItem(k)||"null")||f}catch(e){return f}}
+function allFaculties(){const units=SIAMI_PREVIEW.units();const order=[];units.forEach(u=>{const f=u.faculty||"Tanpa Kelompok";if(!order.includes(f))order.push(f)});return order}
+function fmtDate(v){if(!v)return "-";const d=new Date(v+"T00:00:00");return d.toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"})}
+function countsForSelected(faculty){
+ const c={PB:0,K:0,OB:0,Mi:0,Ma:0};const a=SIAMI_PREVIEW.assignment();
+ if(a && a.faculty===faculty){const f1=json("siami_preview_form1b_2026_v7",{answers:{}});Object.values(f1.answers||{}).forEach(x=>{const k=x&&x.klasifikasi;if(k in c)c[k]++})}
+ return c;
+}
+function findingsForSelected(faculty){const a=SIAMI_PREVIEW.assignment();if(!a||a.faculty!==faculty)return[];return (json("siami_preview_form2_2026_v7",{rows:[]}).rows||[]).filter(r=>["PB","OB","Mi","Ma"].includes(r.klasifikasi))}
+function rtlForSelected(faculty){const a=SIAMI_PREVIEW.assignment();if(!a||a.faculty!==faculty)return[];return json("siami_preview_form4_2026_v7",{ptks:[]}).ptks||[]}
+function narrativeKey(){return "siami_report_narrative_"+($('facultySelect').value||'all').replace(/[^a-z0-9]+/gi,'_').toLowerCase()}
+function saveNarrative(){localStorage.setItem(narrativeKey(),$('narrative').value);alert('Catatan laporan disimpan.');}
+function renderReport(){
+ const faculty=$('facultySelect').value; const units=SIAMI_PREVIEW.units().filter(u=>(u.faculty||'Tanpa Kelompok')===faculty);
+ $('reportFaculty').textContent=faculty; $('auditeeCount').textContent=units.length; $('reportDate').textContent=new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
+ $('auditeeRows').innerHTML=units.map((u,i)=>`<tr><td>${i+1}</td><td><strong>${SIAMI_PREVIEW.escape(u.name)}</strong></td><td>${u.auditeeType==='unit'?'Unit Pendukung':'Program Studi/Program'}</td><td>${SIAMI_PREVIEW.escape(u.leadAuditor||'-')}</td><td>${fmtDate(u.auditDate)}</td></tr>`).join('');
+ const c=countsForSelected(faculty); ['PB','K','OB','Mi','Ma'].forEach(k=>$(k.toLowerCase()+'Cell').textContent=c[k]); $('pbCount').textContent=c.PB;$('obCount').textContent=c.OB;$('ktsCount').textContent=c.Mi+c.Ma;
+ const fs=findingsForSelected(faculty); $('findingList').innerHTML=fs.length?fs.map((r,i)=>`<div class="evidence"><strong>${i+1}. [${r.klasifikasi}] ${SIAMI_PREVIEW.escape(r.aspek||r.kode||'Temuan')}</strong><div class="small mt">${SIAMI_PREVIEW.escape(r.pernyataanKesenjangan||r.ringkasan||'-')}</div></div>`).join(''):'Belum ada temuan yang ditampilkan untuk lingkup laporan ini.';
+ const rtl=rtlForSelected(faculty); $('rtlTotal').textContent=rtl.length; const ver=rtl.filter(x=>x&&(x.verificationStatus||x.closedAt||x.status==='closed')).length; $('rtlVerified').textContent=ver;$('rtlOpen').textContent=Math.max(0,rtl.length-ver);
+ $('narrative').value=localStorage.getItem(narrativeKey())||'';
+}
+(function init(){const s=SIAMI_PREVIEW.session();if(!s){location.href='index.html';return}if(s.role!=='admin'){location.href=SIAMI_PREVIEW.roleHome(s.role);return}$('accountPill').textContent=`${s.name||'Pengguna'} · ${s.roleLabel||s.role}`;const fs=allFaculties();$('facultySelect').innerHTML=fs.map(f=>`<option value="${SIAMI_PREVIEW.escape(f)}">${SIAMI_PREVIEW.escape(f)}</option>`).join('');renderReport()})();
+</script>
+<footer class="avc-footer"><strong>© 2026 LPMI Universitas Riau Kepulauan</strong><br><span class="developer">Developed by Artha Vistara Cendekia</span></footer>
+</body></html>

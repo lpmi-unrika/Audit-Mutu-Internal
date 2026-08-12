@@ -131,6 +131,7 @@
     }
 
   </style>
+<link rel="stylesheet" href="accessibility.css?v=11">
 </head>
 <body>
   <header class="topbar no-print">
@@ -180,20 +181,21 @@
           <p>Ringkaskan hasil yang telah dikonfirmasi dalam pertemuan penutupan. Klasifikasi: PB = Praktik Baik; K = Kesesuaian; OB = Observasi/Peluang Peningkatan; Mi = KTS Minor; Ma = KTS Mayor. Setiap OB, Mi, dan Ma dilanjutkan ke Form 3; Mi dan Ma juga dilanjutkan ke Form 4.</p></div>
       </section>
 
-      <div class="notice" id="syncNotice">Form 2 mengambil butir yang ditandai “Masukkan butir ini ke Form 2” pada Form 1b. Redaksi hasil dapat disempurnakan oleh auditor.</div>
+      <div class="notice" id="syncNotice">Form 2 mengambil otomatis PB, OB, Mi, dan Ma dari Form 1b. Klasifikasi hanya diubah pada Form 1b; redaksi ringkasan tetap dapat disempurnakan Auditor.</div>
 
       <section class="panel">
         <div class="section-head"><div><h3>Identitas Audit</h3><div class="small">Data awal disalin dari Form 1b dan dapat disesuaikan.</div></div><span class="small">Status dokumen: Terkendali · Revisi 00</span></div>
         <div class="section-body identity-grid">
-          <div class="field"><label>Auditi / Program Studi</label><input class="input" id="prodi" data-identity type="text"></div>
+          <div class="field"><label>Auditi</label><input class="input" id="prodi" data-identity type="text"></div>
           <div class="field"><label>Tahap Audit</label><input class="input" id="tahapAudit" data-identity type="text"></div>
           <div class="field"><label>Tahun Akademik</label><input class="input" id="tahunAkademik" data-identity type="text"></div>
-          <div class="field"><label>UPPS / Fakultas</label><input class="input" id="fakultas" data-identity type="text"></div>
+          <div class="field"><label>UPPS / Fakultas / Unit Induk</label><input class="input" id="fakultas" data-identity type="text"></div>
           <div class="field"><label>Lokasi</label><input class="input" id="lokasi" data-identity type="text"></div>
           <div class="field"><label>Tanggal Audit</label><input class="input" id="tanggalAudit" data-identity type="date"></div>
           <div class="field"><label>Wakil Auditi</label><input class="input" id="wakilAuditi" data-identity type="text"></div>
           <div class="field"><label>Auditor Ketua</label><input class="input" id="auditorKetua" data-identity type="text"></div>
           <div class="field"><label>Auditor Anggota</label><input class="input" id="auditorAnggota" data-identity type="text"></div>
+          <div class="field"><label>Ketua LPMI</label><input class="input" id="ketuaLPMI" type="text" value="Ismarti, Ph.D." readonly></div>
           <div class="field"><label>Ruang Lingkup</label><input class="input" id="ruangLingkup" data-identity type="text"></div>
           <div class="field"><label>Periode Data</label><input class="input" id="periodeData" data-identity type="text"></div>
           <div class="field"><label>Waktu Audit</label><input class="input" id="waktuAudit" data-identity type="text"></div>
@@ -223,7 +225,7 @@
             <div class="status-box"><label>Tidak tercapai</label><input type="number" min="0" data-status="tidakTercapai"></div>
             <div class="status-box"><label>Tidak dapat diverifikasi</label><input type="number" min="0" data-status="tidakDiverifikasi"></div>
           </div>
-          <h3 style="font-size:13px;margin-top:20px">Kesimpulan umum efektivitas sistem mutu program studi</h3>
+          <h3 style="font-size:13px;margin-top:20px">Kesimpulan umum efektivitas sistem mutu auditee</h3>
           <div class="conclusion-options">
             <label class="radio-card"><input type="radio" name="conclusion" value="Efektif"> Efektif</label>
             <label class="radio-card"><input type="radio" name="conclusion" value="Efektif dengan peluang peningkatan"> Efektif dengan peluang peningkatan</label>
@@ -237,7 +239,7 @@
       <section class="text-sections">
         <div class="panel text-panel">
           <div class="section-head"><div><h3>B. Praktik Baik / Kekuatan Utama</h3><div class="small">Uraikan praktik baik yang perlu dipertahankan atau direplikasi.</div></div></div>
-          <div class="section-body"><textarea id="strengths" placeholder="Tuliskan praktik baik dan kekuatan utama program studi."></textarea>
+          <div class="section-body"><textarea id="strengths" placeholder="Tuliskan praktik baik dan kekuatan utama auditee."></textarea>
             <div class="inline-actions no-print"><button class="btn btn-soft" type="button" onclick="fillStrengths()">Isi dari PB</button></div></div>
         </div>
         <div class="panel text-panel">
@@ -263,13 +265,17 @@
     </main>
   </div>
   <div class="toast" id="toast">Data tersimpan.</div>
-
-  
+<script src="preview.js?v=8"></script>
+<script src="audit-items.js?v=8"></script>
+<script src="audit-items-unit.js?v=8"></script>
 <script>
-  const MASTER_ITEMS = [{"no":1,"kode":"1.1","aspek":"Ketepatan dan keselarasan visi keilmuan program studi","indikator":"Visi keilmuan menunjukkan kekhasan PS, berwawasan ke depan, relevan dengan IPTEKS dan kebutuhan masyarakat, serta selaras dengan VMTS UPPS/PT.","bukti":"Dokumen visi keilmuan PS; dokumen VMTS UPPS/PT; dokumen pengesahan.","acuan":"-","kelompok":"1. VISI KEILMUAN/VMTS","evidenceItems":["Dokumen visi keilmuan PS","dokumen VMTS UPPS/PT","dokumen pengesahan"]},{"no":2,"kode":"1.2","aspek":"Mekanisme penyusunan visi keilmuan dan keterlibatan pemangku kepentingan","indikator":"Penyusunan melibatkan pimpinan, dosen, mahasiswa, tenaga kependidikan, alumni, pengguna lulusan, pakar/asosiasi/mitra.","bukti":"Undangan; daftar hadir; berita acara; notulen; dokumentasi; masukan stakeholder; rumusan akhir.","acuan":"-","kelompok":"1. VISI KEILMUAN/VMTS","evidenceItems":["Undangan","daftar hadir","berita acara","notulen","dokumentasi","masukan stakeholder","rumusan akhir"]},{"no":3,"kode":"1.3","aspek":"Sosialisasi dan tingkat pemahaman visi keilmuan","indikator":"Sosialisasi dilaksanakan melalui forum dan media yang relevan; pemahaman stakeholder diukur, dianalisis, dievaluasi, dan ditindaklanjuti.","bukti":"Bukti sosialisasi; instrumen survei; hasil pengukuran; analisis; laporan evaluasi; tindak lanjut.","acuan":"-","kelompok":"1. VISI KEILMUAN/VMTS","evidenceItems":["Bukti sosialisasi","instrumen survei","hasil pengukuran","analisis","laporan evaluasi","tindak lanjut"]},{"no":4,"kode":"1.4","aspek":"Visi keilmuan sebagai rujukan pengembangan program studi","indikator":"Visi keilmuan menjadi rujukan kurikulum, pembelajaran, penelitian, dan PkM.","bukti":"Matriks keterkaitan visi dengan CPL/kurikulum, RPS, roadmap penelitian, dan roadmap PkM.","acuan":"-","kelompok":"1. VISI KEILMUAN/VMTS","evidenceItems":["Matriks keterkaitan visi dengan CPL/kurikulum","RPS","Roadmap penelitian","Roadmap PkM"]},{"no":5,"kode":"1.5","aspek":"Renstra, Renop, dan matriks pencapaian sasaran program studi","indikator":"PS memiliki dokumen perencanaan operasional dan indikator tahunan yang diturunkan dari Renstra universitas/UPPS.","bukti":"Renstra UPPS/PS; Renop; program kerja; matriks target dan capaian; bukti pengesahan.","acuan":"Program unit kerja diukur setiap tahun melalui indikator pendidikan, penelitian-PkM, kemahasiswaan-alumni, dan tata kelola.","kelompok":"1. VISI KEILMUAN/VMTS","evidenceItems":["Renstra UPPS/PS","Renop","program kerja","matriks target dan capaian","bukti pengesahan"]},{"no":6,"kode":"1.6","aspek":"Evaluasi visi keilmuan dan tindak lanjut","indikator":"Evaluasi mengidentifikasi kelebihan/kekurangan, menggunakan parameter yang sesuai, terdokumentasi, dan menghasilkan tindak lanjut.","bukti":"Laporan evaluasi; data pendukung; notulen; rekomendasi; bukti tindak lanjut.","acuan":"-","kelompok":"1. VISI KEILMUAN/VMTS","evidenceItems":["Laporan evaluasi","data pendukung","notulen","rekomendasi","bukti tindak lanjut"]},{"no":7,"kode":"2.1","aspek":"Kelengkapan tata pamong","indikator":"Tersedia struktur organisasi, uraian tugas, staffing, tata hubungan, mekanisme, dan sistem kontrol.","bukti":"Struktur organisasi UPPS/PS; SK pejabat; uraian tugas; mekanisme koordinasi dan kontrol.","acuan":"-","kelompok":"2. TATA PAMONG DAN TATA KELOLA","evidenceItems":["Struktur organisasi UPPS/PS","SK pejabat","uraian tugas","mekanisme koordinasi dan kontrol"]},{"no":8,"kode":"2.2","aspek":"Penerapan prinsip good governance","indikator":"Tata pamong dilaksanakan secara kredibel, transparan, akuntabel, bertanggung jawab, dan adil.","bukti":"Dokumen proses pemilihan/penetapan; laporan program kerja; laporan pertanggungjawaban.","acuan":"-","kelompok":"2. TATA PAMONG DAN TATA KELOLA","evidenceItems":["Dokumen proses pemilihan/penetapan","laporan program kerja","laporan pertanggungjawaban"]},{"no":9,"kode":"2.3","aspek":"Pelaksanaan enam fungsi manajemen","indikator":"Pimpinan melaksanakan perencanaan, pengorganisasian, penempatan personel, pelaksanaan, pengendalian/pengawasan, dan pelaporan.","bukti":"Program kerja; pembagian tugas; bukti pelaksanaan; laporan pertanggungjawaban kegiatan.","acuan":"-","kelompok":"2. TATA PAMONG DAN TATA KELOLA","evidenceItems":["Program kerja","pembagian tugas","bukti pelaksanaan","laporan pertanggungjawaban kegiatan"]},{"no":10,"kode":"2.4","aspek":"Evaluasi kinerja pimpinan dan pengelola program studi","indikator":"Kinerja struktural dinilai secara periodik, dianalisis, dan ditindaklanjuti.","bukti":"—","acuan":"Penilaian berbasis kinerja: acuan universitas 60% sangat baik dan 40% baik.","kelompok":"2. TATA PAMONG DAN TATA KELOLA","evidenceItems":[]},{"no":11,"kode":"2.5","aspek":"Kerja sama tridharma program studi","indikator":"Kerja sama pendidikan, penelitian, dan PkM dilaksanakan pada tingkat lokal/wilayah, nasional, dan/atau internasional.","bukti":"MoU/MoA/IA; surat tugas; laporan kegiatan; bukti luaran dan kebermanfaatan.","acuan":"Acuan universitas: 40 kerja sama penelitian/PkM pada 2026.","kelompok":"2. TATA PAMONG DAN TATA KELOLA","evidenceItems":["MoU/MoA/IA","surat tugas","laporan kegiatan","bukti luaran dan kebermanfaatan"]},{"no":12,"kode":"2.6","aspek":"Kebermanfaatan, keberlanjutan, dan kepuasan mitra kerjasama","indikator":"Kerja sama dimonitor dan dievaluasi berdasarkan manfaat, kepuasan mitra, hasil, dan keberlanjutannya.","bukti":"Instrumen monev; hasil survei mitra; analisis; laporan; tindak lanjut.","acuan":"-","kelompok":"2. TATA PAMONG DAN TATA KELOLA","evidenceItems":["Instrumen monev","hasil survei mitra","analisis","laporan","tindak lanjut"]},{"no":13,"kode":"2.7","aspek":"Kepuasan pemangku kepentingan internal dan eksternal","indikator":"Survei mencakup dosen, mahasiswa, tenaga kependidikan, alumni, pengguna lulusan, dan mitra; hasil dianalisis dan ditindaklanjuti.","bukti":"Data; laporan; FGD; publikasi hasil; tindak lanjut.","acuan":"-","kelompok":"2. TATA PAMONG DAN TATA KELOLA","evidenceItems":["Data","laporan","FGD","publikasi hasil","tindak lanjut"]},{"no":14,"kode":"3.1","aspek":"Rasio mahasiswa terhadap dosen tetap","indikator":"Rasio mahasiswa aktif terhadap DTPS memenuhi target dan dianalisis dampaknya terhadap mutu pembelajaran.","bukti":"Data mahasiswa aktif PDDikti; data DTPS; perhitungan rasio.","acuan":"Acuan Renstra universitas 2026: rasio 1:22. Non eksakta 1:30 (nanti cek)","kelompok":"3. MAHASISWA","evidenceItems":["Data mahasiswa aktif PDDikti","data DTPS","perhitungan rasio"]},{"no":15,"kode":"3.2","aspek":"Ketersediaan dan kualitas layanan mahasiswa","indikator":"Layanan akademik, konseling, kesehatan, beasiswa, TI, karier, kebutuhan khusus, dan publikasi tersedia dan mudah diakses.","bukti":"Daftar layanan; laporan penggunaan; bukti sosialisasi.","acuan":"-","kelompok":"3. MAHASISWA","evidenceItems":["Daftar layanan","laporan penggunaan","bukti sosialisasi"]},{"no":16,"kode":"3.3","aspek":"Prestasi akademik dan nonakademik mahasiswa","indikator":"Mahasiswa memperoleh prestasi yang terdokumentasi pada tingkat lokal, nasional, dan/atau internasional.","bukti":"Daftar prestasi; sertifikat/piagam; surat tugas; foto; laporan kegiatan.","acuan":"Acuan monev: 6 mahasiswa terlibat lomba inovasi/kreativitas; target prodi ditetapkan sesuai kondisi.","kelompok":"3. MAHASISWA","evidenceItems":["Daftar prestasi","sertifikat/piagam","surat tugas","foto","laporan kegiatan"]},{"no":17,"kode":"3.4","aspek":"Karya inovatif dan publikasi mahasiswa","indikator":"Mahasiswa menghasilkan karya inovatif, HKI, buku/book chapter, produk, atau publikasi yang relevan.","bukti":"Produk/karya; sertifikat HKI; ISBN; tautan/terbitan publikasi; bukti afiliasi.","acuan":"-","kelompok":"3. MAHASISWA","evidenceItems":["Produk/karya","sertifikat HKI","ISBN","tautan/terbitan publikasi","bukti afiliasi"]},{"no":18,"kode":"3.5","aspek":"Kepuasan mahasiswa","indikator":"Kepuasan diukur secara periodik dengan instrumen yang sahih, dianalisis, dipublikasikan, dan ditindaklanjuti.","bukti":"Bukti tindak lanjut.","acuan":"Acuan IAPSK: tingkat kepuasan mahasiswa sekurang-kurangnya 75%.","kelompok":"3. MAHASISWA","evidenceItems":["Bukti tindak lanjut"]},{"no":19,"kode":"4.1","aspek":"Analisis kebutuhan dan seleksi dosen/tendik","indikator":"Seleksi didasarkan pada analisis kebutuhan, pengumuman transparan, kompetensi, metode beragam, hasil, dan kesempatan banding.","bukti":"Analisis kebutuhan; pengumuman; instrumen seleksi; berita acara; hasil seleksi.","acuan":"-","kelompok":"4. DOSEN DAN TENAGA KEPENDIDIKAN","evidenceItems":["Analisis kebutuhan","pengumuman","instrumen seleksi","berita acara","hasil seleksi"]},{"no":20,"kode":"4.2","aspek":"Profil dan kesesuaian kompetensi DTPS","indikator":"DTPS memiliki NIDN/NIDK, kualifikasi, sertifikat pendidik/kompetensi, dan keahlian yang sesuai mata kuliah.","bukti":"Daftar DTPS; ijazah; jabatan akademik; serdos; sertifikat; CV; pemetaan MK.","acuan":"-","kelompok":"4. DOSEN DAN TENAGA KEPENDIDIKAN","evidenceItems":["Daftar DTPS","ijazah","jabatan akademik","serdos","sertifikat","CV","pemetaan MK"]},{"no":21,"kode":"4.3","aspek":"Kualifikasi akademik S3 dan studi lanjut","indikator":"Proporsi dosen S3 dan dosen studi lanjut ditingkatkan sesuai rencana pengembangan SDM.","bukti":"Data pendidikan; izin/tugas belajar; bukti studi lanjut; rencana pengembangan dosen.","acuan":"Acuan universitas 2026: 50 dosen S3 dan 15 dosen studi lanjut S3.","kelompok":"4. DOSEN DAN TENAGA KEPENDIDIKAN","evidenceItems":["Data pendidikan","izin/tugas belajar","bukti studi lanjut","rencana pengembangan dosen"]},{"no":22,"kode":"4.4","aspek":"Jabatan akademik dan sertifikasi dosen","indikator":"Distribusi Asisten Ahli, Lektor, Lektor Kepala, Guru Besar, dan dosen bersertifikat memenuhi target pengembangan.","bukti":"SK jabatan akademik; sertifikat pendidik; matriks perkembangan jafung.","acuan":"Acuan universitas 2026: 100% dosen memiliki jafung; 10 Lektor Kepala; 3 Guru Besar.","kelompok":"4. DOSEN DAN TENAGA KEPENDIDIKAN","evidenceItems":["SK jabatan akademik","sertifikat pendidik","matriks perkembangan jafung"]},{"no":23,"kode":"4.5","aspek":"Beban kerja dan kesesuaian penugasan DTPS","indikator":"BKD/EWMP berada dalam rentang yang ditetapkan dan mata kuliah sesuai kompetensi dosen.","bukti":"BKD/LKD; SK mengajar; jadwal; BAP; surat tugas penelitian/PkM/penunjang.","acuan":"Acuan IAPSK: BKD 12–16 SKS.","kelompok":"4. DOSEN DAN TENAGA KEPENDIDIKAN","evidenceItems":["BKD/LKD","SK mengajar","jadwal","BAP","surat tugas penelitian/PkM/penunjang"]},{"no":24,"kode":"4.6","aspek":"Beban pembimbingan tugas akhir","indikator":"Penugasan pembimbing utama proporsional dan pembimbingan terdokumentasi.","bukti":"—","acuan":"-","kelompok":"4. DOSEN DAN TENAGA KEPENDIDIKAN","evidenceItems":[]},{"no":25,"kode":"4.7","aspek":"Pengakuan/rekognisi kepakaran DTPS","indikator":"DTPS memperoleh rekognisi sebagai visiting lecturer, invited speaker, editor/reviewer, narasumber, tenaga ahli, atau penerima penghargaan.","bukti":"—","acuan":"-","kelompok":"4. DOSEN DAN TENAGA KEPENDIDIKAN","evidenceItems":[]},{"no":26,"kode":"4.8","aspek":"Pengembangan kompetensi DTPS","indikator":"DTPS mengikuti studi lanjut, sertifikasi, workshop/pelatihan, seminar, konferensi, atau program akademik relevan.","bukti":"—","acuan":"-","kelompok":"4. DOSEN DAN TENAGA KEPENDIDIKAN","evidenceItems":[]},{"no":27,"kode":"4.9","aspek":"Kualifikasi dan pengembangan tenaga kependidikan/laboran","indikator":"Jumlah dan kompetensi tendik/laboran sesuai kebutuhan layanan dan karakteristik program studi.","bukti":"—","acuan":"-","kelompok":"4. DOSEN DAN TENAGA KEPENDIDIKAN","evidenceItems":[]},{"no":28,"kode":"4.10","aspek":"Evaluasi dosen dan tenaga kependidikan","indikator":"Kinerja dosen dan tendik dimonitor, dievaluasi, dan ditindaklanjuti.","bukti":"—","acuan":"Acuan monev universitas: kehadiran dosen/karyawan 97%.","kelompok":"4. DOSEN DAN TENAGA KEPENDIDIKAN","evidenceItems":[]},{"no":29,"kode":"5.1","aspek":"Perencanaan dan pengelolaan keuangan","indikator":"Perencanaan, pelaksanaan, evaluasi, tindak lanjut, dan dukungan sistem informasi terdokumentasi.","bukti":"—","acuan":"-","kelompok":"5. KEUANGAN, SARANA, DAN PRASARANA","evidenceItems":[]},{"no":30,"kode":"5.2","aspek":"Ketersediaan, aksesibilitas, dan kemanfaatan sarana prasarana","indikator":"Ruang, laboratorium/studio, peralatan, pustaka, dan fasilitas administrasi memadai, terawat, dan digunakan.","bukti":"—","acuan":"Acuan universitas: ruang laboratorium 2.000 m²; ruang kelas 9.500 m²; target prodi ditetapkan sesuai kebutuhan.","kelompok":"5. KEUANGAN, SARANA, DAN PRASARANA","evidenceItems":[]},{"no":31,"kode":"5.3","aspek":"Ketersediaan dan pemanfaatan teknologi informasi","indikator":"SIAKAD, LMS, internet, perangkat, dan sistem data mendukung kegiatan akademik dan administrasi.","bukti":"—","acuan":"Acuan monev universitas: pemanfaatan SIAKAD 100%.","kelompok":"5. KEUANGAN, SARANA, DAN PRASARANA","evidenceItems":[]},{"no":32,"kode":"6.1","aspek":"Pengembangan kurikulum berbasis luaran (OBE)","indikator":"Kurikulum disusun sistematis, lengkap, mutakhir, sesuai KKNI, koheren, berciri khas PS, dan disahkan.","bukti":"—","acuan":"-","kelompok":"6. PENDIDIKAN","evidenceItems":[]},{"no":33,"kode":"6.2","aspek":"Keterlibatan stakeholder dalam evaluasi dan pemutakhiran kurikulum","indikator":"Penyusunan/evaluasi melibatkan stakeholder internal dan eksternal serta menggunakan hasil tracer study.","bukti":"—","acuan":"-","kelompok":"6. PENDIDIKAN","evidenceItems":[]},{"no":34,"kode":"6.3","aspek":"Kesesuaian CPL dengan profil lulusan dan KKNI/SKKNI","indikator":"CPL diturunkan dari profil lulusan, sesuai jenjang, dan terpetakan ke mata kuliah.","bukti":"—","acuan":"-","kelompok":"6. PENDIDIKAN","evidenceItems":[]},{"no":35,"kode":"6.4","aspek":"Ketepatan struktur kurikulum dan kesempatan belajar di luar prodi","indikator":"Struktur kurikulum mendukung pencapaian CPL dan memberi kesempatan belajar di luar program studi sesuai ketentuan.","bukti":"—","acuan":"-","kelompok":"6. PENDIDIKAN","evidenceItems":[]},{"no":36,"kode":"6.5","aspek":"Ketersediaan dan kelengkapan RPS","indikator":"Seluruh mata kuliah memiliki RPS yang memuat CPL/CPMK, bahan kajian, metode, tahapan, pengalaman belajar, dan asesmen.","bukti":"—","acuan":"Acuan Renstra 2026: 100% mata kuliah memiliki RPS.","kelompok":"6. PENDIDIKAN","evidenceItems":[]},{"no":37,"kode":"6.6","aspek":"Pelaksanaan pembelajaran, metode, pembelajaran berbasis proyek, dan penilaian","indikator":"Pelaksanaan pembelajaran, metode dan pengalaman belajar—termasuk project-based learning—serta prinsip, teknik, instrumen, dokumentasi, dan umpan balik penilaian sesuai dengan RPS dan CPMK/CPL; dilaksanakan secara edukatif, autentik, objektif, akuntabel, transparan, bervariasi, proporsional, dan terdokumentasi.","bukti":"—","acuan":"Acuan Renstra 2026: kesesuaian RPS dengan pelaksanaan 100%.","kelompok":"6. PENDIDIKAN","evidenceItems":[]},{"no":38,"kode":"6.7","aspek":"Integrasi penelitian dan PkM dalam pembelajaran","indikator":"Hasil penelitian/PkM dosen diintegrasikan ke RPS, materi, modul, studi kasus, atau tugas.","bukti":"—","acuan":"Acuan IAPSK: integrasi penelitian/PkM dalam pembelajaran sekurang-kurangnya 50%; mata kuliah terintegrasi sekurang-kurangnya 25%.","kelompok":"6. PENDIDIKAN","evidenceItems":[]},{"no":39,"kode":"6.8","aspek":"Praktikum, studio, bengkel, atau praktik lapangan","indikator":"Kegiatan praktik dilaksanakan dengan panduan, jadwal, fasilitas, asesmen, dokumentasi, dan monev yang memadai bila relevan.","bukti":"—","acuan":"-","kelompok":"6. PENDIDIKAN","evidenceItems":[]},{"no":40,"kode":"6.9","aspek":"Monitoring dan evaluasi proses pembelajaran","indikator":"Monev dilakukan periodik, mencakup kesesuaian proses, kinerja dosen, penilaian, remedial/pengayaan, dan tindak lanjut.","bukti":"—","acuan":"Acuan Renstra: program evaluasi dan monitoring dilaksanakan setiap tahun.","kelompok":"6. PENDIDIKAN","evidenceItems":[]},{"no":41,"kode":"6.10","aspek":"Peningkatan suasana akademik","indikator":"PS menyelenggarakan kuliah umum, seminar, lokakarya, kegiatan ilmiah mahasiswa, dosen tamu, atau praktisi.","bukti":"—","acuan":"-","kelompok":"6. PENDIDIKAN","evidenceItems":[]},{"no":42,"kode":"6.11","aspek":"Asesmen pencapaian CPL","indikator":"PS melakukan asesmen CPL dengan bukti sahih, menganalisis hasil, dan menindaklanjuti kesenjangan.","bukti":"—","acuan":"-","kelompok":"6. PENDIDIKAN","evidenceItems":[]},{"no":43,"kode":"7.1","aspek":"Peta jalan penelitian program studi","indikator":"Roadmap mendukung visi keilmuan, relevan, memiliki fokus/tahapan, terintegrasi tridharma, dan didukung SDM.","bukti":"—","acuan":"-","kelompok":"7. PENELITIAN","evidenceItems":[]},{"no":44,"kode":"7.2","aspek":"Produktivitas dan sumber pendanaan penelitian DTPS","indikator":"Penelitian DTPS relevan dan didanai dari PT/mandiri, dalam negeri, dan/atau luar negeri.","bukti":"—","acuan":"Acuan universitas 2026: 20 proposal penelitian.","kelompok":"7. PENELITIAN","evidenceItems":[]},{"no":45,"kode":"7.3","aspek":"Kerja sama dan hibah penelitian","indikator":"DTPS mengikuti hibah kompetitif dan penelitian kerja sama antar lembaga/luar negeri.","bukti":"—","acuan":"Acuan monev: 25 kerja sama penelitian antar lembaga dan 2 kerja sama luar negeri.","kelompok":"7. PENELITIAN","evidenceItems":[]},{"no":46,"kode":"7.4","aspek":"Pelibatan mahasiswa dalam penelitian DTPS","indikator":"Mahasiswa dilibatkan secara bermakna dalam proposal, pelaksanaan, pengolahan data, dan/atau luaran.","bukti":"—","acuan":"-","kelompok":"7. PENELITIAN","evidenceItems":[]},{"no":47,"kode":"8.1","aspek":"Peta jalan dan relevansi PkM","indikator":"Roadmap PkM mendukung visi keilmuan, memiliki fokus/tahapan, dan menjadi rujukan kegiatan dosen/mahasiswa.","bukti":"—","acuan":"-","kelompok":"8. PENGABDIAN KEPADA MASYARAKAT","evidenceItems":[]},{"no":48,"kode":"8.2","aspek":"Produktivitas, pendanaan, dan pelibatan mahasiswa dalam PkM","indikator":"PkM DTPS relevan, didanai dari berbagai sumber, dan melibatkan mahasiswa.","bukti":"—","acuan":"Acuan universitas 2026: 30 proposal PkM.","kelompok":"8. PENGABDIAN KEPADA MASYARAKAT","evidenceItems":[]},{"no":49,"kode":"9.1","aspek":"IPK rata-rata lulusan","indikator":"IPK lulusan dihitung, dibandingkan dengan target, dianalisis, dan ditindaklanjuti.","bukti":"—","acuan":"Acuan monev universitas 2026: IPK rata-rata 3,60.","kelompok":"9. LUARAN DAN CAPAIAN TRIDHARMA","evidenceItems":[]},{"no":50,"kode":"9.2","aspek":"Prestasi mahasiswa","indikator":"Prestasi akademik dan nonakademik mahasiswa dianalisis berdasarkan tingkat dan jumlah.","bukti":"—","acuan":"-","kelompok":"9. LUARAN DAN CAPAIAN TRIDHARMA","evidenceItems":[]},{"no":51,"kode":"9.3","aspek":"Masa studi, kelulusan tepat waktu, dan keberhasilan studi","indikator":"PS memantau masa studi, persentase kelulusan tepat waktu, dan keberhasilan studi per angkatan.","bukti":"—","acuan":"Acuan monev universitas 2026: masa studi rata-rata 3,8 tahun.","kelompok":"9. LUARAN DAN CAPAIAN TRIDHARMA","evidenceItems":[]},{"no":52,"kode":"9.4","aspek":"Pelaksanaan tracer study","indikator":"Tracer study terkoordinasi, dilakukan rutin, mencakup pertanyaan inti, menargetkan populasi, dan digunakan untuk pengembangan.","bukti":"—","acuan":"-","kelompok":"9. LUARAN DAN CAPAIAN TRIDHARMA","evidenceItems":[]},{"no":53,"kode":"9.5","aspek":"Waktu tunggu lulusan","indikator":"Waktu tunggu memperoleh pekerjaan pertama dipantau dan dianalisis.","bukti":"—","acuan":"Acuan monev universitas 2026: 90% lulusan bekerja dalam waktu kurang dari 6 bulan.","kelompok":"9. LUARAN DAN CAPAIAN TRIDHARMA","evidenceItems":[]},{"no":54,"kode":"9.6","aspek":"Kesesuaian bidang kerja dan tingkat tempat kerja lulusan","indikator":"Kesesuaian pekerjaan dengan bidang PS serta tingkat lokal/nasional/internasional dianalisis.","bukti":"—","acuan":"-","kelompok":"9. LUARAN DAN CAPAIAN TRIDHARMA","evidenceItems":[]},{"no":55,"kode":"9.7","aspek":"Kepuasan pengguna lulusan","indikator":"Kepuasan pengguna terhadap kompetensi lulusan diukur, dianalisis, dan ditindaklanjuti.","bukti":"—","acuan":"-","kelompok":"9. LUARAN DAN CAPAIAN TRIDHARMA","evidenceItems":[]},{"no":56,"kode":"9.8","aspek":"Employability, kewirausahaan, dan studi lanjut","indikator":"Lulusan bekerja sesuai profil, berwirausaha, melanjutkan studi, atau mengikuti pendidikan profesi.","bukti":"—","acuan":"-","kelompok":"9. LUARAN DAN CAPAIAN TRIDHARMA","evidenceItems":[]},{"no":57,"kode":"9.9","aspek":"Kemampuan bahasa Inggris lulusan","indikator":"Kemampuan bahasa Inggris lulusan diukur dan program peningkatan dilaksanakan.","bukti":"—","acuan":"Acuan monev universitas 2026: rata-rata TOEFL 500.","kelompok":"9. LUARAN DAN CAPAIAN TRIDHARMA","evidenceItems":[]},{"no":58,"kode":"9.10","aspek":"Publikasi dan luaran mahasiswa","indikator":"Mahasiswa menghasilkan publikasi dan luaran penelitian/PkM secara mandiri atau bersama DTPS.","bukti":"—","acuan":"-","kelompok":"9. LUARAN DAN CAPAIAN TRIDHARMA","evidenceItems":[]},{"no":59,"kode":"9.11","aspek":"Unsur pelaksana penjaminan mutu","indikator":"Tersedia GPM/UPM atau unsur pelaksana mutu yang sah dan berfungsi dan penjaminan mutu dilakukan secara berkala dan ditindaklanjuti.","bukti":"—","acuan":"-","kelompok":"9. PENJAMINAN MUTU","evidenceItems":[]}];
-  const FORM1B_KEY = "siami_unrika_form1b_2026";
-  const FORM2_KEY = "siami_unrika_form2_2026";
-  const SESSION_KEY = "siamiSession";
+  const CURRENT_ASSIGNMENT=SIAMI_PREVIEW.assignment();
+  const IS_UNIT_AUDIT=CURRENT_ASSIGNMENT.auditeeType==="unit";
+  const MASTER_ITEMS=IS_UNIT_AUDIT?SIAMI_UNIT_AUDIT_ITEMS(CURRENT_ASSIGNMENT.unitName):SIAMI_AUDIT_ITEMS;
+  const AUDITEE_SUBJECT=IS_UNIT_AUDIT?"Unit kerja":"Program studi";
+  const FORM1B_KEY = "siami_preview_form1b_2026_v7";
+  const FORM2_KEY = "siami_preview_form2_2026_v7";
+  const SESSION_KEY = "siamiPreviewSession";
   const CLASS_LABELS = {
     PB:"Praktik Baik",
     K:"Kesesuaian",
@@ -430,7 +436,7 @@
     const deficient=[...partial,...missing];
     let gap="";
     if(deficient.length){
-      gap=`Program studi belum dapat menunjukkan atau memverifikasi secara lengkap bukti pada butir ${item.kode}, yaitu ${deficient.join("; ")}. Dengan demikian, pemenuhan terhadap kriteria “${item.indikator}” belum dapat dipastikan secara penuh.`;
+      gap=`${AUDITEE_SUBJECT} belum dapat menunjukkan atau memverifikasi secara lengkap bukti pada butir ${item.kode}, yaitu ${deficient.join("; ")}. Dengan demikian, pemenuhan terhadap kriteria “${item.indikator}” belum dapat dipastikan secara penuh.`;
     }else if(result==="A"){
       gap=`Seluruh bukti wajib pada butir ${item.kode} tersedia dan dapat diverifikasi.`;
     }else if(answer.catatan){
@@ -440,7 +446,7 @@
     const requirement=[
       item.indikator,
       item.bukti && !["—","-"].includes(item.bukti) ? `Bukti yang dipersyaratkan: ${item.bukti}` : "",
-      answer.target ? `Target prodi: ${answer.target}.` : "",
+      answer.target ? `Target ${IS_UNIT_AUDIT?"unit":"prodi"}: ${answer.target}.` : "",
       item.acuan && item.acuan!=="-" ? `Acuan: ${item.acuan}` : ""
     ].filter(Boolean).join(" ");
 
@@ -498,7 +504,7 @@
       kondisiFaktual:keepEdited(old,"kondisiFaktual",auto.kondisiFaktual),
       buktiObjektif:keepEdited(old,"buktiObjektif",auto.buktiObjektif),
       pernyataanKesenjangan:keepEdited(old,"pernyataanKesenjangan",auto.pernyataanKesenjangan),
-      klasifikasi:answer.klasifikasi || old?.klasifikasi || "",
+      klasifikasi:answer.klasifikasi || "",
       noForm3:old?.noForm3 || "",
       noForm4:old?.noForm4 || "",
       autoDrafts:auto,
@@ -515,7 +521,23 @@
       buildRow(item,source.answers[item.no] || {},existing.get(Number(item.no)))
     );
 
-    state.identity={...source.meta,...state.identity};
+    const assignmentIdentity={
+      prodi:CURRENT_ASSIGNMENT.unitName || "",fakultas:CURRENT_ASSIGNMENT.faculty || "",
+      lokasi:CURRENT_ASSIGNMENT.location || "",tanggalAudit:CURRENT_ASSIGNMENT.auditDate || "",
+      wakilAuditi:CURRENT_ASSIGNMENT.auditeeName || "",auditorKetua:CURRENT_ASSIGNMENT.leadAuditor || "",
+      auditorAnggota:CURRENT_ASSIGNMENT.memberAuditor || "",auditId:CURRENT_ASSIGNMENT.auditId || "",
+      tahunAkademik:CURRENT_ASSIGNMENT.academicYear || "2025/2026"
+    };
+    state.identity={...state.identity};
+    Object.entries(assignmentIdentity).forEach(([k,v])=>{
+      if(String(v||"").trim() && !String(state.identity[k]||"").trim())state.identity[k]=v;
+    });
+    Object.entries(source.meta || {}).forEach(([k,v])=>{
+      if(String(v??"").trim()!=="")state.identity[k]=v;
+    });
+    if(!state.signatures.wakilAuditiNama && state.identity.wakilAuditi)state.signatures.wakilAuditiNama=state.identity.wakilAuditi;
+    if(!state.signatures.auditorKetuaNama && state.identity.auditorKetua)state.signatures.auditorKetuaNama=state.identity.auditorKetua;
+    if(!state.signatures.auditorAnggotaNama && state.identity.auditorAnggota)state.signatures.auditorAnggotaNama=state.identity.auditorAnggota;
     if(!state.identity.distribusi)state.identity.distribusi="Auditi; Auditor; UPM/GPM; Arsip";
     state.sourceUpdatedAt=source.updatedAt || null;
     if(!state.generatedAt)state.generatedAt=new Date().toISOString();
@@ -572,7 +594,7 @@
       list.innerHTML=`
         <div class="empty-state">
           <strong>Belum ada butir untuk Form 2</strong>
-          <p>Kembali ke Form 1b, verifikasi bukti, pilih klasifikasi, lalu centang “Masukkan butir ini ke Form 2”.</p>
+          <p>Kembali ke Form 1b dan selesaikan verifikasi A/S/T. PB, OB, Mi, dan Ma akan masuk Form 2 secara otomatis.</p>
           <button class="btn btn-primary no-print" type="button" onclick="goForm1b()">Buka Form 1b</button>
         </div>`;
       return;
@@ -621,15 +643,9 @@
             </div>
             <div>
               <div class="field">
-                <label>Klasifikasi Auditor *</label>
-                <select onchange="updateRow(${index},'klasifikasi',this.value,true)">
-                  <option value="">Pilih klasifikasi</option>
-                  <option value="PB" ${selected("PB")}>PB · Praktik Baik</option>
-                  <option value="K" ${selected("K")}>K · Kesesuaian</option>
-                  <option value="OB" ${selected("OB")}>OB · Observasi</option>
-                  <option value="Mi" ${selected("Mi")}>Mi · KTS Minor</option>
-                  <option value="Ma" ${selected("Ma")}>Ma · KTS Mayor</option>
-                </select>
+                <label>Klasifikasi Final dari Form 1b</label>
+                <input class="input" value="${escapeHTML(row.klasifikasi ? `${row.klasifikasi} · ${classLabel}` : "Belum diklasifikasikan")}" readonly>
+                <span class="small">Perubahan klasifikasi dilakukan pada Form 1b oleh Auditor.</span>
               </div>
               <div class="number-box">
                 <label>Nomor dokumen lanjutan</label>
@@ -895,6 +911,26 @@
       .forEach(input=>input.addEventListener("change",autoSave));
   }
 
+  function hydrateIdentityOnly(){
+    const a=CURRENT_ASSIGNMENT;
+    const fallback={
+      prodi:a.unitName||"",fakultas:a.faculty||"",lokasi:a.location||"",
+      tanggalAudit:a.auditDate||"",wakilAuditi:a.auditeeName||"",
+      auditorKetua:a.leadAuditor||"",auditorAnggota:a.memberAuditor||"",
+      auditId:a.auditId||"",tahunAkademik:a.academicYear||"2025/2026"
+    };
+    Object.entries(fallback).forEach(([k,v])=>{
+      if(String(v||"").trim() && !String(state.identity[k]||"").trim())state.identity[k]=v;
+    });
+    Object.entries(source.meta || {}).forEach(([k,v])=>{
+      if(String(v??"").trim()!=="")state.identity[k]=v;
+    });
+    if(!state.identity.distribusi)state.identity.distribusi="Auditi; Auditor; UPM/GPM; Arsip";
+    if(!state.signatures.wakilAuditiNama && state.identity.wakilAuditi)state.signatures.wakilAuditiNama=state.identity.wakilAuditi;
+    if(!state.signatures.auditorKetuaNama && state.identity.auditorKetua)state.signatures.auditorKetuaNama=state.identity.auditorKetua;
+    if(!state.signatures.auditorAnggotaNama && state.identity.auditorAnggota)state.signatures.auditorAnggotaNama=state.identity.auditorAnggota;
+  }
+
   function initialize(){
     session=getSession();
     if(!session){
@@ -906,9 +942,11 @@
 
     readSource();
     loadState();
-    if(!state.rows.length || !state.sourceUpdatedAt){
+    hydrateIdentityOnly();
+    if(!state.sourceUpdatedAt || (source.updatedAt && source.updatedAt!==state.sourceUpdatedAt)){
       syncFromForm1b(false);
     }else{
+      localStorage.setItem(FORM2_KEY,JSON.stringify(state));
       renderAll();
     }
     bindEvents();
@@ -922,5 +960,7 @@
   initialize();
 </script>
 
+
+<footer class="avc-footer"><strong>© 2026 LPMI Universitas Riau Kepulauan</strong><br><span class="developer">Developed by Artha Vistara Cendekia</span></footer>
 </body>
 </html>

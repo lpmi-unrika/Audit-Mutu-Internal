@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Monitoring LPMI | SIAMI UNRIKA</title><link rel="stylesheet" href="preview.css?v=10"><link rel="stylesheet" href="accessibility.css?v=11">
+</head><body>
+<header class="topbar"><div class="brand"><div class="brandmark">AMI</div><div><h1>SIAMI UNRIKA</h1><p>Sistem Informasi Audit Mutu Internal</p></div></div>
+<div class="account"><span class="pill" id="accountPill">Memuat akun...</span><button class="btn soft" onclick="SIAMI_PREVIEW.logout()">Keluar</button></div></header>
+<div class="shell"><aside class="side">
+<div class="panel"><h3>Menu Admin LPMI</h3><div class="nav mt">
+<a href="monitoring.html" class="active">Monitoring</a><a href="master-unit.html">Master 26 Auditee</a><a href="penugasan.html">Penugasan Auditor</a><a href="laporan-fakultas.html">Laporan Akhir Fakultas</a><a href="rtm-fakultas.html">Laporan RTM Fakultas</a><a href="cek-alur.html">Panduan Uji Alur</a>
+</div></div>
+<div class="panel"><h3>Informasi Audit</h3><p class="small">Tabel menampilkan 26 auditee audit beserta status penugasan dan progres pelaksanaan AMI.</p></div></aside>
+<main class="main">
+<section class="hero"><h2>Monitoring LPMI</h2><p>Daftar 26 auditee audit menjadi titik awal. Pilih unit melalui Penugasan Auditor, kemudian uji alur Auditee → Auditor → Form 1b–4.</p></section>
+<div class="grid g4">
+  <div class="card stat"><span>MASTER UNIT</span><strong id="unitCount">26</strong><span>unit audit</span></div>
+  <div class="card stat"><span>PENUGASAN AKTIF</span><strong id="assignedCount">0</strong><span>unit</span></div>
+  <div class="card stat"><span>BUKTI AUDITEE</span><strong id="evidenceCount">0</strong><span>dokumen/link unit aktif</span></div>
+  <div class="card stat"><span>FORM 1b</span><strong id="form1Progress">0%</strong><span>unit aktif</span></div>
+</div>
+<section class="card"><div class="itembody"><div class="actions">
+<a class="btn primary" href="master-unit.html">Atur Master 26 Auditee</a><a class="btn primary" href="penugasan.html">Buat Penugasan</a><a class="btn primary" href="laporan-fakultas.html">Laporan Akhir Fakultas</a><a class="btn primary" href="rtm-fakultas.html">Laporan RTM Fakultas</a><a class="btn soft" href="cek-alur.html">Panduan Uji</a>
+</div></div></section>
+<section class="card"><div class="itemhead"><div><div class="code">26 AUDITEE</div><h4>Monitoring Unit</h4><p>Unit aktif diberi tanda “Penugasan Aktif”.</p></div></div>
+<div class="itembody"><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;min-width:880px">
+<thead><tr style="background:#eef6fb"><th style="padding:9px;text-align:left">No.</th><th style="padding:9px;text-align:left">Unit</th><th style="padding:9px;text-align:left">UPPS/Fakultas/Unit Induk</th><th style="padding:9px;text-align:left">Auditee</th><th style="padding:9px;text-align:left">Auditor Ketua</th><th style="padding:9px;text-align:left">Status</th></tr></thead>
+<tbody id="monitorRows"></tbody></table></div></div></section>
+</main></div>
+<script src="preview.js?v=8"></script>
+<script>
+function getForm1(){try{return JSON.parse(localStorage.getItem("siami_preview_form1b_2026_v7")||"null")||{answers:{}}}catch(e){return{answers:{}}}}
+function refresh(){
+ const units=SIAMI_PREVIEW.units(),a=SIAMI_PREVIEW.assignment(),ev=SIAMI_PREVIEW.evidence(),f=getForm1();
+ unitCount.textContent=units.length;assignedCount.textContent=SIAMI_PREVIEW.hasAssignment()?1:0;
+ const evCount=SIAMI_PREVIEW.hasAssignment()?Object.entries(ev).filter(([k,v])=>k.startsWith(a.unitId+":")&&(v.fileName||v.linkUrl)).length:0;
+ evidenceCount.textContent=evCount;
+ const ans=Object.values(f.answers||{}),rated=SIAMI_PREVIEW.hasAssignment()?ans.filter(x=>x&&(x.hasilBukti||x.manualResult)).length:0;
+ form1Progress.textContent=Math.round(rated/(a.auditeeType==="unit"?25:59)*100)+"%";
+ monitorRows.innerHTML=units.map((u,i)=>{
+   const active=a.unitId===u.id;
+   return `<tr style="border-bottom:1px solid #e5edf2;${active?"background:#f3faff":""}">
+    <td style="padding:8px">${i+1}</td><td style="padding:8px"><strong>${SIAMI_PREVIEW.escape(u.name)}</strong></td>
+    <td style="padding:8px">${SIAMI_PREVIEW.escape(u.faculty||"-")}</td>
+    <td style="padding:8px">${active?SIAMI_PREVIEW.escape(a.auditeeName||"-"):"-"}</td>
+    <td style="padding:8px">${active?SIAMI_PREVIEW.escape(a.leadAuditor||"-"):"-"}</td>
+    <td style="padding:8px"><span class="badge ${active?"ok":"info"}">${active?"Penugasan Aktif":"Belum dipilih"}</span></td>
+   </tr>`;
+ }).join("");
+}
+refresh();window.addEventListener("focus",refresh);
+const s=SIAMI_PREVIEW.session();if(!s){location.href="index.html"}else accountPill.textContent=`${s.name||"Pengguna"} · ${s.roleLabel||s.role}`;
+</script>
+<footer class="avc-footer"><strong>© 2026 LPMI Universitas Riau Kepulauan</strong><br><span class="developer">Developed by Artha Vistara Cendekia</span></footer>
+</body></html>
