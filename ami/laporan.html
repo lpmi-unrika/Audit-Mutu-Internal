@@ -44,6 +44,7 @@
       <a href="form4.html">Form 4</a>
       <a href="laporan.html" class="active">Analisis & Laporan</a>
       <a href="laporan-fakultas.html">Laporan Fakultas</a>
+      <a href="rtm-fakultas.html">Laporan RTM Fakultas</a>
     </div></div>
     <div class="panel"><h3>Ketua LPMI</h3><p class="small"><strong>Ismarti, Ph.D.</strong></p></div>
   </aside>
@@ -162,7 +163,19 @@ function makeRadarSVG(data){
 function analysisRows(arr){return arr.map(g=>`<div class="analysis-row"><div><strong>${esc(shortGroup(g.name))}</strong><div class="scorebar"><i style="width:${g.pct}%"></i></div></div><span>${g.pct}%</span></div>`).join('')||'<div class="notice">Belum ada data.</div>'}
 function saveSnapshot(){
  const all=j(SNAP,{});const key=assignment.unitId||assignment.unitName||'current';
- all[key]={unitId:assignment.unitId,name:assignment.unitName||f1.meta?.prodi||'-',faculty:assignment.faculty||f1.meta?.fakultas||'-',auditeeType:assignment.auditeeType||'prodi',achievement:achievementValue,coverage:coverageValue,criteria,updatedAt:new Date().toISOString()};
+ const itemByNo=Object.fromEntries(items.map(it=>[String(it.no),it]));
+ const findingRows=(f2.rows||[]).map(r=>({
+  sourceNo:r.sourceNo,kode:r.kode||'',klasifikasi:r.klasifikasi||'',aspek:r.aspek||'',
+  kelompok:itemByNo[String(r.sourceNo)]?.kelompok||'',
+  ringkasan:r.pernyataanKesenjangan||r.ringkasan||'',bukti:r.buktiObjektif||r.objectiveEvidence||''
+ }));
+ const rtlRows=(f4.ptks||[]).map(p=>({
+  sourceNo:p.sourceNo,kode:p.kode||'',classification:p.classification||'',findingSummary:p.findingSummary||'',
+  immediateCorrection:p.immediateCorrection||'',rootCause:p.rootCause||'',
+  plans:(p.plans||[]).filter(x=>Object.values(x||{}).some(v=>String(v||'').trim())).map(x=>({action:x.action||'',plannedEvidence:x.plannedEvidence||'',personInCharge:x.personInCharge||'',startDate:x.startDate||'',deadline:x.deadline||'',successIndicator:x.successIndicator||''})),
+  status:p.verification?.findingStatus||'',verificationResult:p.verificationResult||''
+ }));
+ all[key]={unitId:assignment.unitId,name:assignment.unitName||f1.meta?.prodi||'-',faculty:assignment.faculty||f1.meta?.fakultas||'-',auditeeType:assignment.auditeeType||'prodi',leadAuditor:assignment.leadAuditor||f1.meta?.auditorKetua||'',auditDate:assignment.auditDate||f1.meta?.tanggalAudit||'',achievement:achievementValue,coverage:coverageValue,criteria,classification:{...cls},findings:findingRows,rtl:{total:(f4.ptks||[]).length,closed,open,rows:rtlRows},updatedAt:new Date().toISOString()};
  localStorage.setItem(SNAP,JSON.stringify(all));return all;
 }
 function renderRank(target,rows,currentId){

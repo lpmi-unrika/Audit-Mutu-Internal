@@ -1,0 +1,15 @@
+SIAMI UNRIKA v6 — Laporan RTM Fakultas
+
+Perubahan utama:
+1. Menambahkan halaman ami/rtm-fakultas.html untuk Laporan Akhir Rapat Tinjauan Manajemen (RTM) per fakultas.
+2. Struktur laporan mengikuti format Laporan RTM 2025 yang diberikan LPMI: identitas RTM, deskripsi temuan, rekomendasi RTM, tindakan, penanggung jawab, hasil tindak lanjut, pengesahan, dan dokumentasi.
+3. Menambahkan Ringkasan Eksekutif otomatis dari data AMI.
+4. Menambahkan jaring laba-laba/radar ketercapaian fakultas, kekuatan, prioritas perbaikan, dan ranking program studi/program.
+5. Deskripsi temuan dapat ditarik dari hasil AMI; keputusan/rekomendasi RTM tetap diisi/edit oleh LPMI/manajemen.
+6. Isian RTM disimpan pada prototype browser dan dapat dicetak/disimpan sebagai PDF.
+7. Menambahkan unduhan rekap CSV.
+8. Laporan hasil AMI menyimpan snapshot analitik yang lebih lengkap (klasifikasi, temuan, RTL, auditor, tanggal audit) agar dapat dipakai oleh laporan RTM fakultas.
+9. Menambahkan tautan Laporan RTM Fakultas pada menu Admin LPMI dan Laporan Fakultas.
+
+Catatan production:
+Pada Hostinger/MySQL, laporan RTM harus mengambil data lintas program studi langsung dari database, bukan localStorage. Keputusan RTM dan pengesahan disimpan per periode + fakultas.
